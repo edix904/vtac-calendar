@@ -252,7 +252,7 @@ latest snapshot.
 # Important dates history (`history/`, `dates/`)
 
 The feeds above only show what is current, so this keeps every date ever seen. `history/important_dates_history.py`
-fetches each feed in `history/feeds.json` daily (the official Monash Australia staff key-dates ICS, the Semester summary,
+fetches each feed in `history/feeds.json` daily (the Australian principal dates page, because the official staff key-dates ICS only looks about two weeks ahead; the ICS itself as a cross-check; the Semester summary,
 University holidays and Non University holidays Google calendars, plus the VTAC, Malaysia and Indonesia feeds built above)
 and upserts them into `history/events_history.csv`:
 
@@ -262,7 +262,7 @@ and upserts them into `history/events_history.csv`:
 - a feed that returns nothing, or loses more than half its known future events, is left untouched and fails the run.
 
 `history/source_checks.csv` lists dates on the [Australian principal dates page](https://www.monash.edu/students/admin/dates/principal-dates)
-that the ICS lacks, and the reverse. The parsed page text is saved to `history/pages/au-principal-dates.txt` so the daily Claude review can read
+that the official ICS lacks within the ICS's own date range, and the reverse. The parsed page text is saved to `history/pages/au-principal-dates.txt` so the daily Claude review can read
 it without reaching monash.edu.
 
 `dates/own_events.csv` is the intake for Monash Connect's own events and things that moved volume (outages, campaigns, celebrations).

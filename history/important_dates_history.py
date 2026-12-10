@@ -9,7 +9,7 @@ stops being updated. Field changes are appended to history/events_changes.csv.
     python history/important_dates_history.py fetch            # all feeds
     python history/important_dates_history.py fetch --feed vtac --ics saved.ics   # offline test
     python history/important_dates_history.py seed             # one-off seed from dashboard/snapshot
-    python history/important_dates_history.py compare-au --html saved.html        # AU page vs ICS
+    python history/important_dates_history.py compare-au                           # AU page vs the official ICS
     python history/important_dates_history.py validate-own     # check dates/own_events.csv
 
 Exit codes: 0 ok; 1 a feed or the page failed or looked broken (nothing written for it).
@@ -144,7 +144,18 @@ def event_key(feed: str, ev: dict) -> str:
     return "|".join([feed, ev["uid"] or hashlib.md5((ev["title"] + ev["start"]).encode()).hexdigest()[:12], ev["instance"]])
 
 
+def _canon(t: str) -> str:
+    sys.path.insert(0, ROOT)
+    import principal_dates as pdm
+    global _RULES
+    if "_RULES" not in globals():
+        _RULES = pdm.load_rules()
+    return _norm(pdm.normalise(t, _RULES).title or t)
+
+
 def _similar(a: str, b: str) -> bool:
+    if _canon(a) == _canon(b):
+        return True
     wa, wb = set(_norm(a).split()), set(_norm(b).split())
     head = lambda t: _norm(t.split(":")[0])
     return (bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6) or head(a) == head(b)
@@ -203,6 +214,29 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
     return history, changes, {"feed": fid, "seen": len(seen), "added": added, "removed": len(gone), "changed": len(changes)}
 
 
+def fetch_page_events(feed: dict, html_path: str | None = None) -> list[dict]:
+    """The Australian principal dates page as events (the official ICS only looks about two weeks ahead)."""
+    if html_path:
+        html = open(html_path, encoding="utf-8").read()
+    else:
+        sys.path.insert(0, ROOT)
+        from monash_fetch import fetch_html
+        html, _ = fetch_html(feed["url"], allow_wayback=False)   # a stale archive copy would hide changes
+    rows = parse_au_page(html)
+    if len(rows) < 50:
+        raise ValueError(f"AU page parsed to only {len(rows)} rows; layout probably changed")
+    os.makedirs(os.path.join(HERE, "pages"), exist_ok=True)
+    with open(os.path.join(HERE, "pages", "au-principal-dates.txt"), "w", encoding="utf-8") as f:
+        f.write("".join(f"{r['date']}\t{r['title']}\n" for r in rows))
+    out, seen = [], {}
+    for r in rows:
+        n = seen[(r["date"], r["title"])] = seen.get((r["date"], r["title"]), 0) + 1
+        h = hashlib.md5(f"{r['date']}|{r['title']}|{n}".encode()).hexdigest()[:12]
+        out.append({"uid": f"page-{h}", "instance": "", "start": r["date"], "end_incl": r["date"], "all_day": "1",
+                    "title": r["title"], "description": "", "status": "confirmed"})
+    return out
+
+
 def cmd_fetch(a) -> int:
     cfg = load_config()
     today = date.fromisoformat(a.today) if a.today else datetime.now(MEL).date()
@@ -213,8 +247,11 @@ def cmd_fetch(a) -> int:
         if a.feed and feed["id"] != a.feed:
             continue
         try:
-            data = open(a.ics, "rb").read() if a.ics else fetch_ics(feed["url"])
-            events = parse_ics(data, start, end)
+            if feed.get("type") == "page":
+                events, data = fetch_page_events(feed, a.html), b"page"
+            else:
+                data = open(a.ics, "rb").read() if a.ics else fetch_ics(feed["url"])
+                events = parse_ics(data, start, end)
             if not events:
                 if b"BEGIN:VEVENT" not in data:
                     raise ValueError("feed contains no events at all")
@@ -299,7 +336,7 @@ def compare_au(page_rows: list[dict], history: list[dict], today: date) -> list[
     if len(page_rows) < 50:
         raise ValueError(f"AU page parsed to only {len(page_rows)} rows; refusing to compare")
     total_page_rows = len(page_rows)
-    live = [r for r in history if r["feed"] == "au-principal-dates" and not r["removed_on"] and r["last_seen"] == today.isoformat()]
+    live = [r for r in history if r["feed"] == "au-principal-dates-ics" and not r["removed_on"] and r["last_seen"] == today.isoformat()]
     if not live:
         raise ValueError("no Australian ICS events were fetched today; nothing to compare the page with")
     # Only the stretch of time the ICS itself covers: it is a rolling window, so earlier dates are not a gap.
@@ -335,26 +372,17 @@ def compare_au(page_rows: list[dict], history: list[dict], today: date) -> list[
 
 
 def cmd_compare_au(a) -> int:
-    cfg = load_config()
+    """Sanity check: the official ICS against the page rows fetch saved (history/pages/au-principal-dates.txt)."""
     today = datetime.now(MEL).date()
-    if a.html:
-        html = open(a.html, encoding="utf-8").read()
-    else:
-        sys.path.insert(0, ROOT)
-        from monash_fetch import fetch_html
-        html, _ = fetch_html(cfg["au_page"], allow_wayback=False)   # a stale archive copy would hide real gaps
+    path = os.path.join(HERE, "pages", "au-principal-dates.txt")
     try:
-        rows = parse_au_page(html)
+        rows = [dict(zip(("date", "title"), line.rstrip("\n").split("\t", 1))) for line in open(path, encoding="utf-8")]
         checks = compare_au(rows, read_csv(HISTORY), today)
-        # The parsed page text is kept in the repo so the daily Claude review can read it without reaching monash.edu.
-        os.makedirs(os.path.join(HERE, "pages"), exist_ok=True)
-        with open(os.path.join(HERE, "pages", "au-principal-dates.txt"), "w", encoding="utf-8") as f:
-            f.write("".join(f"{r['date']}\t{r['title']}\n" for r in rows))
-    except ValueError as e:
+    except (ValueError, OSError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
     write_csv(CHECKS, CHECK_COLS, checks)
-    print(f"AU page: {len(rows)} rows; {len(checks)} difference(s) vs the ICS")
+    print(f"AU page: {len(rows)} rows; {len(checks) - 1} difference(s) vs the ICS")
     for c in checks[:40]:
         print(f"  {c['kind']}: {c['date']} {c['title']}")
     return 0
@@ -394,9 +422,9 @@ def cmd_validate_own(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    f = sub.add_parser("fetch"); f.add_argument("--feed"); f.add_argument("--ics"); f.add_argument("--today"); f.set_defaults(fn=cmd_fetch)
+    f = sub.add_parser("fetch"); f.add_argument("--feed"); f.add_argument("--ics"); f.add_argument("--html"); f.add_argument("--today"); f.set_defaults(fn=cmd_fetch)
     s = sub.add_parser("seed"); s.add_argument("--today"); s.set_defaults(fn=cmd_seed)
-    c = sub.add_parser("compare-au"); c.add_argument("--html"); c.set_defaults(fn=cmd_compare_au)
+    c = sub.add_parser("compare-au"); c.set_defaults(fn=cmd_compare_au)
     v = sub.add_parser("validate-own"); v.set_defaults(fn=cmd_validate_own)
     a = ap.parse_args(argv)
     return a.fn(a)

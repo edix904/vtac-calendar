@@ -98,13 +98,30 @@ class AuPage(unittest.TestCase):
 
     def test_compare(self):
         rows = self.rows() * 20      # satisfy the minimum-rows guard
-        base = {"feed": "au-principal-dates", "removed_on": "", "last_seen": "2026-01-01"}
+        base = {"feed": "au-principal-dates-ics", "removed_on": "", "last_seen": "2026-01-01"}
         hist = [dict(base, start="2026-01-01", end_incl="2026-01-01", title="University closed: New Year's Day", key="k1"),
                 dict(base, start="2026-02-10", end_incl="2026-02-10", title="Extra ICS only item", key="k2")]
         kinds = {(c["kind"]) for c in h.compare_au(rows, hist, date(2026, 1, 1))}
         self.assertIn("on page, missing from ICS", kinds)
         self.assertIn("in ICS, missing from page", kinds)
         self.assertIn("coverage", kinds)
+
+
+class PageFeed(unittest.TestCase):
+    def test_page_events(self):
+        path = os.path.join(os.path.dirname(h.HERE), "tests/fixtures/au_principal_dates_sample.html")
+        with self.assertRaises(ValueError):       # the sample has fewer than 50 rows
+            h.fetch_page_events({"url": "x"}, path)
+
+    def test_seed_adoption_uses_normalised_titles(self):
+        seed = [{"key": "t|seed-1|", "feed": "t", "uid": "seed-1", "instance": "", "campus": "AUS", "category": "Principal date",
+                 "start": "2026-06-02", "end_incl": "2026-06-02", "all_day": "1", "title": "Course transfer preferences close: Semester 2 (S2-01)",
+                 "description": "", "status": "confirmed", "first_seen": "seed", "last_seen": "seed", "removed_on": "", "source": "seed"}]
+        ev = [{"uid": "page-1", "instance": "", "start": "2026-06-02", "end_incl": "2026-06-02", "all_day": "1", "status": "confirmed",
+               "description": "", "title": "Course transfers: Change of preference deadline at 11.59pm (Melbourne time) for semester two (S2-01)"}]
+        hist, _, st = h.upsert(seed, {"id": "t", "campus": "AUS", "category": "Principal date"}, ev, date(2026, 6, 1))
+        self.assertEqual(len(hist), 1)
+        self.assertEqual(hist[0]["uid"], "page-1")
 
 
 class Own(unittest.TestCase):
