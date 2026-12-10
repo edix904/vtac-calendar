@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""Full-history store for Monash important dates.
+
+Every feed in history/feeds.json is fetched daily. Events are upserted into
+history/events_history.csv (one row per feed + event + instance) so nothing is ever lost when a
+feed drops an item: a future event that vanishes is marked removed (removed_on), a past one simply
+stops being updated. Field changes are appended to history/events_changes.csv.
+
+    python history/important_dates_history.py fetch            # all feeds
+    python history/important_dates_history.py fetch --feed vtac --ics saved.ics   # offline test
+    python history/important_dates_history.py seed             # one-off seed from dashboard/snapshot
+    python history/important_dates_history.py compare-au --html saved.html        # AU page vs ICS
+    python history/important_dates_history.py validate-own     # check dates/own_events.csv
+
+Exit codes: 0 ok; 1 a feed or the page failed or looked broken (nothing written for it).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import sys
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
+
+import requests
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+CONFIG = os.path.join(HERE, "feeds.json")
+HISTORY = os.path.join(HERE, "events_history.csv")
+CHANGES = os.path.join(HERE, "events_changes.csv")
+CHECKS = os.path.join(HERE, "source_checks.csv")
+OWN = os.path.join(ROOT, "dates", "own_events.csv")
+MEL = ZoneInfo("Australia/Melbourne")
+UA = "Mozilla/5.0 (compatible; vtac-calendar-history/1.0)"
+
+HISTORY_COLS = ["key", "feed", "uid", "instance", "campus", "category", "start", "end_incl", "all_day",
+                "title", "description", "status", "first_seen", "last_seen", "removed_on", "source"]
+TRACKED = ["start", "end_incl", "title", "description", "status"]
+CHANGE_COLS = ["seen_on", "key", "field", "old", "new"]
+CHECK_COLS = ["checked_on", "kind", "date", "title", "detail"]
+OWN_COLS = ["start", "end_incl", "title", "kind", "campus", "impact", "source", "added_by", "added_on", "status"]
+OWN_KINDS = {"unplanned event", "monash connect event", "celebration", "outage", "campaign", "volume driver", "other"}
+OWN_CAMPUSES = {"AUS", "MY", "ID", "ALL"}
+OWN_STATUS = {"proposed", "approved", "rejected"}
+
+
+# ----------------------------------------------------------------------------- csv helpers
+def read_csv(path: str) -> list[dict]:
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def write_csv(path: str, cols: list[str], rows: list[dict]) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: r.get(c, "") for c in cols})
+
+
+def load_config(path: str = CONFIG) -> dict:
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# ----------------------------------------------------------------------------- parsing ICS
+def _day(v) -> date:
+    if isinstance(v, datetime):
+        return (v.astimezone(MEL) if v.tzinfo else v).date()
+    return v
+
+
+def parse_ics(data: bytes | str, start: date, end: date) -> list[dict]:
+    """Events of an ICS feed between start and end (recurrences expanded), one dict each."""
+    import icalendar
+    import recurring_ical_events
+    cal = icalendar.Calendar.from_ical(data)
+    out = []
+    for ev in recurring_ical_events.of(cal).between(start, end + timedelta(days=1)):
+        ds = ev.get("DTSTART")
+        if ds is None:
+            continue
+        s = ds.dt
+        all_day = not isinstance(s, datetime)
+        e = ev.get("DTEND").dt if ev.get("DTEND") is not None else None
+        s_day = _day(s)
+        if e is None:
+            e_incl = s_day
+        elif all_day:
+            e_incl = max(_day(e) - timedelta(days=1), s_day)
+        else:
+            e_day = _day(e)
+            # a timed event ending exactly at midnight ends the day before
+            e_incl = e_day - timedelta(days=1) if (isinstance(e, datetime) and e.astimezone(MEL).time() == datetime.min.time() and e_day > s_day) else e_day
+        uid = str(ev.get("UID", ""))
+        rid = ev.get("RECURRENCE-ID")
+        recurring = ev.get("RRULE") is not None or rid is not None
+        out.append({
+            "uid": uid,
+            "instance": s_day.isoformat() if recurring else "",
+            "start": s_day.isoformat(), "end_incl": e_incl.isoformat(), "all_day": "1" if all_day else "0",
+            "title": re.sub(r"\s+", " ", str(ev.get("SUMMARY", ""))).strip(),
+            "description": re.sub(r"\s+", " ", str(ev.get("DESCRIPTION", ""))).strip()[:500],
+            "status": str(ev.get("STATUS", "confirmed")).lower(),
+        })
+    return out
+
+
+def fetch_ics(url: str) -> bytes:
+    r = requests.get(url, headers={"User-Agent": UA}, timeout=60)
+    r.raise_for_status()
+    if b"BEGIN:VCALENDAR" not in r.content[:2000]:
+        raise RuntimeError(f"{url} did not return an ICS calendar")
+    return r.content
+
+
+# ----------------------------------------------------------------------------- upsert
+def event_key(feed: str, ev: dict) -> str:
+    return "|".join([feed, ev["uid"] or hashlib.md5((ev["title"] + ev["start"]).encode()).hexdigest()[:12], ev["instance"]])
+
+
+def _similar(a: str, b: str) -> bool:
+    wa, wb = set(_norm(a).split()), set(_norm(b).split())
+    head = lambda t: _norm(t.split(":")[0])
+    return (bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6) or head(a) == head(b)
+
+
+def _adopt_seed(mine: dict, seen: set, ev: dict, key: str, feed: dict) -> bool:
+    """A live event that matches a seed row (same dates, similar title) takes over that row's history."""
+    for r in mine.values():
+        if r["first_seen"] == "seed" and r["start"] == ev["start"] and r["end_incl"] == ev["end_incl"] and _similar(r["title"], ev["title"]):
+            del mine[r["key"]]
+            r.update({"key": key, "uid": ev["uid"], "instance": ev["instance"], "source": "feed (seeded)",
+                      **{c: ev.get(c, "") for c in ("all_day", "description", "status")}})
+            r["title"] = ev["title"]
+            mine[key] = r
+            seen.add(key)
+            return True
+    return False
+
+
+def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min_keep: float = 0.5) -> tuple[list[dict], list[dict], dict]:
+    """Merge one feed's current events into the history. Returns (history, changes, stats).
+
+    Raises ValueError when the feed shrank suspiciously (fewer than min_keep of its known future events)."""
+    fid, now = feed["id"], today.isoformat()
+    mine = {r["key"]: r for r in history if r["feed"] == fid}
+    seen: set[str] = set()
+    changes, added = [], 0
+    new_rows = []
+    for ev in events:
+        k = event_key(fid, ev)
+        if k in seen:      # duplicate UID+instance in one feed: keep the first
+            continue
+        seen.add(k)
+        row = mine.get(k)
+        if row is None:
+            if _adopt_seed(mine, seen, ev, k, feed):
+                mine[k]["last_seen"], mine[k]["removed_on"] = now, ""
+                continue
+            new_rows.append({"key": k, "feed": fid, "campus": feed["campus"], "category": feed["category"],
+                             "first_seen": now, "last_seen": now, "removed_on": "", "source": "feed", **{c: ev.get(c, "") for c in ("uid", "instance", "start", "end_incl", "all_day", "title", "description", "status")}})
+            added += 1
+            continue
+        for f in TRACKED:
+            if row.get(f, "") != ev.get(f, ""):
+                changes.append({"seen_on": now, "key": k, "field": f, "old": row.get(f, ""), "new": ev.get(f, "")})
+                row[f] = ev.get(f, "")
+        row["all_day"] = ev.get("all_day", row.get("all_day", ""))
+        row["last_seen"], row["removed_on"] = now, ""
+    future_known = [r for r in mine.values() if r["start"] >= now and not r["removed_on"]]
+    gone = [r for r in future_known if r["key"] not in seen]
+    if future_known and len(future_known) - len(gone) < min_keep * len(future_known):
+        raise ValueError(f"{fid}: only {len(future_known) - len(gone)} of {len(future_known)} known future events are still in the feed")
+    for r in gone:
+        r["removed_on"] = now
+    history = history + new_rows
+    return history, changes, {"feed": fid, "seen": len(seen), "added": added, "removed": len(gone), "changed": len(changes)}
+
+
+def cmd_fetch(a) -> int:
+    cfg = load_config()
+    today = date.fromisoformat(a.today) if a.today else datetime.now(MEL).date()
+    start, end = date.fromisoformat(cfg["history_start"]), today + timedelta(days=cfg["days_forward"])
+    history, bad = read_csv(HISTORY), 0
+    all_changes = read_csv(CHANGES)
+    for feed in cfg["feeds"]:
+        if a.feed and feed["id"] != a.feed:
+            continue
+        try:
+            data = open(a.ics, "rb").read() if a.ics else fetch_ics(feed["url"])
+            events = parse_ics(data, start, end)
+            if not events:
+                raise ValueError("feed parsed to zero events")
+            history, ch, st = upsert(history, feed, events, today)
+        except Exception as e:  # noqa: BLE001 - one bad feed must not stop the others
+            print(f"ERROR {feed['id']}: {e}", file=sys.stderr)
+            bad += 1
+            continue
+        all_changes += ch
+        print(f"{st['feed']}: {st['seen']} events, {st['added']} new, {st['removed']} removed, {st['changed']} field changes")
+    history.sort(key=lambda r: (r["start"], r["feed"], r["key"]))
+    write_csv(HISTORY, HISTORY_COLS, history)
+    write_csv(CHANGES, CHANGE_COLS, all_changes)
+    return 1 if bad else 0
+
+
+# ----------------------------------------------------------------------------- seed
+SEED_FEED = {"Monash principal dates": "au-principal-dates", "Semester summary view": "semester-summary",
+             "Monash holidays": "university-holidays", "NON University holidays": "non-university-holidays",
+             "VTAC key dates": "vtac", "Monash Malaysia principal dates": "my-principal-dates",
+             "Monash Indonesia principal dates": "id-principal-dates"}
+
+
+def cmd_seed(a) -> int:
+    """One-off: load the dashboard's listings (every date the sheet knew since 2023) as the starting history."""
+    cfg = {f["id"]: f for f in load_config()["feeds"]}
+    snap = json.load(open(os.path.join(ROOT, "dashboard", "snapshot", "listings.json"), encoding="utf-8"))["records"]
+    today = a.today or datetime.now(MEL).date().isoformat()
+    history = read_csv(HISTORY)
+    have = {r["key"] for r in history}
+    n = 0
+    for rec in snap:
+        for cal in rec["calendars"]:
+            fid = SEED_FEED.get(cal)
+            if not fid:
+                continue
+            h = hashlib.md5(f"{rec['title']}|{rec['start']}|{rec['end']}".encode()).hexdigest()[:12]
+            key = f"{fid}|seed-{h}|"
+            if key in have:
+                continue
+            have.add(key)
+            history.append({"key": key, "feed": fid, "uid": f"seed-{h}", "instance": "", "campus": cfg[fid]["campus"],
+                            "category": cfg[fid]["category"], "start": rec["start"], "end_incl": rec["end"], "all_day": "1",
+                            "title": rec["title"], "description": "", "status": "confirmed", "first_seen": "seed",
+                            "last_seen": "seed", "removed_on": "", "source": "seed from dashboard snapshot " + today})
+            n += 1
+    history.sort(key=lambda r: (r["start"], r["feed"], r["key"]))
+    write_csv(HISTORY, HISTORY_COLS, history)
+    print(f"seeded {n} rows ({len(history)} total)")
+    return 0
+
+
+# ----------------------------------------------------------------------------- AU page vs ICS
+def _norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def parse_au_page(html: str) -> list[dict]:
+    """Rows of the Australian principal dates table (#datesTable): month header rows carry the year and month."""
+    from bs4 import BeautifulSoup
+    table = BeautifulSoup(html, "html.parser").find(id="datesTable")
+    if table is None:
+        raise ValueError("principal dates table (#datesTable) not found; the page layout changed")
+    out, year, month = [], None, None
+    for tr in table.find_all("tr"):
+        if tr.find("th"):
+            year, month = int(tr.get("data-date-year")), int(tr.get("data-date-month"))
+            continue
+        tds = tr.find_all("td")
+        m = re.search(r"(\d{1,2})\s*$", tds[0].get_text(" ", strip=True)) if len(tds) >= 2 else None
+        if not m or year is None:
+            continue
+        out.append({"date": date(year, month, int(m.group(1))).isoformat(),
+                    "title": re.sub(r"\s+", " ", tds[1].get_text(" ", strip=True))})
+    return out
+
+
+def compare_au(page_rows: list[dict], history: list[dict], today: date) -> list[dict]:
+    """Page rows with no matching ICS event (same date, similar title) and the reverse, for the page's own date range."""
+    if len(page_rows) < 50:
+        raise ValueError(f"AU page parsed to only {len(page_rows)} rows; refusing to compare")
+    lo, hi = min(r["date"] for r in page_rows), max(r["date"] for r in page_rows)
+    ics = [r for r in history if r["feed"] == "au-principal-dates" and not r["removed_on"] and lo <= r["start"] <= hi]
+
+    def covers(r, day):
+        return r["start"] <= day <= r["end_incl"]
+
+    def similar(a, b):
+        wa, wb = set(_norm(a).split()), set(_norm(b).split())
+        return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6
+
+    now, out = today.isoformat(), []
+    for p in page_rows:
+        if not any(covers(r, p["date"]) and similar(r["title"], p["title"]) for r in ics):
+            out.append({"checked_on": now, "kind": "on page, missing from ICS", "date": p["date"], "title": p["title"], "detail": ""})
+    pdays = {}
+    for p in page_rows:
+        pdays.setdefault(p["date"], []).append(p["title"])
+    for r in ics:
+        if not any(similar(r["title"], t) for d, ts in pdays.items() if r["start"] <= d <= r["end_incl"] for t in ts):
+            out.append({"checked_on": now, "kind": "in ICS, missing from page", "date": r["start"], "title": r["title"], "detail": r["key"]})
+    return out
+
+
+def cmd_compare_au(a) -> int:
+    cfg = load_config()
+    today = datetime.now(MEL).date()
+    if a.html:
+        html = open(a.html, encoding="utf-8").read()
+    else:
+        sys.path.insert(0, ROOT)
+        from monash_fetch import fetch_html
+        html, _ = fetch_html(cfg["au_page"], allow_wayback=False)   # a stale archive copy would hide real gaps
+    try:
+        rows = parse_au_page(html)
+        checks = compare_au(rows, read_csv(HISTORY), today)
+        # The parsed page text is kept in the repo so the daily Claude review can read it without reaching monash.edu.
+        os.makedirs(os.path.join(HERE, "pages"), exist_ok=True)
+        with open(os.path.join(HERE, "pages", "au-principal-dates.txt"), "w", encoding="utf-8") as f:
+            f.write("".join(f"{r['date']}\t{r['title']}\n" for r in rows))
+    except ValueError as e:
+        print(f"ERROR: {e}", file=sys.stderr)
+        return 1
+    write_csv(CHECKS, CHECK_COLS, checks)
+    print(f"AU page: {len(rows)} rows; {len(checks)} difference(s) vs the ICS")
+    for c in checks[:40]:
+        print(f"  {c['kind']}: {c['date']} {c['title']}")
+    return 0
+
+
+# ----------------------------------------------------------------------------- own events
+def validate_own(rows: list[dict]) -> list[str]:
+    errs = []
+    for i, r in enumerate(rows, start=2):
+        try:
+            s = date.fromisoformat(r["start"])
+            e = date.fromisoformat(r["end_incl"] or r["start"])
+            if e < s:
+                errs.append(f"row {i}: end before start")
+        except ValueError:
+            errs.append(f"row {i}: start/end_incl must be YYYY-MM-DD")
+        if not r["title"].strip():
+            errs.append(f"row {i}: title is empty")
+        if r["kind"].strip().lower() not in OWN_KINDS:
+            errs.append(f"row {i}: kind must be one of {sorted(OWN_KINDS)}")
+        if r["campus"].strip().upper() not in OWN_CAMPUSES:
+            errs.append(f"row {i}: campus must be one of {sorted(OWN_CAMPUSES)}")
+        if r["status"].strip().lower() not in OWN_STATUS:
+            errs.append(f"row {i}: status must be one of {sorted(OWN_STATUS)}")
+    return errs
+
+
+def cmd_validate_own(a) -> int:
+    rows = read_csv(OWN)
+    errs = validate_own(rows)
+    for e in errs:
+        print("ERROR", e, file=sys.stderr)
+    print(f"{len(rows)} own event row(s), {len(errs)} problem(s)")
+    return 1 if errs else 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    f = sub.add_parser("fetch"); f.add_argument("--feed"); f.add_argument("--ics"); f.add_argument("--today"); f.set_defaults(fn=cmd_fetch)
+    s = sub.add_parser("seed"); s.add_argument("--today"); s.set_defaults(fn=cmd_seed)
+    c = sub.add_parser("compare-au"); c.add_argument("--html"); c.set_defaults(fn=cmd_compare_au)
+    v = sub.add_parser("validate-own"); v.set_defaults(fn=cmd_validate_own)
+    a = ap.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
