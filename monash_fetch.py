@@ -29,8 +29,9 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 CHALLENGE = re.compile(r"<title>\s*Just a moment|cf-challenge|challenges\.cloudflare\.com/turnstile", re.I)
 
 
-def looks_ok(html: str) -> bool:
-    return bool(html) and not CHALLENGE.search(html[:20000]) and "<table" in html
+def looks_ok(html: str, expect: str | None = None) -> bool:
+    """Not a challenge page, has a table, and (if given) contains the marker the caller needs."""
+    return bool(html) and not CHALLENGE.search(html[:20000]) and "<table" in html and (not expect or expect in html)
 
 
 def via_requests(url: str) -> str | None:
@@ -41,7 +42,7 @@ def via_requests(url: str) -> str | None:
         return None
 
 
-def via_browser(url: str, wait_s: int = 60) -> str | None:
+def via_browser(url: str, wait_s: int = 60, expect: str | None = None) -> str | None:
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -53,6 +54,7 @@ def via_browser(url: str, wait_s: int = 60) -> str | None:
             browser = p.chromium.launch(
                 proxy={"server": proxy} if proxy else None,
                 executable_path=exe or None,
+                channel=None if exe else "chromium",   # full new-headless Chromium, harder to fingerprint than the headless shell
                 args=["--disable-blink-features=AutomationControlled"])
             page = browser.new_context(user_agent=UA, locale="en-AU",
                                        viewport={"width": 1366, "height": 900}).new_page()
@@ -61,6 +63,12 @@ def via_browser(url: str, wait_s: int = 60) -> str | None:
                 if not re.search(r"just a moment", page.title(), re.I):
                     break
                 page.wait_for_timeout(1000)
+            if expect:   # the table can be filled in by script after the challenge clears
+                m = re.search(r'id="([^"]+)"', expect)
+                try:
+                    page.wait_for_selector(f"#{m.group(1)}" if m else expect, timeout=30000, state="attached")
+                except Exception:  # noqa: BLE001 - the caller reports what came back
+                    pass
             page.wait_for_timeout(1500)
             html = page.content()
             browser.close()
@@ -105,18 +113,30 @@ def via_wayback(url: str) -> tuple[str, str] | None:
     return None
 
 
-def fetch_html(url: str, allow_wayback: bool = True) -> tuple[str, str]:
-    for name, fn in (("requests", via_requests), ("browser", via_browser)):
-        html = fn(url)
-        if html and looks_ok(html):
-            print(f"fetched {url} via {name}", file=sys.stderr)
-            return html, "live"
+def fetch_html(url: str, allow_wayback: bool = True, expect: str | None = None,
+               attempts: int = 3, last_html: list | None = None) -> tuple[str, str]:
+    """expect: text the real page must contain (e.g. 'id="datesTable"'). A page without it counts as
+    blocked and is retried, with a growing wait, before the Wayback fallback. The last body seen is
+    appended to last_html so the caller can save it for diagnosis."""
+    for attempt in range(1, attempts + 1):
+        for name, fn in (("requests", via_requests),
+                         ("browser", lambda u: via_browser(u, expect=expect))):
+            html = fn(url)
+            if html and last_html is not None:
+                last_html.append((name, html))
+            if html and looks_ok(html, expect):
+                print(f"fetched {url} via {name} (attempt {attempt})", file=sys.stderr)
+                return html, "live"
+            print(f"{name} attempt {attempt}: not usable ({len(html or '')} bytes, "
+                  f"title={re.findall(r'<title>(.*?)</title>', html or '', re.I | re.S)[:1]})", file=sys.stderr)
+        if attempt < attempts:
+            time.sleep(30 * attempt)
     if allow_wayback:
         got = via_wayback(url)
-        if got:
+        if got and looks_ok(got[0], expect):
             print(f"fetched {url} via Wayback ({got[1]})", file=sys.stderr)
             return got
-    raise RuntimeError(f"could not fetch {url} (Cloudflare challenge not cleared, no usable Wayback snapshot)")
+    raise RuntimeError(f"could not fetch {url} (blocked or page without the expected content after {attempts} attempts)")
 
 
 def main(argv=None) -> int:

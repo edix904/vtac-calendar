@@ -66,6 +66,15 @@ jobs:
             git commit -m "Important dates history updated $(TZ=Australia/Melbourne date +%F)"
             git pull -q --rebase && git push
           fi
+      - name: Keep the page the runner saw when the fetch failed
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: au-page-debug
+          path: history/debug/
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Fail if a feed or the page check needs attention
         if: steps.fetch.outputs.code != '0' || steps.au.outputs.code != '0'
         run: |

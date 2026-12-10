@@ -280,7 +280,15 @@ def fetch_page_events(feed: dict, html_path: str | None = None) -> list[dict]:
     else:
         sys.path.insert(0, ROOT)
         from monash_fetch import fetch_html
-        html, _ = fetch_html(feed["url"], allow_wayback=False)   # a stale archive copy would hide changes
+        seen: list = []
+        try:   # a stale archive copy would hide changes, so no Wayback
+            html, _ = fetch_html(feed["url"], allow_wayback=False, expect='id="datesTable"', last_html=seen)
+        except RuntimeError:
+            os.makedirs(os.path.join(HERE, "debug"), exist_ok=True)   # uploaded by the workflow for diagnosis
+            for i, (name, body) in enumerate(seen):
+                with open(os.path.join(HERE, "debug", f"au-page-{i}-{name}.html"), "w", encoding="utf-8") as f:
+                    f.write(body)
+            raise
     rows = parse_au_page(html)
     if len(rows) < 50:
         raise ValueError(f"AU page parsed to only {len(rows)} rows; layout probably changed")
