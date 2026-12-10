@@ -248,3 +248,34 @@ Revert a review commit to undo its corrections.
 Tests: `python -m unittest test_principal_dates.py`, `node dashboard/test_normalise.js` and
 `node dashboard/test_important_dates.js`; `node dashboard/review_check.js` checks the review rules against the
 latest snapshot.
+
+# Important dates history (`history/`, `dates/`)
+
+The feeds above only show what is current, so this keeps every date ever seen. `history/important_dates_history.py`
+fetches each feed in `history/feeds.json` daily (the Australian principal dates page, because the official staff key-dates ICS only looks about two weeks ahead; the ICS itself as a cross-check; the Semester summary,
+University holidays and Non University holidays Google calendars, plus the VTAC, Malaysia and Indonesia feeds built above)
+and upserts them into `history/events_history.csv`:
+
+- one row per feed + event + instance, with `first_seen`, `last_seen` and `removed_on`;
+- a future event that disappears from its feed is kept and marked removed; a past one is simply not updated;
+- field changes (a moved date, a reworded title) are appended to `history/events_changes.csv`;
+- a feed that returns nothing, or loses more than half its known future events, is left untouched and fails the run.
+
+`history/source_checks.csv` lists dates on the [Australian principal dates page](https://www.monash.edu/students/admin/dates/principal-dates)
+that the official ICS lacks within the ICS's own date range, and the reverse. The parsed page text is saved to `history/pages/au-principal-dates.txt` so the daily Claude review can read
+it without reaching monash.edu.
+
+`dates/own_events.csv` is the intake for Monash Connect's own events and things that moved volume (outages, campaigns, celebrations).
+Rows are added as `proposed`, reviewed by the Insights team and set to `approved`. `python history/important_dates_history.py validate-own` checks it.
+
+`history/events_history.csv` was seeded once (`seed`) from `dashboard/snapshot/listings.json`, every date the Calendar Dashboard sheet knew since 2023;
+the first live fetch adopts matching seed rows so nothing is duplicated.
+
+**Changes, removals and review.** A date that moves or is reworded (same normalised title, or same day) is one event that changed: the existing row is
+updated, the change is logged in `events_changes.csv` and a `moved` or `reworded` item goes to `history/review_items.csv`. A future date that vanishes
+is kept in the history, marked removed, and listed as `removed`; a new future date is listed as `added`; page and ICS differences are `ics_mismatch`.
+`history/important_dates_current.csv` is what reports read: live dates only, one version of each, minus any date a decision dropped.
+`history/decisions.csv` is the audit trail of decisions on review items (decided_on, item_id, decision, decided_by, reason, change_made).
+
+Workflow: `.github/workflows/important-dates-history.yml` (15:30 UTC daily, 02:30 Melbourne in summer, and on pull requests as a dry run).
+Tests: `python -m unittest history/test_important_dates_history.py`.

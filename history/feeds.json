@@ -1,0 +1,59 @@
+{
+  "history_start": "2023-01-01",
+  "days_forward": 800,
+  "feeds": [
+    {
+      "id": "au-principal-dates",
+      "name": "Monash principal dates",
+      "category": "Principal date",
+      "campus": "AUS",
+      "type": "page",
+      "url": "https://www.monash.edu/students/admin/dates/principal-dates"
+    },
+    {
+      "id": "au-principal-dates-ics",
+      "name": "Monash principal dates (official ICS, about two weeks ahead)",
+      "category": "Principal date",
+      "campus": "AUS",
+      "url": "https://connect.apps.monash.edu/assets/ical/key-dates/australia-staff.ics",
+      "role": "check"
+    },
+    {
+      "id": "semester-summary",
+      "name": "Semester summary view",
+      "category": "Semester",
+      "campus": "AUS",
+      "url": "http://calendar.google.com/ical/monash.edu_2ftff3evfm3nv3i4cbqdpvf178%40group.calendar.google.com/public/basic.ics",
+      "disabled": "Not needed: Australian academic weeks, breaks, swot vac and exams are derived from the principal dates (they matched this calendar exactly for 2023 to 2026). Its public ICS returns 404 from GitHub runners (checked 2026-12-10); remove this key if it becomes reachable."
+    },
+    {
+      "id": "university-holidays",
+      "name": "Monash holidays",
+      "category": "Monash holiday",
+      "campus": "AUS",
+      "url": "http://calendar.google.com/ical/hrmonash%40gmail.com/public/basic.ics"
+    },
+    {
+      "id": "vtac",
+      "name": "VTAC key dates",
+      "category": "VTAC date",
+      "campus": "AUS",
+      "url": "https://raw.githubusercontent.com/edix904/vtac-calendar/main/vtac.ics"
+    },
+    {
+      "id": "my-principal-dates",
+      "name": "Monash Malaysia principal dates",
+      "category": "Principal date",
+      "campus": "MY",
+      "url": "https://raw.githubusercontent.com/edix904/vtac-calendar/main/monash-malaysia.ics"
+    },
+    {
+      "id": "id-principal-dates",
+      "name": "Monash Indonesia principal dates",
+      "category": "Principal date",
+      "campus": "ID",
+      "url": "https://raw.githubusercontent.com/edix904/vtac-calendar/main/monash-indonesia.ics"
+    }
+  ],
+  "au_page": "https://www.monash.edu/students/admin/dates/principal-dates"
+}

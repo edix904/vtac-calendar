@@ -1,0 +1,73 @@
+name: Important dates history
+
+# Fetches every important-dates feed, keeps the full history in history/*.csv and checks the
+# Australian ICS against the published principal dates page. The staging lakehouse notebook reads
+# these CSVs. Runs at 02:30 Melbourne (15:30 UTC in summer), before the 03:00 daily pipeline reads
+# them. The VTAC (20:17 UTC) and Malaysia/Indonesia (20:41 UTC) scrapers have run by then.
+on:
+  schedule:
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+    inputs:
+      allow_drop:
+        description: "Accept a feed that lost more than half its known future dates (a genuine upstream change, e.g. re-keyed IDs)"
+        type: boolean
+        default: false
+  # On pull requests: tests and a live fetch, nothing committed.
+  pull_request:
+    paths: [history/**, dates/**, requirements.txt, .github/workflows/important-dates-history.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: important-dates-history-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt playwright
+          python -m playwright install --with-deps chromium
+      - name: Tests and own-events check
+        run: |
+          python -m unittest -v history/test_important_dates_history.py
+          python history/important_dates_history.py validate-own
+      # Exit 1 means a feed failed or looked broken: that feed is left as it was, the others are updated.
+      - name: Fetch feeds into the history
+        id: fetch
+        run: |
+          set +e
+          python history/important_dates_history.py fetch ${{ inputs.allow_drop && '--allow-drop' || '' }}
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Check the Australian ICS against the principal dates page
+        id: au
+        run: |
+          set +e
+          python history/important_dates_history.py compare-au
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Commit if anything changed
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/events_history.csv history/events_changes.csv history/source_checks.csv history/review_items.csv history/decisions.csv history/important_dates_current.csv history/pages
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "Important dates history updated $(TZ=Australia/Melbourne date +%F)"
+            git pull -q --rebase && git push
+          fi
+      - name: Fail if a feed or the page check needs attention
+        if: steps.fetch.outputs.code != '0' || steps.au.outputs.code != '0'
+        run: |
+          echo "::error::A feed failed (fetch exit ${{ steps.fetch.outputs.code }}) or the AU page check failed (exit ${{ steps.au.outputs.code }}). See those steps."
+          exit 1
