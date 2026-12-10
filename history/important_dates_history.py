@@ -114,12 +114,29 @@ def parse_ics(data: bytes | str, start: date, end: date) -> list[dict]:
     return out
 
 
+def _variants(url: str) -> list[str]:
+    """Google redirects /ical/ID/ to /calendar/ical/ID/ with the @ unescaped, which can 404: try the escaped form too."""
+    out = [url]
+    m = re.match(r"https?://calendar\.google\.com/ical/([^/]+)/public/basic\.ics", url)
+    if m:
+        cid = m.group(1).replace("@", "%40")
+        out.append(f"https://calendar.google.com/calendar/ical/{cid}/public/basic.ics")
+    return out
+
+
 def fetch_ics(url: str) -> bytes:
-    r = requests.get(url, headers={"User-Agent": UA}, timeout=60)
-    r.raise_for_status()
-    if b"BEGIN:VCALENDAR" not in r.content[:2000]:
-        raise RuntimeError(f"{url} did not return an ICS calendar")
-    return r.content
+    tried = []
+    for u in _variants(url):
+        try:
+            r = requests.get(u, headers={"User-Agent": UA}, timeout=60)
+        except requests.RequestException as e:
+            tried.append(f"{u}: {e}")
+            continue
+        if r.ok and b"BEGIN:VCALENDAR" in r.content[:2000]:
+            print(f"  fetched {u} ({len(r.content)} bytes, {r.content.count(b'BEGIN:VEVENT')} VEVENT)", file=sys.stderr)
+            return r.content
+        tried.append(f"{u}: HTTP {r.status_code} (final {r.url})")
+    raise RuntimeError("; ".join(tried))
 
 
 # ----------------------------------------------------------------------------- upsert
@@ -176,7 +193,7 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
                 row[f] = ev.get(f, "")
         row["all_day"] = ev.get("all_day", row.get("all_day", ""))
         row["last_seen"], row["removed_on"] = now, ""
-    future_known = [r for r in mine.values() if r["start"] >= now and not r["removed_on"]]
+    future_known = [r for r in mine.values() if r["start"] >= now and not r["removed_on"] and r["first_seen"] != "seed"]
     gone = [r for r in future_known if r["key"] not in seen]
     if future_known and len(future_known) - len(gone) < min_keep * len(future_known):
         raise ValueError(f"{fid}: only {len(future_known) - len(gone)} of {len(future_known)} known future events are still in the feed")
@@ -288,15 +305,20 @@ def compare_au(page_rows: list[dict], history: list[dict], today: date) -> list[
         wa, wb = set(_norm(a).split()), set(_norm(b).split())
         return bool(wa and wb) and len(wa & wb) / min(len(wa), len(wb)) >= 0.6
 
+    sys.path.insert(0, ROOT)
+    import principal_dates as pdm
+    rules = pdm.load_rules()
+    canon = lambda t: _norm(pdm.normalise(t, rules).title or t)
     now, out = today.isoformat(), []
     for p in page_rows:
-        if not any(covers(r, p["date"]) and similar(r["title"], p["title"]) for r in ics):
-            out.append({"checked_on": now, "kind": "on page, missing from ICS", "date": p["date"], "title": p["title"], "detail": ""})
-    pdays = {}
-    for p in page_rows:
-        pdays.setdefault(p["date"], []).append(p["title"])
+        p["canon"] = canon(p["title"])
     for r in ics:
-        if not any(similar(r["title"], t) for d, ts in pdays.items() if r["start"] <= d <= r["end_incl"] for t in ts):
+        r["canon"] = canon(r["title"])
+    for p in page_rows:
+        if not any(covers(r, p["date"]) and (r["canon"] == p["canon"] or similar(r["canon"], p["canon"])) for r in ics):
+            out.append({"checked_on": now, "kind": "on page, missing from ICS", "date": p["date"], "title": p["title"], "detail": ""})
+    for r in ics:
+        if not any(r["canon"] == p["canon"] or similar(r["canon"], p["canon"]) for p in page_rows if r["start"] <= p["date"] <= r["end_incl"]):
             out.append({"checked_on": now, "kind": "in ICS, missing from page", "date": r["start"], "title": r["title"], "detail": r["key"]})
     return out
 
