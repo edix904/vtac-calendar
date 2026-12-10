@@ -24,7 +24,7 @@
       "category": "Semester",
       "campus": "AUS",
       "url": "http://calendar.google.com/ical/monash.edu_2ftff3evfm3nv3i4cbqdpvf178%40group.calendar.google.com/public/basic.ics",
-      "disabled": "Public ICS returns 404 from GitHub runners (checked 2026-12-10). Remove this key once the calendar is public or a working address is set."
+      "disabled": "Not needed: Australian academic weeks, breaks, swot vac and exams are derived from the principal dates (they matched this calendar exactly for 2023 to 2026). Its public ICS returns 404 from GitHub runners (checked 2026-12-10); remove this key if it becomes reachable."
     },
     {
       "id": "university-holidays",
@@ -32,13 +32,6 @@
       "category": "Monash holiday",
       "campus": "AUS",
       "url": "http://calendar.google.com/ical/hrmonash%40gmail.com/public/basic.ics"
-    },
-    {
-      "id": "non-university-holidays",
-      "name": "NON University holidays",
-      "category": "Non-university holiday",
-      "campus": "AUS",
-      "url": "http://calendar.google.com/ical/0lhi4bfs8s31tpe8secl3j67f4%40group.calendar.google.com/public/basic.ics"
     },
     {
       "id": "vtac",
