@@ -34,6 +34,9 @@ CONFIG = os.path.join(HERE, "feeds.json")
 HISTORY = os.path.join(HERE, "events_history.csv")
 CHANGES = os.path.join(HERE, "events_changes.csv")
 CHECKS = os.path.join(HERE, "source_checks.csv")
+REVIEW = os.path.join(HERE, "review_items.csv")
+DECISIONS = os.path.join(HERE, "decisions.csv")
+CURRENT = os.path.join(HERE, "important_dates_current.csv")
 OWN = os.path.join(ROOT, "dates", "own_events.csv")
 MEL = ZoneInfo("Australia/Melbourne")
 UA = "Mozilla/5.0 (compatible; vtac-calendar-history/1.0)"
@@ -43,6 +46,9 @@ HISTORY_COLS = ["key", "feed", "uid", "instance", "campus", "category", "start",
 TRACKED = ["start", "end_incl", "title", "description", "status"]
 CHANGE_COLS = ["seen_on", "key", "field", "old", "new"]
 CHECK_COLS = ["checked_on", "kind", "date", "title", "detail"]
+REVIEW_COLS = ["raised_on", "item_id", "kind", "feed", "key", "date", "old", "new", "days_ahead", "status", "detail"]
+DECISION_COLS = ["decided_on", "item_id", "decision", "decided_by", "reason", "change_made"]
+DECISIONS_DROP = {"drop"}
 OWN_COLS = ["start", "end_incl", "title", "kind", "campus", "impact", "source", "added_by", "added_on", "status"]
 OWN_KINDS = {"unplanned event", "monash connect event", "celebration", "outage", "campaign", "volume driver", "other"}
 OWN_CAMPUSES = {"AUS", "MY", "ID", "ALL"}
@@ -175,15 +181,25 @@ def _adopt_seed(mine: dict, seen: set, ev: dict, key: str, feed: dict) -> bool:
     return False
 
 
-def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min_keep: float = 0.5) -> tuple[list[dict], list[dict], dict]:
-    """Merge one feed's current events into the history. Returns (history, changes, stats).
+def _review(now: str, kind: str, feed: str, key: str, date_: str, old: str, new: str, detail: str = "") -> dict:
+    iid = hashlib.md5(f"{kind}|{key}|{old}|{new}".encode()).hexdigest()[:12]
+    ahead = (date.fromisoformat(date_) - date.fromisoformat(now)).days if date_ else ""
+    return {"raised_on": now, "item_id": iid, "kind": kind, "feed": feed, "key": key, "date": date_, "old": old, "new": new,
+            "days_ahead": ahead, "status": "open", "detail": detail}
 
-    Raises ValueError when the feed shrank suspiciously (fewer than min_keep of its known future events)."""
+
+def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min_keep: float = 0.5):
+    """Merge one feed's current events into the history. Returns (history, changes, stats, review_items).
+
+    A moved date (same normalised title, different start) or a reworded title (same start) is one event that
+    changed: the existing row is updated and the change logged, not a removal plus a new row. Dates that
+    vanished or appeared are kept and listed as review items. Raises ValueError when the feed shrank
+    suspiciously (fewer than min_keep of its known future events)."""
     fid, now = feed["id"], today.isoformat()
     mine = {r["key"]: r for r in history if r["feed"] == fid}
+    had_live = any(r["first_seen"] != "seed" for r in mine.values())
     seen: set[str] = set()
-    changes, added = [], 0
-    new_rows = []
+    changes, review, new_rows = [], [], []
     for ev in events:
         k = event_key(fid, ev)
         if k in seen:      # duplicate UID+instance in one feed: keep the first
@@ -196,11 +212,12 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
                 continue
             new_rows.append({"key": k, "feed": fid, "campus": feed["campus"], "category": feed["category"],
                              "first_seen": now, "last_seen": now, "removed_on": "", "source": "feed", **{c: ev.get(c, "") for c in ("uid", "instance", "start", "end_incl", "all_day", "title", "description", "status")}})
-            added += 1
             continue
         for f in TRACKED:
             if row.get(f, "") != ev.get(f, ""):
                 changes.append({"seen_on": now, "key": k, "field": f, "old": row.get(f, ""), "new": ev.get(f, "")})
+                if f in ("start", "title") and row["start"] >= now:
+                    review.append(_review(now, "moved" if f == "start" else "reworded", fid, k, ev["start"], row.get(f, ""), ev.get(f, ""), row["title"]))
                 row[f] = ev.get(f, "")
         row["all_day"] = ev.get("all_day", row.get("all_day", ""))
         row["last_seen"], row["removed_on"] = now, ""
@@ -208,10 +225,42 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
     gone = [r for r in future_known if r["key"] not in seen]
     if future_known and len(future_known) - len(gone) < min_keep * len(future_known):
         raise ValueError(f"{fid}: only {len(future_known) - len(gone)} of {len(future_known)} known future events are still in the feed")
+    # Pair what vanished with what appeared: one event that moved or was reworded, not two.
+    for g in list(gone):
+        match = next((n for n in new_rows if _canon(n["title"]) == _canon(g["title"]) and n["start"] != g["start"]), None)
+        kind = "moved"
+        if match is None:
+            same_day = [n for n in new_rows if n["start"] == g["start"]]
+            gone_same_day = [x for x in gone if x["start"] == g["start"]]
+            if len(same_day) == 1 and len(gone_same_day) == 1:
+                match, kind = same_day[0], "reworded"
+        if match is None:
+            continue
+        for f in TRACKED:
+            if g.get(f, "") != match.get(f, ""):
+                changes.append({"seen_on": now, "key": g["key"], "field": f, "old": g.get(f, ""), "new": match.get(f, "")})
+        review.append(_review(now, kind, fid, g["key"], match["start"], g["start"] if kind == "moved" else g["title"],
+                              match["start"] if kind == "moved" else match["title"], g["title"]))
+        g.update({c: match.get(c, "") for c in TRACKED + ["all_day"]})
+        g["last_seen"], g["removed_on"] = now, ""
+        mine[match["key"]] = g
+        seen.add(match["key"])
+        new_rows.remove(match)
+        gone.remove(g)
     for r in gone:
         r["removed_on"] = now
+        review.append(_review(now, "removed", fid, r["key"], r["start"], r["title"], "", "no longer in the feed"))
+    if had_live:
+        for r in new_rows:
+            review.append(_review(now, "added", fid, r["key"], r["start"], "", r["title"], "new in the feed"))
+    elif feed.get("type") == "page" and events:
+        lo, hi = min(e["start"] for e in events), max(e["start"] for e in events)
+        for r in mine.values():
+            if r["first_seen"] == "seed" and lo <= r["start"] <= hi and r["start"] >= now:
+                review.append(_review(now, "seed_unmatched", fid, r["key"], r["start"], r["title"], "", "seeded from the sheet but not on the page"))
     history = history + new_rows
-    return history, changes, {"feed": fid, "seen": len(seen), "added": added, "removed": len(gone), "changed": len(changes)}
+    stats = {"feed": fid, "seen": len(seen), "added": len(new_rows), "removed": len(gone), "changed": len(changes), "review": len(review)}
+    return history, changes, stats, review
 
 
 def fetch_page_events(feed: dict, html_path: str | None = None) -> list[dict]:
@@ -230,11 +279,30 @@ def fetch_page_events(feed: dict, html_path: str | None = None) -> list[dict]:
         f.write("".join(f"{r['date']}\t{r['title']}\n" for r in rows))
     out, seen = [], {}
     for r in rows:
-        n = seen[(r["date"], r["title"])] = seen.get((r["date"], r["title"]), 0) + 1
-        h = hashlib.md5(f"{r['date']}|{r['title']}|{n}".encode()).hexdigest()[:12]
+        n = seen[r["title"]] = seen.get(r["title"], 0) + 1
+        h = hashlib.md5(f"{r['title']}|{n}".encode()).hexdigest()[:12]   # no date: a moved date updates the row
         out.append({"uid": f"page-{h}", "instance": "", "start": r["date"], "end_incl": r["date"], "all_day": "1",
                     "title": r["title"], "description": "", "status": "confirmed"})
     return out
+
+
+def add_review_items(items: list[dict]) -> None:
+    """Append new review items; an item already listed (same id) is not repeated."""
+    existing = read_csv(REVIEW)
+    have = {r["item_id"] for r in existing}
+    fresh = [i for i in items if i["item_id"] not in have]
+    write_csv(REVIEW, REVIEW_COLS, existing + fresh)
+    if not os.path.exists(DECISIONS):
+        write_csv(DECISIONS, DECISION_COLS, [])
+
+
+def write_current(history: list[dict]) -> int:
+    """The table reports read: only live dates, one version of each. A review decision of drop removes a date."""
+    drop_ids = {d["item_id"] for d in read_csv(DECISIONS) if d["decision"] in DECISIONS_DROP}
+    drop_keys = {r["key"] for r in read_csv(REVIEW) if r["item_id"] in drop_ids}
+    live = [r for r in history if not r["removed_on"] and r["key"] not in drop_keys]
+    write_csv(CURRENT, [c for c in HISTORY_COLS if c not in ("removed_on",)], live)
+    return len(live)
 
 
 def cmd_fetch(a) -> int:
@@ -243,6 +311,7 @@ def cmd_fetch(a) -> int:
     start, end = date.fromisoformat(cfg["history_start"]), today + timedelta(days=cfg["days_forward"])
     history, bad = read_csv(HISTORY), 0
     all_changes = read_csv(CHANGES)
+    reviews: list[dict] = []
     for feed in cfg["feeds"]:
         if a.feed and feed["id"] != a.feed:
             continue
@@ -260,16 +329,19 @@ def cmd_fetch(a) -> int:
                     raise ValueError("feed contains no events at all")
                 print(f"WARNING {feed['id']}: feed has events but none between {start} and {end}; history unchanged", file=sys.stderr)
                 continue
-            history, ch, st = upsert(history, feed, events, today)
+            history, ch, st, rv = upsert(history, feed, events, today)
         except Exception as e:  # noqa: BLE001 - one bad feed must not stop the others
             print(f"ERROR {feed['id']}: {e}", file=sys.stderr)
             bad += 1
             continue
         all_changes += ch
-        print(f"{st['feed']}: {st['seen']} events, {st['added']} new, {st['removed']} removed, {st['changed']} field changes")
+        reviews += rv
+        print(f"{st['feed']}: {st['seen']} events, {st['added']} new, {st['removed']} removed, {st['changed']} field changes, {st['review']} for review")
     history.sort(key=lambda r: (r["start"], r["feed"], r["key"]))
     write_csv(HISTORY, HISTORY_COLS, history)
     write_csv(CHANGES, CHANGE_COLS, all_changes)
+    add_review_items(reviews)
+    write_current(history)
     return 1 if bad else 0
 
 
@@ -385,6 +457,8 @@ def cmd_compare_au(a) -> int:
         print(f"ERROR: {e}", file=sys.stderr)
         return 1
     write_csv(CHECKS, CHECK_COLS, checks)
+    add_review_items([_review(today.isoformat(), "ics_mismatch", "au-principal-dates", c["kind"] + "|" + c["title"], c["date"], c["kind"], c["title"], c["detail"])
+                      for c in checks if c["kind"] != "coverage"])
     print(f"AU page: {len(rows)} rows; {len(checks) - 1} difference(s) vs the ICS")
     for c in checks[:40]:
         print(f"  {c['kind']}: {c['date']} {c['title']}")

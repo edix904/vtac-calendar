@@ -44,7 +44,7 @@ class Ics(unittest.TestCase):
 class Upsert(unittest.TestCase):
     def run_once(self, hist, ics, today):
         evs = h.parse_ics(ics, date(2026, 1, 1), date(2026, 12, 31))
-        return h.upsert(hist, FEED, evs, today)
+        return h.upsert(hist, FEED, evs, today)[:3]
 
     def test_add_change_remove(self):
         hist, ch, st = self.run_once([], ICS, TODAY)
@@ -119,9 +119,55 @@ class PageFeed(unittest.TestCase):
                  "description": "", "status": "confirmed", "first_seen": "seed", "last_seen": "seed", "removed_on": "", "source": "seed"}]
         ev = [{"uid": "page-1", "instance": "", "start": "2026-06-02", "end_incl": "2026-06-02", "all_day": "1", "status": "confirmed",
                "description": "", "title": "Course transfers: Change of preference deadline at 11.59pm (Melbourne time) for semester two (S2-01)"}]
-        hist, _, st = h.upsert(seed, {"id": "t", "campus": "AUS", "category": "Principal date"}, ev, date(2026, 6, 1))
+        hist, _, st, _ = h.upsert(seed, {"id": "t", "campus": "AUS", "category": "Principal date"}, ev, date(2026, 6, 1))
         self.assertEqual(len(hist), 1)
         self.assertEqual(hist[0]["uid"], "page-1")
+
+
+def ev(uid, start, title):
+    return {"uid": uid, "instance": "", "start": start, "end_incl": start, "all_day": "1", "title": title, "description": "", "status": "confirmed"}
+
+
+class Review(unittest.TestCase):
+    F = {"id": "t", "campus": "AUS", "category": "Principal date"}
+
+    def seed_live(self, today=date(2026, 12, 1)):
+        hist, _, _, _ = h.upsert([], self.F, [ev("a", "2026-12-20", "Results released: Semester 2 (S2-01)"), ev("b", "2026-12-22", "Census date: Summer A (SSA-02)")], today)
+        return hist
+
+    def test_same_uid_moved_date_updates_in_place(self):
+        hist = self.seed_live()
+        hist, ch, st, rv = h.upsert(hist, self.F, [ev("a", "2026-12-23", "Results released: Semester 2 (S2-01)"), ev("b", "2026-12-22", "Census date: Summer A (SSA-02)")], date(2026, 12, 2))
+        self.assertEqual(len(hist), 2)
+        self.assertEqual([(r["kind"], r["old"], r["new"]) for r in rv], [("moved", "2026-12-20", "2026-12-23")])
+        self.assertEqual([r["start"] for r in hist if r["uid"] == "a"], ["2026-12-23"])
+
+    def test_vanish_and_appear_with_same_title_is_one_move(self):
+        hist = self.seed_live()
+        hist, ch, st, rv = h.upsert(hist, self.F, [ev("z", "2026-12-23", "Results released: Semester 2 (S2-01)"), ev("b", "2026-12-22", "Census date: Summer A (SSA-02)")], date(2026, 12, 2))
+        self.assertEqual(len(hist), 2)
+        self.assertEqual([r["kind"] for r in rv], ["moved"])
+        self.assertFalse([r for r in hist if r["removed_on"]])
+
+    def test_removed_and_added_are_review_items(self):
+        hist = self.seed_live()
+        hist, ch, st, rv = h.upsert(hist, self.F, [ev("b", "2026-12-22", "Census date: Summer A (SSA-02)"), ev("n", "2027-01-05", "University reopens")], date(2026, 12, 2))
+        self.assertEqual(sorted(r["kind"] for r in rv), ["added", "removed"])
+        self.assertEqual([r["removed_on"] for r in hist if r["uid"] == "a"], ["2026-12-02"])
+
+    def test_current_table_drops_removed_and_decided(self):
+        hist = self.seed_live()
+        hist[0]["removed_on"] = "2026-12-02"
+        import tempfile
+        d = tempfile.mkdtemp()
+        old = (h.REVIEW, h.DECISIONS, h.CURRENT)
+        h.REVIEW, h.DECISIONS, h.CURRENT = (os.path.join(d, n) for n in ("r.csv", "d.csv", "c.csv"))
+        try:
+            h.write_csv(h.REVIEW, h.REVIEW_COLS, [{"item_id": "x1", "key": hist[1]["key"]}])
+            h.write_csv(h.DECISIONS, h.DECISION_COLS, [{"item_id": "x1", "decision": "drop"}])
+            self.assertEqual(h.write_current(hist), 0)
+        finally:
+            h.REVIEW, h.DECISIONS, h.CURRENT = old
 
 
 class Own(unittest.TestCase):

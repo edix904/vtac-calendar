@@ -271,5 +271,11 @@ Rows are added as `proposed`, reviewed by the Insights team and set to `approved
 `history/events_history.csv` was seeded once (`seed`) from `dashboard/snapshot/listings.json`, every date the Calendar Dashboard sheet knew since 2023;
 the first live fetch adopts matching seed rows so nothing is duplicated.
 
+**Changes, removals and review.** A date that moves or is reworded (same normalised title, or same day) is one event that changed: the existing row is
+updated, the change is logged in `events_changes.csv` and a `moved` or `reworded` item goes to `history/review_items.csv`. A future date that vanishes
+is kept in the history, marked removed, and listed as `removed`; a new future date is listed as `added`; page and ICS differences are `ics_mismatch`.
+`history/important_dates_current.csv` is what reports read: live dates only, one version of each, minus any date a decision dropped.
+`history/decisions.csv` is the audit trail of decisions on review items (decided_on, item_id, decision, decided_by, reason, change_made).
+
 Workflow: `.github/workflows/important-dates-history.yml` (20:55 UTC daily, and on pull requests as a dry run).
 Tests: `python -m unittest history/test_important_dates_history.py`.
