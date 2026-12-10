@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "55 20 * * *"
   workflow_dispatch:
+    inputs:
+      allow_drop:
+        description: "Accept a feed that lost more than half its known future dates (a genuine upstream change, e.g. re-keyed IDs)"
+        type: boolean
+        default: false
   # On pull requests: tests and a live fetch, nothing committed.
   pull_request:
     paths: [history/**, dates/**, requirements.txt, .github/workflows/important-dates-history.yml]
@@ -40,7 +45,7 @@ jobs:
         id: fetch
         run: |
           set +e
-          python history/important_dates_history.py fetch
+          python history/important_dates_history.py fetch ${{ inputs.allow_drop && '--allow-drop' || '' }}
           echo "code=$?" >> "$GITHUB_OUTPUT"
       - name: Check the Australian ICS against the principal dates page
         id: au

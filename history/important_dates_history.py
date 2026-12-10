@@ -17,6 +17,7 @@ Exit codes: 0 ok; 1 a feed or the page failed or looked broken (nothing written 
 from __future__ import annotations
 
 import argparse
+import copy
 import csv
 import hashlib
 import json
@@ -223,8 +224,7 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
         row["last_seen"], row["removed_on"] = now, ""
     future_known = [r for r in mine.values() if r["start"] >= now and not r["removed_on"] and r["first_seen"] != "seed"]
     gone = [r for r in future_known if r["key"] not in seen]
-    if future_known and len(future_known) - len(gone) < min_keep * len(future_known):
-        raise ValueError(f"{fid}: only {len(future_known) - len(gone)} of {len(future_known)} known future events are still in the feed")
+    n_known = len(future_known)
     # Pair what vanished with what appeared: one event that moved or was reworded, not two.
     for g in list(gone):
         match = next((n for n in new_rows if _canon(n["title"]) == _canon(g["title"]) and n["start"] != g["start"]), None)
@@ -235,6 +235,14 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
             if len(same_day) == 1 and len(gone_same_day) == 1:
                 match, kind = same_day[0], "reworded"
         if match is None:
+            continue
+        if all(g.get(f, "") == match.get(f, "") for f in ("start", "end_incl", "title")):
+            # Same date and wording under a new ID (a feed re-keyed itself): follow the new key, nothing to review.
+            g.update({"key": match["key"], "uid": match["uid"], "instance": match["instance"]})
+            g["last_seen"], g["removed_on"] = now, ""
+            seen.add(match["key"])
+            new_rows.remove(match)
+            gone.remove(g)
             continue
         for f in TRACKED:
             if g.get(f, "") != match.get(f, ""):
@@ -247,11 +255,13 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
         seen.add(match["key"])
         new_rows.remove(match)
         gone.remove(g)
+    if n_known and n_known - len(gone) < min_keep * n_known:
+        raise ValueError(f"{fid}: only {n_known - len(gone)} of {n_known} known future events are still in the feed")
     for r in gone:
         r["removed_on"] = now
         review.append(_review(now, "removed", fid, r["key"], r["start"], r["title"], "", "no longer in the feed"))
     if had_live:
-        for r in new_rows:
+        for r in [n for n in new_rows if n["start"] >= now]:
             review.append(_review(now, "added", fid, r["key"], r["start"], "", r["title"], "new in the feed"))
     elif feed.get("type") == "page" and events:
         lo, hi = min(e["start"] for e in events), max(e["start"] for e in events)
@@ -329,7 +339,7 @@ def cmd_fetch(a) -> int:
                     raise ValueError("feed contains no events at all")
                 print(f"WARNING {feed['id']}: feed has events but none between {start} and {end}; history unchanged", file=sys.stderr)
                 continue
-            history, ch, st, rv = upsert(history, feed, events, today)
+            history, ch, st, rv = upsert(copy.deepcopy(history), feed, events, today, min_keep=0.0 if a.allow_drop else 0.5)
         except Exception as e:  # noqa: BLE001 - one bad feed must not stop the others
             print(f"ERROR {feed['id']}: {e}", file=sys.stderr)
             bad += 1
@@ -499,7 +509,7 @@ def cmd_validate_own(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    f = sub.add_parser("fetch"); f.add_argument("--feed"); f.add_argument("--ics"); f.add_argument("--html"); f.add_argument("--today"); f.set_defaults(fn=cmd_fetch)
+    f = sub.add_parser("fetch"); f.add_argument("--feed"); f.add_argument("--ics"); f.add_argument("--html"); f.add_argument("--allow-drop", action="store_true"); f.add_argument("--today"); f.set_defaults(fn=cmd_fetch)
     s = sub.add_parser("seed"); s.add_argument("--today"); s.set_defaults(fn=cmd_seed)
     c = sub.add_parser("compare-au"); c.set_defaults(fn=cmd_compare_au)
     v = sub.add_parser("validate-own"); v.set_defaults(fn=cmd_validate_own)

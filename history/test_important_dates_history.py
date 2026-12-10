@@ -149,6 +149,13 @@ class Review(unittest.TestCase):
         self.assertEqual([r["kind"] for r in rv], ["moved"])
         self.assertFalse([r for r in hist if r["removed_on"]])
 
+    def test_rekeyed_feed_is_silent(self):
+        hist = self.seed_live()
+        hist, ch, st, rv = h.upsert(hist, self.F, [ev("a2", "2026-12-20", "Results released: Semester 2 (S2-01)"), ev("b2", "2026-12-22", "Census date: Summer A (SSA-02)")], date(2026, 12, 2))
+        self.assertEqual((len(hist), rv, ch), (2, [], []))
+        self.assertEqual(sorted(r["uid"] for r in hist), ["a2", "b2"])
+        self.assertFalse([r for r in hist if r["removed_on"]])
+
     def test_removed_and_added_are_review_items(self):
         hist = self.seed_live()
         hist, ch, st, rv = h.upsert(hist, self.F, [ev("b", "2026-12-22", "Census date: Summer A (SSA-02)"), ev("n", "2027-01-05", "University reopens")], date(2026, 12, 2))
