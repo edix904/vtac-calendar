@@ -277,5 +277,5 @@ is kept in the history, marked removed, and listed as `removed`; a new future da
 `history/important_dates_current.csv` is what reports read: live dates only, one version of each, minus any date a decision dropped.
 `history/decisions.csv` is the audit trail of decisions on review items (decided_on, item_id, decision, decided_by, reason, change_made).
 
-Workflow: `.github/workflows/important-dates-history.yml` (20:55 UTC daily, and on pull requests as a dry run).
+Workflow: `.github/workflows/important-dates-history.yml` (15:30 UTC daily, 02:30 Melbourne in summer, and on pull requests as a dry run).
 Tests: `python -m unittest history/test_important_dates_history.py`.

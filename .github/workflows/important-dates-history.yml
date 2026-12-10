@@ -2,10 +2,11 @@ name: Important dates history
 
 # Fetches every important-dates feed, keeps the full history in history/*.csv and checks the
 # Australian ICS against the published principal dates page. The staging lakehouse notebook reads
-# these CSVs. Runs after the VTAC (20:17 UTC) and Malaysia/Indonesia (20:41 UTC) scrapers.
+# these CSVs. Runs at 02:30 Melbourne (15:30 UTC in summer), before the 03:00 daily pipeline reads
+# them. The VTAC (20:17 UTC) and Malaysia/Indonesia (20:41 UTC) scrapers have run by then.
 on:
   schedule:
-    - cron: "55 20 * * *"
+    - cron: "30 15 * * *"
   workflow_dispatch:
     inputs:
       allow_drop:
