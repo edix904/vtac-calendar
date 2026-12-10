@@ -246,6 +246,9 @@ def cmd_fetch(a) -> int:
     for feed in cfg["feeds"]:
         if a.feed and feed["id"] != a.feed:
             continue
+        if feed.get("disabled"):
+            print(f"WARNING {feed['id']} is disabled: {feed['disabled']}", file=sys.stderr)
+            continue
         try:
             if feed.get("type") == "page":
                 events, data = fetch_page_events(feed, a.html), b"page"

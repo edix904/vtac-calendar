@@ -23,7 +23,8 @@
       "name": "Semester summary view",
       "category": "Semester",
       "campus": "AUS",
-      "url": "http://calendar.google.com/ical/monash.edu_2ftff3evfm3nv3i4cbqdpvf178%40group.calendar.google.com/public/basic.ics"
+      "url": "http://calendar.google.com/ical/monash.edu_2ftff3evfm3nv3i4cbqdpvf178%40group.calendar.google.com/public/basic.ics",
+      "disabled": "Public ICS returns 404 from GitHub runners (checked 2026-12-10). Remove this key once the calendar is public or a working address is set."
     },
     {
       "id": "university-holidays",
