@@ -98,11 +98,13 @@ class AuPage(unittest.TestCase):
 
     def test_compare(self):
         rows = self.rows() * 20      # satisfy the minimum-rows guard
-        hist = [{"feed": "au-principal-dates", "removed_on": "", "start": "2026-01-01", "end_incl": "2026-01-01", "title": "University closed: New Year's Day", "key": "k1"},
-                {"feed": "au-principal-dates", "removed_on": "", "start": "2026-02-10", "end_incl": "2026-02-10", "title": "Extra ICS only item", "key": "k2"}]
+        base = {"feed": "au-principal-dates", "removed_on": "", "last_seen": "2026-01-01"}
+        hist = [dict(base, start="2026-01-01", end_incl="2026-01-01", title="University closed: New Year's Day", key="k1"),
+                dict(base, start="2026-02-10", end_incl="2026-02-10", title="Extra ICS only item", key="k2")]
         kinds = {(c["kind"]) for c in h.compare_au(rows, hist, date(2026, 1, 1))}
         self.assertIn("on page, missing from ICS", kinds)
         self.assertIn("in ICS, missing from page", kinds)
+        self.assertIn("coverage", kinds)
 
 
 class Own(unittest.TestCase):

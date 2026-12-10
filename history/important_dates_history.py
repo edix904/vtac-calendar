@@ -216,7 +216,10 @@ def cmd_fetch(a) -> int:
             data = open(a.ics, "rb").read() if a.ics else fetch_ics(feed["url"])
             events = parse_ics(data, start, end)
             if not events:
-                raise ValueError("feed parsed to zero events")
+                if b"BEGIN:VEVENT" not in data:
+                    raise ValueError("feed contains no events at all")
+                print(f"WARNING {feed['id']}: feed has events but none between {start} and {end}; history unchanged", file=sys.stderr)
+                continue
             history, ch, st = upsert(history, feed, events, today)
         except Exception as e:  # noqa: BLE001 - one bad feed must not stop the others
             print(f"ERROR {feed['id']}: {e}", file=sys.stderr)
@@ -295,8 +298,14 @@ def compare_au(page_rows: list[dict], history: list[dict], today: date) -> list[
     """Page rows with no matching ICS event (same date, similar title) and the reverse, for the page's own date range."""
     if len(page_rows) < 50:
         raise ValueError(f"AU page parsed to only {len(page_rows)} rows; refusing to compare")
-    lo, hi = min(r["date"] for r in page_rows), max(r["date"] for r in page_rows)
-    ics = [r for r in history if r["feed"] == "au-principal-dates" and not r["removed_on"] and lo <= r["start"] <= hi]
+    total_page_rows = len(page_rows)
+    live = [r for r in history if r["feed"] == "au-principal-dates" and not r["removed_on"] and r["last_seen"] == today.isoformat()]
+    if not live:
+        raise ValueError("no Australian ICS events were fetched today; nothing to compare the page with")
+    # Only the stretch of time the ICS itself covers: it is a rolling window, so earlier dates are not a gap.
+    lo, hi = min(r["start"] for r in live), max(r["end_incl"] for r in live)
+    ics = [r for r in live if lo <= r["start"] <= hi]
+    page_rows = [p for p in page_rows if lo <= p["date"] <= hi]
 
     def covers(r, day):
         return r["start"] <= day <= r["end_incl"]
@@ -310,6 +319,8 @@ def compare_au(page_rows: list[dict], history: list[dict], today: date) -> list[
     rules = pdm.load_rules()
     canon = lambda t: _norm(pdm.normalise(t, rules).title or t)
     now, out = today.isoformat(), []
+    out.append({"checked_on": now, "kind": "coverage", "date": lo, "title": f"ICS covers {lo} to {hi}: {len(ics)} events",
+                "detail": f"page has {total_page_rows} rows in total, {len(page_rows)} in that range"})
     for p in page_rows:
         p["canon"] = canon(p["title"])
     for r in ics:
