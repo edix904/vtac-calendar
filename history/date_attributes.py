@@ -27,6 +27,14 @@ port against the JavaScript. Main periods for the date table are wider than the 
 (Summer A, Summer B and Winter for Australia, owner decision 2026-12-11), so the sheet's own
 main_periods in principal_dates_rules.json stay unchanged. Semesters win when periods overlap.
 
+It also writes history/academic_period_days.csv: one row per teaching period x day, two padding weeks
+either side, so a day belongs to every period it falls in (Semester 2 and October intake overlap). Columns:
+Campus, TeachingPeriod, PeriodCode, AcademicYear, AcademicPeriod ("October intake 2025"), PeriodStart,
+IsProvisional, WeekStart/End, WeekIndex, AcademicPhase, TeachingWeek, WeekLabel / WeekOrder (Orientation -2
+.. Wk 12, Mid-sem break, Swot vac, Exams 1-3, Exams +1/+2), Date, DayLabel / DayOrder ("Wk 3 day 5 (Fri)"),
+that period's IsCensusDate / IsResultsReleaseDate and PrincipalDates. Use it to compare a period with the
+same period in other years by WeekLabel or DayOrder, as the Malaysia Academic Weeks model does.
+
 A campus's columns are blank after its last known principal date, so unknown future days are
 never reported as business days or as non-teaching.
 
@@ -48,6 +56,7 @@ import principal_dates as pd  # noqa: E402  (shared normalisation rules)
 
 CURRENT = os.path.join(HERE, "important_dates_current.csv")
 OUT = os.path.join(HERE, "date_attributes.csv")
+PERIODS_OUT = os.path.join(HERE, "academic_period_days.csv")
 CONFIG = os.path.join(HERE, "feeds.json")
 
 # Campus suffix in the date table -> (campus in the feeds, principal dates feed, main periods).
@@ -89,12 +98,17 @@ def read_items(rows: list[dict], rules: dict) -> list[dict]:
 
 
 # ----------------------------------------------------------------------------- academic weeks
-def academic_weeks(items: list[dict], campus: str, main: re.Pattern, infer_exam_start: bool = True) -> list[dict]:
+def academic_weeks(items: list[dict], campus: str, main: re.Pattern, infer_exam_start: bool = True,
+                   provisional: bool = True) -> list[dict]:
     """Port of pdAcademicWeeks_: one instance per main period code x teaching start.
 
     infer_exam_start (not in the sheet's code): when the page lists the end of final assessments but not
     their start, exams start the Monday after swot vac (or after teaching ends). The Malaysia page left out
-    "Final assessments start: October intake" for the 2025 intake, which the sheet had shown as exam weeks."""
+    "Final assessments start: October intake" for the 2025 intake, which the sheet had shown as exam weeks.
+
+    provisional (not in the sheet's code): a period that has started but whose end is not published yet
+    (e.g. Summer A starting in November, before next year's dates are out) takes its teaching end, swot vac
+    and exams from the same period a year earlier, moved by whole weeks, and is marked provisional."""
     out = []
     own = [it for it in items if it["campus"] == campus and it["n"].classified and it["n"].phase]
     codes: dict[str, str] = {}
@@ -103,6 +117,7 @@ def academic_weeks(items: list[dict], campus: str, main: re.Pattern, infer_exam_
             if p["code"] and main.search(p["code"]):
                 codes[p["code"]] = p["period"]
     for code, period in codes.items():
+        prev = None
         mine = sorted((it for it in own if any(p["code"] == code for p in it["n"].periods)), key=lambda it: it["start"])
         raw_starts = [it["start"] for it in mine if it["n"].phase == "teaching_start"]
         starts = [d for i, d in enumerate(raw_starts) if i == 0 or (d - raw_starts[i - 1]).days > 60]
@@ -120,8 +135,17 @@ def academic_weeks(items: list[dict], campus: str, main: re.Pattern, infer_exam_
                     "breaks": [], "swot": None, "exams": None}
             if inst["orientation"] and inst["orientation"] >= start:
                 inst["orientation"] = None
+            inst["provisional"] = False
             if not inst["teach_end"]:
-                continue  # not enough of this period is known yet
+                if not (provisional and prev):
+                    continue  # not enough of this period is known yet
+                shift = timedelta(days=7 * round((monday(start) - monday(prev["start"])).days / 7))
+                inst.update(teach_end=prev["teach_end"] + shift, provisional=True,
+                            swot=prev["swot"] and (prev["swot"][0] + shift, prev["swot"][1] + shift),
+                            exams=prev["exams"] and (prev["exams"][0] + shift, prev["exams"][1] + shift))
+                inst["weeks"] = build_weeks(inst)
+                out.append(inst)
+                continue
             te = inst["teach_end"]
             loose = [it for it in own if not any(p["code"] for p in it["n"].periods)
                      and start <= it["start"] <= te + timedelta(days=21)]
@@ -153,6 +177,7 @@ def academic_weeks(items: list[dict], campus: str, main: re.Pattern, infer_exam_
                 inst["exams"] = (es, ee if ee and ee >= es else es + timedelta(days=13))
             inst["weeks"] = build_weeks(inst)
             out.append(inst)
+            prev = inst
     return out
 
 
@@ -200,6 +225,84 @@ def week_lookup(instances: list[dict]):
                 return inst, wk
         return None
     return get
+
+
+# ----------------------------------------------------------------------------- period labels
+# Week labels that line periods up across years (the Malaysia Academic Weeks model's scheme): two weeks
+# before orientation, Orientation, Wk 1-12, Mid-sem break (sorted after Wk 12, because the break moves),
+# Swot vac, Non-teaching, Exams 1-3, then two weeks after the last exam week.
+PHASE_ORDER = {"orientation": 0, "break": 13, "swot": 14, "gap": 15}
+TEACHING_PERIOD_ORDER = {"Semester 1": 1, "Semester 2": 2, "Summer A": 3, "Summer B": 4, "Winter": 5, "October intake": 3}
+
+
+def label_weeks(inst: dict) -> None:
+    """Adds label and order to each week of an instance (exam weeks numbered within the period)."""
+    exams = 0
+    for w in inst["weeks"]:
+        if w["phase"] == "teaching":
+            w["label"], w["order"] = f"Wk {w['week_no']}", w["week_no"]
+        elif w["phase"] == "exams":
+            exams += 1
+            w["label"], w["order"] = f"Exams {exams}", 15 + exams
+        else:
+            w["label"], w["order"] = WEEK_LABEL[w["phase"]], PHASE_ORDER[w["phase"]]
+
+
+def padded_weeks(inst: dict) -> list[dict]:
+    """The period's weeks plus the two before orientation (and an Orientation slot when none is listed)
+    and the two after the last week, as the Malaysia Academic Weeks model adds them."""
+    weeks = inst["weeks"]
+    week1 = next((w["start"] for w in weeks if w["week_no"] == 1), weeks[0]["start"])
+
+    def extra(start, label, order, phase):
+        return {"start": start, "end": start + timedelta(days=6), "index": None, "phase": phase,
+                "week_no": None, "label": label, "order": order}
+    before = [extra(week1 - timedelta(days=21), "Orientation -2", -2, "Before orientation"),
+              extra(week1 - timedelta(days=14), "Orientation -1", -1, "Before orientation")]
+    if not any(w["phase"] == "orientation" for w in weeks):
+        before.append(extra(week1 - timedelta(days=7), "Orientation", 0, "Week before teaching"))
+    last = weeks[-1]["start"]
+    after = [extra(last + timedelta(days=7), "Exams +1", 19, "After exams"),
+             extra(last + timedelta(days=14), "Exams +2", 20, "After exams")]
+    return sorted(before + weeks + after, key=lambda w: w["start"])
+
+
+PERIOD_COLUMNS = ["Campus", "TeachingPeriod", "TeachingPeriodOrder", "PeriodCode", "AcademicYear", "AcademicPeriod",
+                  "PeriodStart", "IsProvisional", "WeekStart", "WeekEnd", "WeekIndex", "AcademicPhase", "TeachingWeek",
+                  "WeekLabel", "WeekOrder", "Date", "DayNumber", "DayLabel", "DayOrder", "IsCensusDate",
+                  "IsResultsReleaseDate", "PrincipalDates"]
+DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+
+def period_days(instances: list[dict], items: list[dict], suffix: str) -> list[dict]:
+    """One row per teaching period x day (padding weeks included): a day can belong to several periods."""
+    out = []
+    for inst in instances:
+        own = [it for it in items if it["campus"] == inst["campus"] and any(p["code"] == inst["code"] for p in it["n"].periods)]
+        by_day: dict[date, list] = {}
+        for it in own:
+            by_day.setdefault(it["start"], []).append(it["n"])
+        weeks = padded_weeks(inst)
+        period_start = next(w["start"] for w in weeks if w["order"] >= 0)
+        for w in weeks:
+            phase = PHASE_LABELS.get(w["phase"], w["phase"])
+            for i in range(7):
+                d = w["start"] + timedelta(days=i)
+                ns = by_day.get(d, [])
+                out.append({
+                    "Campus": suffix, "TeachingPeriod": inst["period"],
+                    "TeachingPeriodOrder": TEACHING_PERIOD_ORDER.get(inst["period"], 9), "PeriodCode": inst["code"],
+                    "AcademicYear": inst["year"], "AcademicPeriod": f"{inst['period']} {inst['year']}",
+                    "PeriodStart": period_start.isoformat(), "IsProvisional": inst["provisional"],
+                    "WeekStart": w["start"].isoformat(), "WeekEnd": w["end"].isoformat(), "WeekIndex": w["index"] or "",
+                    "AcademicPhase": phase, "TeachingWeek": w["week_no"] or "", "WeekLabel": w["label"],
+                    "WeekOrder": w["order"], "Date": d.isoformat(), "DayNumber": i + 1,
+                    "DayLabel": f"{w['label']} day {i + 1} ({DAY_NAMES[i]})", "DayOrder": w["order"] * 10 + i + 1,
+                    "IsCensusDate": any(n.milestone == "Census date" for n in ns),
+                    "IsResultsReleaseDate": any(n.milestone == "Results released" for n in ns),
+                    "PrincipalDates": "; ".join(dict.fromkeys(n.milestone for n in ns)),
+                })
+    return out
 
 
 # ----------------------------------------------------------------------------- key dates
@@ -274,7 +377,8 @@ def key_dates(items: list[dict], campus: str, flag_main: re.Pattern) -> dict[dat
 
 
 # ----------------------------------------------------------------------------- build
-def build(rows: list[dict], history_start: date) -> list[dict]:
+def build(rows: list[dict], history_start: date, periods_out: list | None = None) -> list[dict]:
+    """Rows of date_attributes.csv; the rows of academic_period_days.csv go into periods_out when given."""
     rules = pd.load_rules()
     items = read_items(rows, rules)
     per_campus = {}
@@ -282,11 +386,16 @@ def build(rows: list[dict], history_start: date) -> list[dict]:
         known = [date.fromisoformat(r["end_incl"] or r["start"]) for r in rows if r["feed"] == feed]
         closed = closed_days(rows, items, campus)
         known += [d for d in closed if known and d > max(known)]  # a shutdown runs past the last listed date
+        instances = academic_weeks(items, campus, main)
+        for inst in instances:
+            label_weeks(inst)
         per_campus[suffix] = {
-            "campus": campus, "last": max(known) if known else None,
-            "lookup": week_lookup(academic_weeks(items, campus, main)),
+            "campus": campus, "last": max(known) if known else None, "instances": instances,
+            "lookup": week_lookup(instances),
             "closed": closed, "keys": key_dates(items, campus, FLAG_PERIODS[suffix]),
         }
+        if periods_out is not None:
+            periods_out.extend(period_days(instances, items, suffix))
     last = max((c["last"] for c in per_campus.values() if c["last"]), default=history_start)
     out, d = [], history_start
     while d <= last:
@@ -302,7 +411,7 @@ def build(rows: list[dict], history_start: date) -> list[dict]:
                     short = SHORT.get(inst["period"], inst["period"])
                     vals.update(AcademicPeriod=inst["period"], AcademicYear=inst["year"],
                                 AcademicWeekIndex=wk["index"], AcademicWeek=wk["week_no"] or "",
-                                AcademicWeekLabel=f"{short} Wk {wk['week_no']}" if wk["week_no"] else f"{short} {WEEK_LABEL[phase]}")
+                                AcademicWeekLabel=f"{short} {wk['label']}")
                 vals["AcademicPhase"] = PHASE_LABELS[phase]
                 closed = d in c["closed"]
                 keys = c["keys"].get(d, [])
@@ -319,10 +428,10 @@ def build(rows: list[dict], history_start: date) -> list[dict]:
     return out
 
 
-def write(rows: list[dict], path: str = OUT) -> None:
+def write(rows: list[dict], path: str = OUT, columns: list[str] = COLUMNS) -> None:
     tmp = path + ".tmp"
     with open(tmp, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
+        w = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
         w.writeheader()
         for r in rows:
             w.writerow({k: ("true" if v is True else "false" if v is False else v) for k, v in r.items()})
@@ -334,9 +443,13 @@ def main() -> int:
         rows = list(csv.DictReader(f))
     with open(CONFIG, encoding="utf-8") as f:
         start = date.fromisoformat(json.load(f)["history_start"])
-    out = build(rows, start)
+    periods: list[dict] = []
+    out = build(rows, start, periods)
     write(out)
-    print(f"date_attributes.csv: {len(out)} days, {out[0]['Date']} to {out[-1]['Date']}")
+    periods.sort(key=lambda r: (r["Campus"], r["TeachingPeriodOrder"], r["AcademicYear"], r["Date"]))
+    write(periods, PERIODS_OUT, PERIOD_COLUMNS)
+    print(f"date_attributes.csv: {len(out)} days, {out[0]['Date']} to {out[-1]['Date']}; "
+          f"academic_period_days.csv: {len(periods)} rows")
     return 0
 
 
