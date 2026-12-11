@@ -39,7 +39,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Tests and own-events check
         run: |
-          python -m unittest -v history/test_important_dates_history.py
+          python -m unittest -v history/test_important_dates_history.py history/test_date_attributes.py
           python history/important_dates_history.py validate-own
       # Exit 1 means a feed failed or looked broken: that feed is left as it was, the others are updated.
       - name: Fetch feeds into the history
@@ -54,12 +54,15 @@ jobs:
           set +e
           python history/important_dates_history.py compare-au
           echo "code=$?" >> "$GITHUB_OUTPUT"
+      # Academic weeks and key-date flags per day for the shared date table (Gold.dimdate).
+      - name: Build date attributes
+        run: python history/date_attributes.py
       - name: Commit if anything changed
         if: github.event_name != 'pull_request'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history/events_history.csv history/events_changes.csv history/source_checks.csv history/review_items.csv history/decisions.csv history/important_dates_current.csv history/pages
+          git add history/events_history.csv history/events_changes.csv history/source_checks.csv history/review_items.csv history/decisions.csv history/important_dates_current.csv history/date_attributes.csv history/pages
           if git diff --cached --quiet; then
             echo "No changes."
           else
