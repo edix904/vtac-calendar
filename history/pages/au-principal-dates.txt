@@ -1,0 +1,221 @@
+2026-01-01	University closed: New Year's Day
+2026-01-05	University reopens
+2026-01-05	Deferred and supplementary final assessments timetable published: Semester two (S1-02) 2025
+2026-01-05	Teaching starts: Summer semester B (SSB-01) 2026, Monash Online 1 (MO-TP1-01), term 1 (T1-57), and trimester 1 (T1-58)
+2026-01-05	Fees due: Summer semester B (SSB-01) 2026, summer A - semester 1 (SS-S1-01), term 1 (T1-57), trimester 1 (T1-58), and semester 1 (extended) (S1-32). A late payment penalty will apply after this date (typically an encumbrance)
+2026-01-05	Final assessments timetable published: Summer semester A (SSA-02) 2025, November intake (NOV12) 2025, semester 2 - summer A (S2-SS-02), and summer semester B (SSB-01) 2026
+2026-01-05	Census date: Summer A - semester 1 (SS-S1-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-01-06	Allocate+ preference entry opens at 10am: Semester one (S1-01)
+2026-01-07	Coursework scholarship applications open: 2026
+2026-01-12	Deferred and supplementary final assessments start: Semester two (S2-01) 2025
+2026-01-14	Census date: Summer semester B (SSB-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-01-15	Graduation applications close: April/May round (Australia)
+2026-01-16	Deferred and supplementary final assessments end: Semester two (S2-01) 2025
+2026-01-16	Graduation applications open: October round (Australia)
+2026-01-16	Census date: Monash Online 1 (MO-TP1-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-01-19	Teaching starts: Semester 1 (extended) (S1-32) and full-year extended (FY-32)
+2026-01-20	Allocate+ preference entry closes at 5pm: Semester one (S1-01)
+2026-01-26	Last day to withdraw from summer semester B (SSB-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-01-26	University closed: Public holiday
+2026-01-27	Census date: Term 1 (T1-57). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-01-28	Census date: Trimester 1 (T1-58). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-01-30	Teaching ends: Summer semester A (SSA-02) 2025. Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-01-31	Course transfers: Last day for international students to accept an offer for semester one (S1-01) by submitting their ISCA
+2026-02-01	Last day to withdraw from Monash Online 1 (MO-TP1-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-02-02	Final assessments start: Summer semester A (SSA-02) 2025
+2026-02-06	Teaching ends: Summer semester B (SSB-01). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-02-09	Final assessments start: November intake (NOV12) 2025 and summer semester B (SSB-01) 2026
+2026-02-10	Allocate+ allocation adjustment opens at 10am: Semester one (S1-01)
+2026-02-13	Final assessment and teaching periods end: Summer semester A (SSA-02) 2025, November intake (NOV12) 2025, and summer semester B (SSB-01) 2026
+2026-02-16	Teaching ends: Monash Online 1 (MO-TP1-01). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-02-18	Coursework scholarship applications close: 2026
+2026-02-19	Pre-Orientation events start: Semester one (S1-01)
+2026-02-20	Fees due: Semester one (S1-01). A late payment penalty will apply after this date (typically an encumbrance)
+2026-02-23	Orientation starts: Semester one (S1-01)
+2026-02-23	Rescheduled deferred final assessments start: Semester two (S2-01) 2025 and associated teaching periods
+2026-02-23	Teaching starts: Semester 2 (northern) (S2-60)
+2026-02-23	Results released: Semester 2 - summer A (S2-SS-02) 2025
+2026-02-23	Last day to withdraw from term 1 (T1-57) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-02-27	Orientation ends: Semester one (S1-01)
+2026-02-27	Rescheduled deferred final assessments end: Semester two (S2-01) 2025 and associated teaching periods
+2026-02-27	Census date: Semester 1 (extended) (S1-32). Last day to withdraw from units in this teaching period without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-03-02	Teaching starts: Semester one (S1-01), full-year (FY-01), and Monash Online 2 (MO-TP2-01)
+2026-03-02	Results released: Summer semester A (SSA-02) 2025, November intake (NOV12) 2025, semester 1 (northern) (S1-60) 2025, term 4 (T4-57) 2025, and summer semester B (SSB-01) 2026
+2026-03-02	Last day to withdraw from trimester 1 (T1-58) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-03-13	Last day to add on-campus units: Semester one (S1-01) and full-year (FY-01)
+2026-03-13	Census date: Monash Online 2 (MO-TP2-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-03-16	Allocate+ allocation adjustment closes at 5pm: Semester one (S1-01)
+2026-03-23	Deferred and supplementary final assessments start: Summer semester A (SSA-02) 2025, November intake (NOV12) 2025, and summer semester B (SSB-01) 2026
+2026-03-24	Teaching ends: Term 1 (T1-57). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-03-25	Census date: Semester 2 (northern) (S2-60). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-03-26	Last day to withdraw from Monash Online 2 (MO-TP2-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-03-27	Deferred and supplementary final assessments end: Summer semester A (SSA-02) 2025, November intake (NOV12) 2025, and summer semester B (SSB-01) 2026
+2026-03-31	Graduate research scholarships close: Round 1/2026 (international students)
+2026-03-31	Census date: Semester one (S1-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-04-01	Graduate research scholarships open: Round 3/2026 (international students)
+2026-04-03	University closed: Good Friday
+2026-04-03	Teaching ends: Trimester 1 (T1-58). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-04-03	Last day to withdraw from Summer A - semester 1 (SS-S1-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-04-05	Daylight saving ends: Turn clocks back one hour
+2026-04-06	Mid-semester break starts: Semester one (S1-01)
+2026-04-06	University closed: Easter Monday
+2026-04-06	Teaching starts: Term 2 (T2-57)
+2026-04-06	Final assessments start: Trimester 1 (T1-58)
+2026-04-06	Census date: Full-year extended (FY-32). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-04-07	University closed: Easter Tuesday
+2026-04-10	Mid-semester break ends: Semester one (S1-01)
+2026-04-10	Final assessments and teaching period end: Trimester 1 (T1-58)
+2026-04-20	Final assessments timetable published: Semester one (S1-01), semester 1 (extended) (S1-32), and summer A - semester 1 (SS-S1-01)
+2026-04-20	Teaching ends: Monash Online 2 (MO-TP2-01). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-04-20	Results released: Term 1 (T1-57)
+2026-04-20	Last day to withdraw from semester 1 (extended) (S1-32) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-04-25	University closed: Anzac Day (no replacement holiday)
+2026-04-27	Census date: Term 2 (T2-57). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-04-28	Graduation ceremonies start: April/May round (Australia)
+2026-04-29	Rescheduled deferred and supplementary final assessments timetable published: Summer semester A (SSA-02), November intake (NOV12) 2025, and summer semester B (SSB-01)
+2026-05-01	Fees due: Winter teaching period (WS-01). A late payment penalty will apply after this date (typically an encumbrance)
+2026-05-04	Teaching starts: Monash Online 3 (MO-TP3-01)
+2026-05-04	Coursework scholarship applications open: Mid-year 2026
+2026-05-04	Results released: Trimester 1 (T1-58) (including Faculty of Law units)
+2026-05-04	Last day to withdraw from semester 2 (northern) (S2-60) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-05-04	Course transfers: Applications open at 9am (Melbourne time) for semester two (S2-01)
+2026-05-06	Census date: Full-year (FY-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-05-11	Last day to withdraw from semester one (S1-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-05-11	Rescheduled deferred and supplementary final assessments start: Summer semester A (SSA-02), November intake (NOV12) 2025, and summer semester B (SSB-01)
+2026-05-11	Teaching starts: Trimester 2 (T2-58)
+2026-05-15	Rescheduled deferred and supplementary final assessments end: Summer semester A (SSA-02), November intake (NOV12) 2025, and summer semester B (SSB-01)
+2026-05-15	Census date: Monash Online 3 (MO-TP3-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-05-21	Graduation ceremonies end: April/May round (Australia)
+2026-05-25	Last day to withdraw from term 2 (T2-57) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-05-28	Coursework scholarship applications close: Mid-year 2026
+2026-05-28	Last day to withdraw from Monash Online 3 (MO-TP3-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-05-29	Teaching ends: Semester one (S1-01), semester 2 (northern) (S2-60), semester 2 - semester 1 (S2-S1-02), and summer A - semester 1 (SS-S1-01). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-05-31	Graduate research scholarships close: Round 2/2026 (domestic students)
+2026-06-01	Swot vac starts: Semester one (S1-01), semester 2 - semester 1 (S2-S1-02), semester 2 (northern) (S2-60), and summer A - semester 1 (SS-S1-01)
+2026-06-01	Graduate research scholarships open: Round 4/2026 (domestic students)
+2026-06-01	Census date: Trimester 2 (T2-58). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-06-02	Course transfers: Change of preference deadline at 11.59pm (Melbourne time) for semester two (S2-01)
+2026-06-05	Teaching ends: Semester 1 (extended) (S1-32). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-06-05	Swot vac ends: Semester one (S1-01), semester 2 - semester 1 (S2-S1-02), semester 2 (northern) (S2-60), and summer A - semester 1 (SS-S1-01)
+2026-06-05	Course transfers: Applications close at 11.59pm (Melbourne time) for semester two (S2-01)
+2026-06-08	Final assessments start: Semester one (S1-01), semester 1 (extended) (S1-32), semester 2 (northern) (S2-60), and summer A - semester 1 (SS-S1-01)
+2026-06-12	Teaching ends: Monash Online 3 (MO-TP3-01). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-06-15	Teaching starts: Winter semester (WS-01)
+2026-06-15	Allocate+ preference entry opens at 10am: Semester two (S2-01)
+2026-06-19	Allocate+ preference entry closes at 5pm: Semester two (S2-01)
+2026-06-22	Teaching starts: Semester 2 (extended) (S2-32)
+2026-06-23	Teaching ends: Term 2 (T2-57). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-06-23	Census date: Winter semester (WS-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-06-26	Final assessments end: Semester one (S1-01), semester 1 (extended) (S1-32), semester 2 (northern) (S2-60), and summer A - semester 1 (SS-S1-01)
+2026-06-29	Teaching starts: Monash Online 4 (MO-TP4-01)
+2026-06-29	Last day to withdraw from winter semester (WS-01) and trimester 2 (T2-58) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-06-30	Graduation applications close: October round (Australia)
+2026-07-06	Teaching starts: Term 3 (T3-57)
+2026-07-07	Allocate+ allocation adjustment opens at 10am: Semester two (S2-01)
+2026-07-10	Teaching ends: Winter semester (WS-01). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-07-10	Census date: Monash Online 4 (MO-TP4-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-07-13	Results released: Semester one (S1-01), semester 1 (extended) (S1-32), semester 2 (northern) (S2-60), and summer A - semester 1 (SS-S1-01)
+2026-07-16	Course transfers: Offer notifications sent to students by 5pm (Melbourne time) for semester two (S2-01)
+2026-07-18	Last day to withdraw from full-year (extended) (FY-32) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-07-20	Mid-year Orientation Week starts: Semester two (S2-01)
+2026-07-20	Course transfers: Last day for domestic students to accept an offer for semester two (S2-01)
+2026-07-20	Course transfers: Eligible international students will receive an International Student Course Agreement (ISCA). To accept an offer for semester two (S2-01), students must return their completed ISCA by Wed 22 July
+2026-07-22	Deferred and supplementary final assessments timetable published: Semester one (S1-01)
+2026-07-22	Course transfers: Last day for international students to accept an offer for semester two (S2-01) by submitting their ISCA
+2026-07-23	Last day to withdraw from Monash Online 4 (MO-TP4-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-07-24	Mid-year Orientation Week ends: Semester two (S2-01)
+2026-07-24	Teaching ends: Trimester 2 (T2-58). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-07-27	Teaching starts: Semester two (S2-01), semester 2 - summer A (S2-SS-02), and semester 2 - semester 1 (S2-S1-02)
+2026-07-27	Results released: Term 2 (T2-57)
+2026-07-27	Final assessments start: Trimester 2 (T2-58)
+2026-07-27	Census date: Term 3 (T3-57). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record.
+2026-07-29	Census date: Semester 2 (extended) (S2-32). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-07-31	Final assessments and teaching period end: Trimester 2 (T2-58)
+2026-08-01	Graduation applications open: December round (Australia)
+2026-08-02	Last day to withdraw from full-year (FY-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-08-03	Deferred and supplementary assessments start: Semester one (S1-01)
+2026-08-07	Last day to add on-campus units: Semester two (S2-01)
+2026-08-07	Deferred and supplementary assessments end: Semester one (S1-01)
+2026-08-07	Teaching ends: Monash Online 4 (MO-TP4-01). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-08-10	Results released: Winter semester (WS-01)
+2026-08-10	Allocate+ allocation adjustment closes at 5pm: Semester two (S2-01)
+2026-08-17	Teaching starts: Trimester 3 (T3-58)
+2026-08-21	Fees due: Semester 2 - semester 1 (S2-S1-02), semester 2 - summer A (S2-SS-02), trimester 3 (T3-58), semester 1 (northern) (S1-60), and term 4 (T4-57). A late payment penalty will apply after this date (typically an encumbrance)
+2026-08-24	Teaching starts: Monash Online 5 (MO-TP5-01)
+2026-08-24	Results released: Trimester 2 (T2-58) (except Faculty of Law units)
+2026-08-24	Last day to withdraw from term 3 (T3-57) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-08-31	Graduate research scholarships close: Round 3/2026 (international students)
+2026-08-31	Results released: Trimester 2 (T2-58) (Faculty of Law units only)
+2026-08-31	Census date: Semester two (S2-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-08-31	Graduation applications close: December round (Australia)
+2026-09-01	Graduate research scholarships open: Round 1/2026 (international students)
+2026-09-02	Rescheduled deferred assessments timetable published: Semester one (S1-01) and associated teaching periods
+2026-09-04	Census date: Monash Online 5 (MO-TP5-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-09-07	Census date: Trimester 3 (T3-58). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-09-14	Rescheduled deferred assessments start: Semester one (S1-01) and associated teaching periods
+2026-09-14	Final assessments timetable published: Semester two (S2-01), full-year (FY-01), full-year (extended) (FY-32) and and semester 2 (extended) (S2-32)
+2026-09-14	Teaching starts: Semester 1 (northern) (S1-60)
+2026-09-14	Allocate+ allocation adjustment opens at 10am: November intake (NOV12) and summer A (SSB-02)
+2026-09-15	Census date: Semester 2 - summer A (S2-SS-02). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-09-17	Last day to withdraw from Monash Online 5 (MO-TP5-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-09-18	Rescheduled deferred assessments end: Semester one (S1-01) and associated teaching periods
+2026-09-20	Last day to withdraw from semester 2 (extended) (S2-32) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-09-21	Mid-semester break starts: Semester two (S2-01)
+2026-09-23	Teaching ends: Term 3 (T3-57). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-09-25	Mid-semester break ends: Semester two (S2-01)
+2026-09-25	University closed: Grand Final Friday
+2026-10-04	Daylight saving starts: Turn clocks forward one hour
+2026-10-05	Graduation ceremonies start: October round (Australia)
+2026-10-05	Teaching ends: Monash Online 5 (MO-TP5-01). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-10-05	Teaching starts: Term 4 (T4-57)
+2026-10-05	Last day to withdraw from trimester 3 (T3-58) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-10-05	Last day to withdraw from semester two (S2-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-10-05	Course transfers: Applications open at 9am (Melbourne time) for semester one (S1-01) 2027
+2026-10-05	Allocate+ allocation adjustment opens at 10am: Summer B (SSB-01) 2027
+2026-10-07	Census date: Semester 1 (northern) (S1-60). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-10-12	Re-enrolment (timely) starts: 2027
+2026-10-16	Fees due: Summer semester 3 (MC) (SS-29A), summer semester A (SSA-02), and November intake (NOV12). A late payment penalty will apply after this date (typically an encumbrance)
+2026-10-19	Census date: Semester 2 - semester 1 (S2-S1-02). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-10-19	Monash Online 6 (MO-TP6-01)
+2026-10-21	Graduation ceremonies end: October round (Australia)
+2026-10-23	Teaching ends: Semester two (S2-01) and full-year (FY-01). Last day to withdraw from units with Withdrawn Fail showing on your academic record (units cannot be withdrawn after this date)
+2026-10-26	Swot vac starts: Semester two (S2-01) and full-year (FY-01)
+2026-10-26	Results released: Term 3 (T3-57)
+2026-10-26	Census date: Term 4 (T4-57). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-10-30	Swot vac ends: Semester two (S2-01) and full-year (FY-01)
+2026-10-30	Teaching ends: Full-year extended (FY-32), semester 2 (extended) (S2-32) and trimester 3 (T3-58). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-10-30	Census date: Monash Online 6 (MO-TP6-01). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-10-31	Graduate research scholarships: close for Round 4/2026 (domestic students)
+2026-11-01	Graduate research scholarships open: Round 2/2026 (domestic students)
+2026-11-02	Final assessments start: Semester two (S2-01), full-year (FY-01), full-year (extended) (FY-32) and trimester 3 (T3-58) (except Faculty of Law units)
+2026-11-02	Teaching starts: Summer semester A (SSA-02)
+2026-11-06	Final assessments end: Trimester 3 (T3-58) (except Faculty of Law units)
+2026-11-09	Last day to withdraw from semester 1 (northern) (S1-60) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-11-12	Last day to withdraw from Monash Online 6 (MO-TP6-01) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-11-12	Course transfers: Change of preference deadline at 11.59pm (Melbourne time) for semester one (S1-01) 2027
+2026-11-17	Course transfers: Applications close at 11.59pm (Melbourne time) for semester one (S1-01) 2027
+2026-11-18	Final assessments and teaching periods end: Semester two (S2-01), full-year (FY-01), and full-year (extended) (FY-32)
+2026-11-23	Last day to withdraw from Term 4 (T4-57) and semester 2 - summer A (S2-SS-02) units with Withdrawn showing on your academic record. Units withdrawn after this date will show as Withdrawn Fail
+2026-11-23	Final assessments start: Trimester 3 (T3-58) (Faculty of Law units only)
+2026-11-23	Teaching starts: November intake (NOV12)
+2026-11-27	Teaching ends: Monash Online 6 (MO-TP6-01). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-11-27	Census date: Summer semester A (SSA-02). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-12-02	Final assessments end: Trimester 3 (T3-58) (Faculty of Law units only)
+2026-12-03	Results released: Semester two (S2-01), full-year (FY-01), full-year (extended) (FY-32), semester 2 (extended) (S2-32), and trimester 3 (T3-58) (except Faculty of Law units)
+2026-12-07	Re-enrolment (timely) ends: 2027
+2026-12-07	Graduation ceremonies start: December round (Australia)
+2026-12-08	Re-enrolment (late) starts: 2027 (a late fee applies)
+2026-12-08	Allocate+ allocation adjustment closes at 5pm: November intake (NOV12)
+2026-12-11	Re-enrolment (late) ends: 2027
+2026-12-11	Teaching ends: Semester 1 (northern) (S1-60). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-12-11	Course transfers: Offer notifications sent to students by 5pm (Melbourne time) for semester one (S1-01) 2027
+2026-12-15	Graduation ceremonies end: December round (Australia)
+2026-12-16	Results released: Trimester 3 (T3-58) (Faculty of Law units only)
+2026-12-16	Census date: November intake (NOV12). Last day to withdraw from units without incurring fees. Units withdrawn after this date will show as Withdrawn on your academic record
+2026-12-17	Teaching ends: Term 4 (T4-57). Last day to withdraw from units (units cannot be withdrawn after this date)
+2026-12-17	Course transfers: Last day for domestic students to accept an offer for semester one (S1-01) 2027
+2026-12-18	Deferred and supplementary final assessments timetable published: Semester two (S1-02) 2026
+2026-12-22	Course transfers: Eligible international students will receive an International Student Course Agreement (ISCA). To accept an offer for semester one (S1-01) 2027, students must return their completed ISCA by Sunday 31 January 2027
+2026-12-23	University closed: Reopens Monday 4 January 2027
+2026-12-25	University closed: Christmas Day
+2026-12-26	University closed: Boxing Day
