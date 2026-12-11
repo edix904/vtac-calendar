@@ -279,3 +279,15 @@ is kept in the history, marked removed, and listed as `removed`; a new future da
 
 Workflow: `.github/workflows/important-dates-history.yml` (15:30 UTC daily, 02:30 Melbourne in summer, and on pull requests as a dry run).
 Tests: `python -m unittest history/test_important_dates_history.py`.
+
+### Date attributes for the shared date table (`history/date_attributes.py`)
+
+After each fetch, `history/date_attributes.csv` gets one row per date (2023 onwards) with academic
+calendar columns per campus (`AU`, `MY` suffix): academic period, phase, teaching week, continuous week
+index, week label (`S1 Wk 3`, `S1 Orientation`, `S2 Exams`), university closed, business day, and
+key-date flags (Semester 1/2 census and results, re-enrolment opening, Allocate+ preference entry
+opening, any key date) with a short `KeyDateLabel`. Weeks are built exactly as the sheet's
+Academic_Weeks tab builds them (`test_date_attributes.py` checks the Python against
+`dashboard/PrincipalDates.js`); main periods also include Summer A/B and Winter for Australia.
+The key dates were picked from Monash Connect enquiry volumes 2023-2026. The staging notebook
+`important_dates_load_daily` adds these columns to `Gold.dimdate`.
