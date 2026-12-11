@@ -34,6 +34,15 @@
       "url": "http://calendar.google.com/ical/hrmonash%40gmail.com/public/basic.ics"
     },
     {
+      "id": "au-holidays",
+      "name": "Monash holidays and closedown page",
+      "category": "Monash holiday",
+      "campus": "AUS",
+      "type": "page",
+      "parser": "holidays",
+      "url": "https://www.monash.edu/students/admin/dates/holidays"
+    },
+    {
       "id": "vtac",
       "name": "VTAC key dates",
       "category": "VTAC date",

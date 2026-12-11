@@ -84,6 +84,40 @@ class Build(unittest.TestCase):
         self.assertEqual(self.days["2026-12-23"]["IsBusinessDayMY"], "")  # no MY dates at all
 
 
+class Closures(unittest.TestCase):
+    def test_bare_closed_runs_until_reopens(self):
+        rows = [row(AU, "AUS", "2024-03-01", "Teaching starts: Semester one (S1-01)"),
+                row(AU, "AUS", "2024-12-23", "University closed"),
+                row(AU, "AUS", "2024-12-25", "University closed: Christmas Day"),
+                row(AU, "AUS", "2025-01-02", "University reopens"),
+                row(AU, "AUS", "2025-02-03", "Results released: Summer A (SSA-02)"),
+                row(AU, "AUS", "2025-05-01", "University closed"),       # no reopening nearby: one day
+                row(AU, "AUS", "2025-06-02", "University reopens")]
+        d = {r["Date"]: r for r in da.build(rows, date(2024, 12, 1))}
+        for day in ("2024-12-23", "2024-12-24", "2024-12-27", "2024-12-30", "2024-12-31", "2025-01-01"):
+            self.assertIs(d[day]["IsUniversityClosedAU"], True, day)
+            self.assertIs(d[day]["IsBusinessDayAU"], False, day)
+        self.assertIs(d["2025-01-02"]["IsBusinessDayAU"], True)
+        self.assertIs(d["2025-05-01"]["IsUniversityClosedAU"], True)
+        self.assertIs(d["2025-05-02"]["IsUniversityClosedAU"], False)
+
+    def test_holidays_page_runs_past_principal_dates(self):
+        sys.path.insert(0, HERE)
+        import important_dates_history as h
+        html = open(os.path.join(ROOT, "tests/fixtures/monash_holidays_sample.html"), encoding="utf-8").read()
+        page = [row("au-holidays", "AUS", r["date"], r["title"]) for r in h.parse_holidays_page(html)]
+        d = {r["Date"]: r for r in da.build(ROWS + page, date(2026, 1, 1))}
+        self.assertEqual(max(d), "2028-01-04")
+        self.assertIs(d["2027-01-26"]["IsBusinessDayAU"], False)      # Australia Day
+        self.assertIs(d["2027-03-30"]["IsUniversityClosedAU"], True)  # Easter Tuesday (University only)
+        self.assertIs(d["2027-03-08"]["IsBusinessDayAU"], True)       # Labour Day: university open
+        self.assertIs(d["2027-01-04"]["IsBusinessDayAU"], True)       # reopens
+        self.assertIs(d["2027-12-29"]["IsBusinessDayAU"], False)      # shutdown
+        self.assertEqual(d["2027-12-29"]["KeyDateLabelAU"], "Uni closed")
+        self.assertEqual(d["2027-03-08"]["AcademicPhaseAU"], "")      # academic columns unknown in 2027
+        self.assertEqual(d["2027-03-08"]["IsCensusDateAU"], "")
+
+
 @unittest.skipUnless(shutil.which("node"), "node not installed")
 class MatchesSheet(unittest.TestCase):
     """The Python weeks equal the sheet's Academic_Weeks (dashboard/PrincipalDates.js) on the real history."""

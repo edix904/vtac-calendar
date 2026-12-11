@@ -274,7 +274,10 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
 
 
 def fetch_page_events(feed: dict, html_path: str | None = None) -> list[dict]:
-    """The Australian principal dates page as events (the official ICS only looks about two weeks ahead)."""
+    """A Monash page as events: the Australian principal dates page (the official ICS only looks about two
+    weeks ahead) or, with "parser": "holidays", the holidays and closedown page."""
+    holidays = feed.get("parser") == "holidays"
+    name = feed.get("id", "au-principal-dates") if holidays else "au-principal-dates"
     if html_path:
         html = open(html_path, encoding="utf-8").read()
     else:
@@ -282,23 +285,28 @@ def fetch_page_events(feed: dict, html_path: str | None = None) -> list[dict]:
         from monash_fetch import fetch_html
         seen: list = []
         try:   # a stale archive copy would hide changes, so no Wayback
-            html, _ = fetch_html(feed["url"], allow_wayback=False, expect='id="datesTable"', last_html=seen)
+            html, _ = fetch_html(feed["url"], allow_wayback=False,
+                                 expect="University holidays" if holidays else 'id="datesTable"', last_html=seen)
         except RuntimeError:
             os.makedirs(os.path.join(HERE, "debug"), exist_ok=True)   # uploaded by the workflow for diagnosis
-            for i, (name, body) in enumerate(seen):
-                with open(os.path.join(HERE, "debug", f"au-page-{i}-{name}.html"), "w", encoding="utf-8") as f:
+            for i, (how, body) in enumerate(seen):
+                with open(os.path.join(HERE, "debug", f"{name}-{i}-{how}.html"), "w", encoding="utf-8") as f:
                     f.write(body)
             raise
-    rows = parse_au_page(html)
-    if len(rows) < 50:
-        raise ValueError(f"AU page parsed to only {len(rows)} rows; layout probably changed")
+    rows = parse_holidays_page(html) if holidays else parse_au_page(html)
+    minimum = 5 if holidays else 50
+    if len(rows) < minimum:
+        raise ValueError(f"{name} page parsed to only {len(rows)} rows; layout probably changed")
     os.makedirs(os.path.join(HERE, "pages"), exist_ok=True)
-    with open(os.path.join(HERE, "pages", "au-principal-dates.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, "pages", f"{name}.txt"), "w", encoding="utf-8") as f:
         f.write("".join(f"{r['date']}\t{r['title']}\n" for r in rows))
     out, seen = [], {}
     for r in rows:
         n = seen[r["title"]] = seen.get(r["title"], 0) + 1
-        h = hashlib.md5(f"{r['title']}|{n}".encode()).hexdigest()[:12]   # no date: a moved date updates the row
+        # Principal dates: no date in the ID, so a moved date updates the row. Holidays: the same names
+        # recur every year and older years drop off the page, so each year's day keeps its own row.
+        ident = f"{r['title']}|{r['date']}" if holidays else f"{r['title']}|{n}"
+        h = hashlib.md5(ident.encode()).hexdigest()[:12]
         out.append({"uid": f"page-{h}", "instance": "", "start": r["date"], "end_incl": r["date"], "all_day": "1",
                     "title": r["title"], "description": "", "status": "confirmed"})
     return out
@@ -422,6 +430,57 @@ def parse_au_page(html: str) -> list[dict]:
         out.append({"date": date(year, month, int(m.group(1))).isoformat(),
                     "title": re.sub(r"\s+", " ", tds[1].get_text(" ", strip=True))})
     return out
+
+
+MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september",
+          "october", "november", "december"]
+HOLIDAY_HEADING = re.compile(r"University\s+(?:holidays|closedown)\s+(\d{4})(?:\s*[\u2013\u2014-]\s*(\d{4}))?", re.I)
+DAY_MONTH = re.compile(r"(\d{1,2})\s+(" + "|".join(MONTHS) + r")(?:\s+(\d{4}))?", re.I)
+
+
+def parse_holidays_page(html: str) -> list[dict]:
+    """Days in the tables of the Monash holidays and closedown page (monash.edu/students/admin/dates/holidays).
+    Each table follows a heading 'University holidays 2027' or 'University closedown 2026-2027' and has a
+    holiday name and one or more dates per row ('Monday 28 December<br>Tuesday 29 December'). A date
+    without a year takes the heading's year; in a two-year closedown, January is the second year, and in a
+    one-year table a January after December is the next year. 'TBC' rows are skipped. Every row is a
+    university closure ('University closed: Christmas Day'), except 'University reopens'."""
+    from bs4 import BeautifulSoup
+    soup = BeautifulSoup(html, "html.parser")
+    out, seen = [], set()
+    for table in soup.find_all("table"):
+        head = table.find_previous(["h1", "h2", "h3", "h4", "h5"])   # the table's own heading, not an earlier one
+        m = HOLIDAY_HEADING.search(head.get_text(" ", strip=True)) if head else None
+        if m is None:
+            continue
+        first, second = int(m.group(1)), int(m.group(2) or m.group(1))
+        had_december = False
+        for tr in table.find_all("tr"):
+            cells = tr.find_all(["td", "th"])
+            if len(cells) < 2 or cells[0].name == "th" and not tr.find("td"):
+                continue
+            label = re.sub(r"\s+", " ", cells[0].get_text(" ", strip=True))
+            label = re.sub(r"^20\d\d\s+", "", label)            # '2027 New Year's Day'
+            for dm in DAY_MONTH.finditer(cells[1].get_text(" ", strip=True)):
+                month = MONTHS.index(dm.group(2).lower()) + 1
+                if dm.group(3):
+                    year = int(dm.group(3))
+                elif second != first:
+                    year = second if month < 7 else first
+                else:
+                    year = first + 1 if month == 1 and had_december else first
+                had_december = had_december or month == 12
+                d = date(year, month, int(dm.group(1))).isoformat()
+                if re.match(r"university reopens", label, re.I):
+                    title = "University reopens"
+                elif re.match(r"university closed", label, re.I):
+                    title = "University closed"
+                else:
+                    title = f"University closed: {label}"
+                if (d, title) not in seen:
+                    seen.add((d, title))
+                    out.append({"date": d, "title": title})
+    return sorted(out, key=lambda r: (r["date"], r["title"]))
 
 
 def compare_au(page_rows: list[dict], history: list[dict], today: date) -> list[dict]:
