@@ -89,8 +89,12 @@ def read_items(rows: list[dict], rules: dict) -> list[dict]:
 
 
 # ----------------------------------------------------------------------------- academic weeks
-def academic_weeks(items: list[dict], campus: str, main: re.Pattern) -> list[dict]:
-    """Port of pdAcademicWeeks_: one instance per main period code x teaching start."""
+def academic_weeks(items: list[dict], campus: str, main: re.Pattern, infer_exam_start: bool = True) -> list[dict]:
+    """Port of pdAcademicWeeks_: one instance per main period code x teaching start.
+
+    infer_exam_start (not in the sheet's code): when the page lists the end of final assessments but not
+    their start, exams start the Monday after swot vac (or after teaching ends). The Malaysia page left out
+    "Final assessments start: October intake" for the 2025 intake, which the sheet had shown as exam weeks."""
     out = []
     own = [it for it in items if it["campus"] == campus and it["n"].classified and it["n"].phase]
     codes: dict[str, str] = {}
@@ -141,6 +145,10 @@ def academic_weeks(items: list[dict], campus: str, main: re.Pattern) -> list[dic
                 inst["swot"] = (ss, se if se and se >= ss else ss + timedelta(days=6))
             es = first("exams_start")
             ee = first("exams_end") or first("exams_and_teaching_end")
+            if not es and ee and infer_exam_start:
+                after = inst["swot"][1] if inst["swot"] else te
+                guess = monday(after) + timedelta(days=7)
+                es = guess if guess <= ee else None
             if es:
                 inst["exams"] = (es, ee if ee and ee >= es else es + timedelta(days=13))
             inst["weeks"] = build_weeks(inst)

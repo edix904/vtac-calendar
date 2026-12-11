@@ -84,6 +84,19 @@ class Build(unittest.TestCase):
         self.assertEqual(self.days["2026-12-23"]["IsBusinessDayMY"], "")  # no MY dates at all
 
 
+class InferExamStart(unittest.TestCase):
+    def test_exams_after_swot_when_start_missing(self):
+        my = "my-principal-dates"
+        rows = [row(my, "MY", "2025-10-27", "Teaching starts: October intake (OCT-MY-01)"),
+                row(my, "MY", "2026-01-23", "Teaching ends: October intake (OCT-MY-01)"),
+                row(my, "MY", "2026-01-26", "Swot vac starts: October intake (OCT-MY-01)"),
+                row(my, "MY", "2026-01-30", "Swot vac ends: October intake (OCT-MY-01)"),
+                row(my, "MY", "2026-02-13", "Final assessments and teaching end: October intake (OCT-MY-01)")]
+        days = {r["Date"]: r for r in da.build(rows, date(2025, 10, 1))}
+        self.assertEqual(days["2026-02-03"]["AcademicWeekLabelMY"], "Oct Exams")
+        self.assertEqual(days["2026-02-10"]["AcademicWeekLabelMY"], "Oct Exams")
+
+
 @unittest.skipUnless(shutil.which("node"), "node not installed")
 class MatchesSheet(unittest.TestCase):
     """The Python weeks equal the sheet's Academic_Weeks (dashboard/PrincipalDates.js) on the real history."""
@@ -104,7 +117,7 @@ class MatchesSheet(unittest.TestCase):
                                        input=json.dumps(payload), capture_output=True, text=True, check=True).stdout)
         py = []
         for campus, pattern in main.items():
-            for inst in da.academic_weeks(items, campus, re.compile(pattern)):
+            for inst in da.academic_weeks(items, campus, re.compile(pattern), infer_exam_start=False):
                 py.append({"campus": campus, "code": inst["code"], "start": inst["start"].isoformat(),
                            "weeks": [[w["start"].isoformat(), w["index"], w["phase"], w["week_no"]] for w in inst["weeks"]]})
         key = lambda x: (x["campus"], x["code"], x["start"])  # noqa: E731
