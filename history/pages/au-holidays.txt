@@ -1,0 +1,29 @@
+2026-12-23	University closed
+2026-12-24	University closed
+2026-12-25	University closed: Christmas Day
+2026-12-26	University closed: Boxing Day
+2026-12-28	University closed
+2026-12-29	University closed
+2026-12-30	University closed
+2026-12-31	University closed
+2027-01-01	University closed: New Year's Day
+2027-01-04	University reopens
+2027-01-26	University closed: Australia Day
+2027-03-26	University closed: Good Friday
+2027-03-27	University closed: Easter Saturday
+2027-03-28	University closed: Easter Sunday
+2027-03-29	University closed: Easter Monday
+2027-03-30	University closed: Easter Tuesday (University only)
+2027-04-25	University closed: Anzac Day
+2027-12-23	University closed
+2027-12-24	University closed
+2027-12-25	University closed: Christmas Day
+2027-12-26	University closed: Boxing Day
+2027-12-27	University closed: Boxing Day (replacement holiday)
+2027-12-28	University closed
+2027-12-29	University closed
+2027-12-30	University closed
+2027-12-31	University closed
+2028-01-01	University closed: New Year's Day
+2028-01-03	University closed: New Year’s Day (replacement holiday)
+2028-01-04	University reopens
