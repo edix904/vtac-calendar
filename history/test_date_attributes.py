@@ -55,7 +55,7 @@ class Build(unittest.TestCase):
         self.assertEqual(d["2026-04-08"]["AcademicWeekAU"], "")
         self.assertEqual(d["2026-04-15"]["AcademicWeekLabelAU"], "S1 Wk 6")
         self.assertEqual(d["2026-06-03"]["AcademicPhaseAU"], "Swot vac")
-        self.assertEqual(d["2026-06-10"]["AcademicWeekLabelAU"], "S1 Exams")
+        self.assertEqual(d["2026-06-10"]["AcademicWeekLabelAU"], "S1 Exams 1")
         self.assertEqual(d["2026-07-01"]["AcademicPhaseAU"], "Non-teaching")
         self.assertEqual(d["2026-07-01"]["AcademicPeriodAU"], "")
 
@@ -118,6 +118,62 @@ class Closures(unittest.TestCase):
         self.assertEqual(d["2027-03-08"]["IsCensusDateAU"], "")
 
 
+class PeriodDays(unittest.TestCase):
+    def test_labels_and_padding(self):
+        periods = []
+        days = {r["Date"]: r for r in da.build(ROWS, date(2026, 1, 1), periods)}
+        rows = {r["Date"]: r for r in periods if r["AcademicPeriod"] == "Semester 1 2026"}
+        self.assertEqual(rows["2026-02-09"]["WeekLabel"], "Orientation -2")
+        self.assertEqual(rows["2026-02-23"]["WeekLabel"], "Orientation")
+        self.assertEqual(rows["2026-03-04"]["DayLabel"], "Wk 1 day 3 (Wed)")
+        self.assertEqual(rows["2026-04-08"]["WeekOrder"], 13)  # mid-sem break sorts after Wk 12
+        self.assertEqual(rows["2026-06-10"]["WeekLabel"], "Exams 1")
+        self.assertEqual(rows["2026-06-24"]["WeekLabel"], "Exams 3")
+        self.assertEqual(rows["2026-07-01"]["WeekLabel"], "Exams +1")
+        self.assertIs(rows["2026-03-31"]["IsCensusDate"], True)
+        self.assertEqual(rows["2026-03-31"]["PrincipalDates"], "Census date")
+        self.assertEqual(days["2026-06-24"]["AcademicWeekLabelAU"], "S1 Exams 3")
+
+    def test_overlapping_periods_keep_both(self):
+        my = "my-principal-dates"
+        rows = [row(my, "MY", "2025-07-28", "Teaching starts: Semester 2 (S2-01)"),
+                row(my, "MY", "2025-10-24", "Teaching ends: Semester 2 (S2-01)"),
+                row(my, "MY", "2025-11-03", "Final assessments start: Semester 2 (S2-01)"),
+                row(my, "MY", "2025-11-19", "Final assessments and teaching end: Semester 2 (S2-01)"),
+                row(my, "MY", "2025-10-27", "Teaching starts: October intake (OCT-MY-01)"),
+                row(my, "MY", "2026-01-23", "Teaching ends: October intake (OCT-MY-01)")]
+        periods = []
+        days = {r["Date"]: r for r in da.build(rows, date(2025, 7, 1), periods)}
+        on = {r["AcademicPeriod"]: r["WeekLabel"] for r in periods if r["Date"] == "2025-11-05"}
+        self.assertEqual(on, {"Semester 2 2025": "Exams 1", "October intake 2025": "Wk 2"})
+        self.assertEqual(days["2025-11-05"]["AcademicPeriodMY"], "Semester 2")  # semester wins on the date table
+
+    def test_provisional_period_from_last_year(self):
+        au = AU
+        rows = [row(au, "AUS", "2024-11-04", "Teaching starts: Summer A (SSA-02)"),
+                row(au, "AUS", "2025-01-31", "Teaching ends: Summer A (SSA-02)"),
+                row(au, "AUS", "2025-11-03", "Teaching starts: Summer A (SSA-02)"),
+                row(au, "AUS", "2025-12-20", "University closed: Christmas")]
+        periods = []
+        da.build(rows, date(2024, 10, 1), periods)
+        latest = [r for r in periods if r["AcademicPeriod"] == "Summer A 2025"]
+        self.assertTrue(latest and all(r["IsProvisional"] is True for r in latest))
+        self.assertEqual(next(r for r in latest if r["Date"] == "2026-01-28")["WeekLabel"], "Wk 13")
+
+
+class InferExamStart(unittest.TestCase):
+    def test_exams_after_swot_when_start_missing(self):
+        my = "my-principal-dates"
+        rows = [row(my, "MY", "2025-10-27", "Teaching starts: October intake (OCT-MY-01)"),
+                row(my, "MY", "2026-01-23", "Teaching ends: October intake (OCT-MY-01)"),
+                row(my, "MY", "2026-01-26", "Swot vac starts: October intake (OCT-MY-01)"),
+                row(my, "MY", "2026-01-30", "Swot vac ends: October intake (OCT-MY-01)"),
+                row(my, "MY", "2026-02-13", "Final assessments and teaching end: October intake (OCT-MY-01)")]
+        days = {r["Date"]: r for r in da.build(rows, date(2025, 10, 1))}
+        self.assertEqual(days["2026-02-03"]["AcademicWeekLabelMY"], "Oct Exams 1")
+        self.assertEqual(days["2026-02-10"]["AcademicWeekLabelMY"], "Oct Exams 2")
+
+
 @unittest.skipUnless(shutil.which("node"), "node not installed")
 class MatchesSheet(unittest.TestCase):
     """The Python weeks equal the sheet's Academic_Weeks (dashboard/PrincipalDates.js) on the real history."""
@@ -138,7 +194,7 @@ class MatchesSheet(unittest.TestCase):
                                        input=json.dumps(payload), capture_output=True, text=True, check=True).stdout)
         py = []
         for campus, pattern in main.items():
-            for inst in da.academic_weeks(items, campus, re.compile(pattern)):
+            for inst in da.academic_weeks(items, campus, re.compile(pattern), infer_exam_start=False, provisional=False):
                 py.append({"campus": campus, "code": inst["code"], "start": inst["start"].isoformat(),
                            "weeks": [[w["start"].isoformat(), w["index"], w["phase"], w["week_no"]] for w in inst["weeks"]]})
         key = lambda x: (x["campus"], x["code"], x["start"])  # noqa: E731
