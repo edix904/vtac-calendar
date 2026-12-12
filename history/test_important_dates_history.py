@@ -1,4 +1,5 @@
-import os, sys, unittest
+import os, sys, tempfile, unittest
+from unittest import mock
 from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import important_dates_history as h
@@ -112,6 +113,23 @@ class PageFeed(unittest.TestCase):
         path = os.path.join(os.path.dirname(h.HERE), "tests/fixtures/au_principal_dates_sample.html")
         with self.assertRaises(ValueError):       # the sample has fewer than 50 rows
             h.fetch_page_events({"url": "x"}, path)
+
+    def test_holidays_page(self):
+        path = os.path.join(os.path.dirname(h.HERE), "tests/fixtures/monash_holidays_sample.html")
+        rows = h.parse_holidays_page(open(path, encoding="utf-8").read())
+        by = {(r["date"], r["title"]) for r in rows}
+        self.assertIn(("2026-12-24", "University closed"), by)
+        self.assertIn(("2027-01-01", "University closed: New Year's Day"), by)    # in both tables, once
+        self.assertIn(("2027-01-04", "University reopens"), by)
+        self.assertIn(("2027-03-30", "University closed: Easter Tuesday (University only)"), by)
+        self.assertIn(("2028-01-03", "University closed: New Year's Day (replacement holiday)"), by)
+        self.assertNotIn("2027-03-05", {r["date"] for r in rows})                 # table under another heading
+        self.assertFalse(any("Grand Final" in r["title"] for r in rows))          # TBC
+        self.assertEqual(len(rows), len(by))
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(h, "HERE", tmp):
+            events = h.fetch_page_events({"url": "x", "id": "au-holidays", "parser": "holidays"}, path)
+            self.assertTrue(os.path.exists(os.path.join(tmp, "pages", "au-holidays.txt")))
+        self.assertEqual(len({e["uid"] for e in events}), len(events))            # each year's day its own row
 
     def test_seed_adoption_uses_normalised_titles(self):
         seed = [{"key": "t|seed-1|", "feed": "t", "uid": "seed-1", "instance": "", "campus": "AUS", "category": "Principal date",

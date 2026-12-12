@@ -36,7 +36,8 @@ that period's IsCensusDate / IsResultsReleaseDate and PrincipalDates. Use it to 
 same period in other years by WeekLabel or DayOrder, as the Malaysia Academic Weeks model does.
 
 A campus's columns are blank after its last known principal date, so unknown future days are
-never reported as business days or as non-teaching.
+never reported as business days or as non-teaching. The exception: IsUniversityClosed, IsBusinessDay
+and KeyDateLabel run on to the last date of the Monash holidays page, which lists the coming year first.
 
     python history/date_attributes.py            # writes history/date_attributes.csv
 """
@@ -66,7 +67,10 @@ CAMPUSES = {
 }
 # Periods whose census, results, Allocate+ and teaching start/end are key dates (the high-volume ones).
 FLAG_PERIODS = {"AU": re.compile(r"^(S1-01|S2-01)$"), "MY": re.compile(r"^(S1-01|S2-01|OCT-MY-01)$")}
-HOLIDAY_FEEDS = {"AUS": {"university-holidays"}, "MY": set()}
+# Monash holidays: the HR Google calendar and the holidays and closedown page (au-holidays), which lists
+# the coming year before the principal dates page does.
+HOLIDAY_FEEDS = {"AUS": {"university-holidays", "au-holidays"}, "MY": set()}
+SHUTDOWN_MAX_DAYS = 21
 SHORT = {"Semester 1": "S1", "Semester 2": "S2", "Summer A": "Summer A", "Summer B": "Summer B",
          "Winter": "Winter", "October intake": "Oct"}
 PHASE_LABELS = {"orientation": "Orientation", "teaching": "Teaching", "break": "Mid-semester break",
@@ -318,14 +322,19 @@ def period_days(instances: list[dict], items: list[dict], suffix: str) -> list[d
 
 # ----------------------------------------------------------------------------- key dates
 def closed_days(rows: list[dict], items: list[dict], campus: str) -> set[date]:
-    """University closed days: principal-date closures and the Monash holidays calendar, with a
-    shutdown ('University closed: Reopens Monday 4 January 2027') closed until the day before it reopens."""
+    """University closed days: principal-date closures and the Monash holidays calendar and page. A shutdown
+    runs until the day before the university reopens: either the closure says so ('University closed:
+    Reopens Monday 4 January 2027') or a bare 'University closed' row starts it and a 'University reopens'
+    row within SHUTDOWN_MAX_DAYS ends it (the 2023 and 2024 pages listed only the first day:
+    'University closed' on 23 December 2024, 'University reopens' on 2 January 2025)."""
     out: set[date] = set()
     feeds = HOLIDAY_FEEDS[campus] | {f for c, f, _ in CAMPUSES.values() if c == campus}
-    for r in rows:
-        if r["feed"] not in feeds or r["campus"] != campus:
-            continue
+    mine = [r for r in rows if r["feed"] in feeds and r["campus"] == campus]
+    reopens = sorted({date.fromisoformat(r["start"]) for r in mine if re.match(r"\s*university reopens", r["title"], re.I)})
+    for r in mine:
         text = f"{r['title']} {r.get('description') or ''}"
+        if re.match(r"\s*university reopens", r["title"], re.I):
+            continue
         holiday = r["feed"] in HOLIDAY_FEEDS[campus]
         if not holiday and not re.match(r"\s*university closed", r["title"], re.I) and not REOPENS.search(text):
             continue
@@ -339,6 +348,10 @@ def closed_days(rows: list[dict], items: list[dict], campus: str) -> set[date]:
                 end = max(start, reopen - timedelta(days=1))
             except ValueError:
                 pass
+        elif re.fullmatch(r"\s*university closed\s*", r["title"], re.I):
+            nxt = next((d for d in reopens if d > start), None)
+            if nxt and (nxt - start).days <= SHUTDOWN_MAX_DAYS:
+                end = max(end, nxt - timedelta(days=1))
         d = start
         while d <= end:
             out.add(d)
@@ -396,18 +409,28 @@ def build(rows: list[dict], history_start: date, periods_out: list | None = None
     for suffix, (campus, feed, main) in CAMPUSES.items():
         known = [date.fromisoformat(r["end_incl"] or r["start"]) for r in rows if r["feed"] == feed]
         closed = closed_days(rows, items, campus)
-        known += [d for d in closed if known and d > max(known)]  # a shutdown runs past the last listed date
+        if known:   # a shutdown runs past the last listed date
+            end = max(known)
+            while end + timedelta(days=1) in closed:
+                end += timedelta(days=1)
+            known.append(end)
+        # The holidays page lists the coming year before the principal dates do: closures and business
+        # days run to its last date, the academic columns stay blank after the last principal date.
+        holidays = [date.fromisoformat(r["end_incl"] or r["start"]) for r in rows
+                    if r["feed"] in HOLIDAY_FEEDS[campus] and r["campus"] == campus]
+        last = max(known) if known else None
         instances = academic_weeks(items, campus, main)
         for inst in instances:
             label_weeks(inst)
         per_campus[suffix] = {
-            "campus": campus, "last": max(known) if known else None, "instances": instances,
+            "campus": campus, "last": last, "instances": instances,
+            "closures_last": max([last] + holidays) if last and holidays else last,
             "lookup": week_lookup(instances),
             "closed": closed, "keys": key_dates(items, campus, FLAG_PERIODS[suffix]),
         }
         if periods_out is not None:
             periods_out.extend(period_days(instances, items, suffix))
-    last = max((c["last"] for c in per_campus.values() if c["last"]), default=history_start)
+    last = max((c["closures_last"] for c in per_campus.values() if c["closures_last"]), default=history_start)
     out, d = [], history_start
     while d <= last:
         row = {"Date": d.isoformat()}
@@ -433,6 +456,10 @@ def build(rows: list[dict], history_start: date, periods_out: list | None = None
                             IsAllocatePreferenceOpenDate=any(k == "allocate" for k, _ in keys),
                             IsKeyDate=bool(keys),
                             KeyDateLabel="; ".join(dict.fromkeys([lbl for _, lbl in keys] + (["Uni closed"] if closed else []))))
+            elif c["closures_last"] and d <= c["closures_last"]:
+                closed = d in c["closed"]
+                vals.update(IsUniversityClosed=closed, IsBusinessDay=d.weekday() < 5 and not closed,
+                            KeyDateLabel="Uni closed" if closed else "")
             row.update({f + suffix: v for f, v in vals.items()})
         out.append(row)
         d += timedelta(days=1)

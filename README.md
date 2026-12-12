@@ -292,6 +292,14 @@ Academic_Weeks tab builds them (`test_date_attributes.py` checks the Python agai
 The key dates were picked from Monash Connect enquiry volumes 2023-2026. The staging notebook
 `important_dates_load_daily` adds these columns to `Gold.dimdate`.
 
+University closed days come from the principal dates, the Monash holidays calendar and the
+[holidays and closedown page](https://www.monash.edu/students/admin/dates/holidays) (feed
+`au-holidays`, fetched with Chromium like the principal dates page). That page lists the coming year
+before the principal dates do, so `IsUniversityClosedAU`, `IsBusinessDayAU` and `KeyDateLabelAU` run on to
+its last date while the academic columns stay blank. A bare `University closed` row followed by
+`University reopens` within three weeks is a shutdown (23 December 2024 to 1 January 2025). Public
+holidays when the university stays open (Labour Day, King's Birthday, Melbourne Cup) are business days.
+
 `history/academic_period_days.csv` has one row per teaching period x day (Semester 2 and the October
 intake overlap, so a day can be in both), with week labels that line years up (Orientation -2 to Exams +2, or later to reach the results day,
 mid-sem break sorted after Wk 12, numbered exam weeks), day labels, and that period's census and results
