@@ -130,6 +130,10 @@ class PeriodDays(unittest.TestCase):
         self.assertEqual(rows["2026-06-10"]["WeekLabel"], "Exams 1")
         self.assertEqual(rows["2026-06-24"]["WeekLabel"], "Exams 3")
         self.assertEqual(rows["2026-07-01"]["WeekLabel"], "Exams +1")
+        self.assertEqual(rows["2026-07-13"]["WeekLabel"], "Exams +3")  # results the Monday after Exams +2
+        self.assertIs(rows["2026-07-13"]["IsResultsReleaseDate"], True)
+        self.assertEqual(rows["2026-07-13"]["WeekOrder"], 21)
+        self.assertNotIn("2026-07-20", rows)
         self.assertIs(rows["2026-03-31"]["IsCensusDate"], True)
         self.assertEqual(rows["2026-03-31"]["PrincipalDates"], "Census date")
         self.assertEqual(days["2026-06-24"]["AcademicWeekLabelAU"], "S1 Exams 3")
