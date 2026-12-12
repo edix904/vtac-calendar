@@ -62,7 +62,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add history/events_history.csv history/events_changes.csv history/source_checks.csv history/review_items.csv history/decisions.csv history/important_dates_current.csv history/date_attributes.csv history/pages
+          git add history/events_history.csv history/events_changes.csv history/source_checks.csv history/review_items.csv history/decisions.csv history/important_dates_current.csv history/date_attributes.csv history/academic_period_days.csv history/pages
           if git diff --cached --quiet; then
             echo "No changes."
           else
