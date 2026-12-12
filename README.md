@@ -293,7 +293,7 @@ The key dates were picked from Monash Connect enquiry volumes 2023-2026. The sta
 `important_dates_load_daily` adds these columns to `Gold.dimdate`.
 
 `history/academic_period_days.csv` has one row per teaching period x day (Semester 2 and the October
-intake overlap, so a day can be in both), with week labels that line years up (Orientation -2 to Exams +2,
+intake overlap, so a day can be in both), with week labels that line years up (Orientation -2 to Exams +2, or later to reach the results day,
 mid-sem break sorted after Wk 12, numbered exam weeks), day labels, and that period's census and results
 days. A period that has started but has no published end yet (Summer A in November) takes its shape from
 the year before and is marked `IsProvisional`. The notebook loads it into `Gold.academic_period_days`.

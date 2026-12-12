@@ -31,7 +31,7 @@ It also writes history/academic_period_days.csv: one row per teaching period x d
 either side, so a day belongs to every period it falls in (Semester 2 and October intake overlap). Columns:
 Campus, TeachingPeriod, PeriodCode, AcademicYear, AcademicPeriod ("October intake 2025"), PeriodStart,
 IsProvisional, WeekStart/End, WeekIndex, AcademicPhase, TeachingWeek, WeekLabel / WeekOrder (Orientation -2
-.. Wk 12, Mid-sem break, Swot vac, Exams 1-3, Exams +1/+2), Date, DayLabel / DayOrder ("Wk 3 day 5 (Fri)"),
+.. Wk 12, Mid-sem break, Swot vac, Exams 1-3, Exams +1/+2, then to the results day), Date, DayLabel / DayOrder ("Wk 3 day 5 (Fri)"),
 that period's IsCensusDate / IsResultsReleaseDate and PrincipalDates. Use it to compare a period with the
 same period in other years by WeekLabel or DayOrder, as the Malaysia Academic Weeks model does.
 
@@ -248,9 +248,14 @@ def label_weeks(inst: dict) -> None:
             w["label"], w["order"] = WEEK_LABEL[w["phase"]], PHASE_ORDER[w["phase"]]
 
 
-def padded_weeks(inst: dict) -> list[dict]:
+AFTER_WEEKS_MAX = 6
+
+
+def padded_weeks(inst: dict, through: date | None = None) -> list[dict]:
     """The period's weeks plus the two before orientation (and an Orientation slot when none is listed)
-    and the two after the last week, as the Malaysia Academic Weeks model adds them."""
+    and the two after the last week, as the Malaysia Academic Weeks model adds them. When the period's
+    results come out later (usually the Monday after Exams +2), more weeks (Exams +3 ..) run to cover
+    that day, up to AFTER_WEEKS_MAX."""
     weeks = inst["weeks"]
     week1 = next((w["start"] for w in weeks if w["week_no"] == 1), weeks[0]["start"])
 
@@ -264,6 +269,9 @@ def padded_weeks(inst: dict) -> list[dict]:
     last = weeks[-1]["start"]
     after = [extra(last + timedelta(days=7), "Exams +1", 19, "After exams"),
              extra(last + timedelta(days=14), "Exams +2", 20, "After exams")]
+    while through and through > after[-1]["end"] and len(after) < AFTER_WEEKS_MAX:
+        n = len(after) + 1
+        after.append(extra(last + timedelta(days=7 * n), f"Exams +{n}", 18 + n, "After exams"))
     return sorted(before + weeks + after, key=lambda w: w["start"])
 
 
@@ -282,7 +290,10 @@ def period_days(instances: list[dict], items: list[dict], suffix: str) -> list[d
         by_day: dict[date, list] = {}
         for it in own:
             by_day.setdefault(it["start"], []).append(it["n"])
-        weeks = padded_weeks(inst)
+        last = inst["weeks"][-1]["start"]
+        results = [it["start"] for it in own if it["n"].milestone == "Results released"
+                   and last < it["start"] <= last + timedelta(days=7 * (AFTER_WEEKS_MAX + 1))]
+        weeks = padded_weeks(inst, max(results) if results else None)
         period_start = next(w["start"] for w in weeks if w["order"] >= 0)
         for w in weeks:
             phase = PHASE_LABELS.get(w["phase"], w["phase"])
