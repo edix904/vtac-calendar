@@ -4,6 +4,18 @@ Newest first. Each entry: date, the snapshot commit reviewed, what changed in
 `dashboard/important_dates_rules.json`, and anything that needs the user (suggested themes, a
 Days forward change, a normaliser pull request).
 
+## 2026-12-13: snapshot 4d51e4d (dated 2026-12-13)
+
+No rules changes (43 decisions, all applied, none unused; events 1076, flags 57). Since c4e3905 only `window_end` (2027-12-13) changed. `review_check.js` shows no PROBLEM lines; `test_important_dates.js` passes. Worklist is the same 27 items as 2026-12-09 (items under **Needs a source**; 2 are `closing-may-be-after-window`, Days forward of about 450 needed). Normaliser: no pull request needed.
+
+**Official pages: partly reachable this run.** monash.edu direct is still HTTP 403, but web.archive.org now answers (HTTP 200) for the AUS principal dates page: current copy (last updated Oct 2026) and copies from 2023-03, 2023-09, 2025-03 and 2025-12 (the 2024-12 copy returned 403). I searched them for every Worklist item. Nothing new could be added or paired:
+- The pages list the same one-sided dates as the snapshot. For example Allocate+ adjustment opens: Summer B 2026-10-05 (page has only the NOV12 close on 2026-12-08, which is not stated to cover Summer B), Allocate+ adjustment opens NOV12 2025-09-15 (no close on the 2025 copies), Graduate research scholarships open Round 1/2026 2026-09-01 and Round 2/2026 2026-11-01 (no matching closes; the page's round labels look inconsistent), Graduation ceremonies start December round 2025-12-08 (no end on the 2025-12 copy), Teaching ends Monash Online 6 2026-11-27 (no matching start).
+- AUS Re-enrolment (late) 2026-12-08 to 2026-12-11 is confirmed by the current page. The MY 2026-11-28 late start is not on the AUS page, so it is still unresolved (needs the Malaysia principal dates page, not tried via Wayback).
+- Not tried: Malaysia and Indonesia principal dates pages on Wayback, and older archive copies (2023-2024 items 1-14).
+
+### Needs a source
+Unchanged from 2026-12-09: all 27 Worklist items. Looked in: snapshot, backfill CSVs, .ics feeds, and the Wayback copies listed above.
+
 ## 2026-12-12: snapshot c4e3905 (dated 2026-12-12)
 
 No rules changes (43 decisions, all applied, none unused; events 1076, flags 57). Since 46a9f08 only `window_end` (2027-12-12) changed. `review_check.js` shows no PROBLEM lines; `test_important_dates.js` passes. The same 27 Worklist items remain under **Needs a source** exactly as in the 2026-11-18 and 2026-12-09 entries (2 are `closing-may-be-after-window`, Days forward of about 450 needed; MY Re-enrolment (late) starts 2026-11-28 vs 2026-12-08 still unresolved). Normaliser: no pull request needed.
