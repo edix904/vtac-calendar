@@ -4,6 +4,12 @@ Newest first. Each entry: date, the snapshot commit reviewed, what changed in
 `dashboard/important_dates_rules.json`, and anything that needs the user (suggested themes, a
 Days forward change, a normaliser pull request).
 
+## 2026-12-16: snapshot e67a20e (dated 2026-12-16)
+
+No rules changes (43 decisions, all applied, none unused; events 1076, flags 57). Only `window_end` (2027-12-16) changed. `review_check.js` shows no PROBLEM lines; `test_important_dates.js` passes. The same 27 Worklist items remain under **Needs a source** exactly as in the 2026-12-13 and 2026-12-15 entries (2 are `closing-may-be-after-window`, Days forward of about 450 needed; MY Re-enrolment (late) starts 2026-11-28 vs 2026-12-08 unresolved). The 22 `possible-cross-campus-duplicate` flags are unchanged (user to decide on `merge`). Normaliser: no pull request needed.
+
+**Official pages: not reachable.** monash.edu HTTP 403; web.archive.org tunnel closed (curl 000). Nothing was added.
+
 ## 2026-12-15: snapshot 0b4a118 (dated 2026-12-15)
 
 No rules changes (43 decisions, all applied, none unused; events 1076, flags 57). Only `window_end` (2027-12-15) changed. `review_check.js` shows no PROBLEM lines; `test_important_dates.js` passes. The same 27 Worklist items remain under **Needs a source** exactly as in the 2026-12-13 and 2026-12-09 entries (2 are `closing-may-be-after-window`, Days forward of about 450 needed; MY Re-enrolment (late) starts 2026-11-28 vs 2026-12-08 unresolved). The 22 `possible-cross-campus-duplicate` flags are still academic AUS/MY same-date rows (probably the same event; user to decide on `merge`). Normaliser: no pull request needed.
