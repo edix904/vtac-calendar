@@ -13,7 +13,7 @@ BEGIN:VEVENT
 SUMMARY:Last day for full fee refund: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20260928
 DTEND;VALUE=DATE:20260929
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:dfc4ca151f9eecc6@monash-principal-dates
 CATEGORIES:Last day for full fee refund
 DESCRIPTION:Official wording: Fees: last day for students commencing in Oc
@@ -29,7 +29,7 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ adjustment opens: October intake (OCT-MY-01) (10am)
 DTSTART;VALUE=DATE:20261005
 DTEND;VALUE=DATE:20261006
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:4fc6f4098e0d6d08@monash-principal-dates
 CATEGORIES:Allocate+ adjustment opens
 DESCRIPTION:Official wording: Allocate+ adjustment: opens 10am for the Oct
@@ -44,7 +44,7 @@ BEGIN:VEVENT
 SUMMARY:Orientation starts: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261019
 DTEND;VALUE=DATE:20261020
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:facf891d6289ba12@monash-principal-dates
 CATEGORIES:Orientation starts
 DESCRIPTION:Official wording: Orientation starts: October intake (OCT-MY-0
@@ -58,7 +58,7 @@ BEGIN:VEVENT
 SUMMARY:Orientation ends: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261023
 DTEND;VALUE=DATE:20261024
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:ab627eceed7549e7@monash-principal-dates
 CATEGORIES:Orientation ends
 DESCRIPTION:Official wording: Orientation ends: October intake (OCT-MY-01)
@@ -72,7 +72,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Sultan of Selangor's Silver Jubilee Celebration
 DTSTART;VALUE=DATE:20261025
 DTEND;VALUE=DATE:20261026
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:d5c5f239de512964@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Sultan of Selangor's Silv
@@ -87,7 +87,7 @@ BEGIN:VEVENT
 SUMMARY:Teaching starts: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:318794c6b15417a1@monash-principal-dates
 CATEGORIES:Teaching starts
 DESCRIPTION:Official wording: Teaching starts: October intake (OCT-MY-01)
@@ -102,7 +102,7 @@ SUMMARY:University closed: Sultan of Selangor's Silver Jubilee Celebration
   (replacement holiday)
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:278a46868068a650@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Sultan of Selangor's Silv
@@ -117,7 +117,7 @@ BEGIN:VEVENT
 SUMMARY:Fees due: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261030
 DTEND;VALUE=DATE:20261031
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:0296e98f244d0dbb@monash-principal-dates
 CATEGORIES:Fees due
 DESCRIPTION:Official wording: Fees due: October intake (OCT-MY-01). A late
@@ -132,7 +132,7 @@ BEGIN:VEVENT
 SUMMARY:Last day to add on-campus units: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261106
 DTEND;VALUE=DATE:20261107
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:1c9e7084815ac87e@monash-principal-dates
 CATEGORIES:Last day to add on-campus units
 DESCRIPTION:Official wording: Last day to add on-campus units: October int
@@ -147,7 +147,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Deepavali
 DTSTART;VALUE=DATE:20261108
 DTEND;VALUE=DATE:20261109
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:b039b18223c36b45@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Deepavali\nSection: OCTOB
@@ -161,7 +161,7 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ adjustment closes: October intake (OCT-MY-01) (5pm)
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:3cba1bd9381dd845@monash-principal-dates
 CATEGORIES:Allocate+ adjustment closes
 DESCRIPTION:Official wording: Allocate+ adjustment: closes 5pm for October
@@ -176,7 +176,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Deepavali (replacement holiday)
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:423800e77ad692c5@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Deepavali (replacement ho
@@ -190,7 +190,7 @@ BEGIN:VEVENT
 SUMMARY:Census date: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:3932a84b971a7e33@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: October intake (OCT-MY-01). Las
@@ -206,7 +206,7 @@ BEGIN:VEVENT
 SUMMARY:Last day for partial fee refund: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261123
 DTEND;VALUE=DATE:20261124
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:99090cd0787dd62c@monash-principal-dates
 CATEGORIES:Last day for partial fee refund
 DESCRIPTION:Official wording: Fees: last day to discontinue from your cour
@@ -222,7 +222,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Birthday of the Sultan of Selangor
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:9804a791cbff79d1@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Birthday of the Sultan of
@@ -236,7 +236,7 @@ BEGIN:VEVENT
 SUMMARY:Last day to withdraw (WN): October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:36e7a356d5eb0699@monash-principal-dates
 CATEGORIES:Last day to withdraw (WN)
 DESCRIPTION:Official wording: Last day to withdraw from the October intake
@@ -252,7 +252,7 @@ BEGIN:VEVENT
 SUMMARY:Mid-semester break starts: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261221
 DTEND;VALUE=DATE:20261222
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:74d695f241dac528@monash-principal-dates
 CATEGORIES:Mid-semester break starts
 DESCRIPTION:Official wording: Mid-semester break starts: October intake (O
@@ -266,7 +266,7 @@ BEGIN:VEVENT
 SUMMARY:Mid-semester break ends: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:bcd42459fdf0c4e0@monash-principal-dates
 CATEGORIES:Mid-semester break ends
 DESCRIPTION:Official wording: Mid-semester break ends: October intake (OCT
@@ -280,7 +280,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Christmas Day
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:775cc0ff16ebfd0b@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Christmas Day\nSection: O
@@ -294,7 +294,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: New Year's Day
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:8cdf8986f509a902@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: New Year's Day\nSection: 
@@ -308,7 +308,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessment timetable published: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:ea4179cc29c6e13b@monash-principal-dates
 CATEGORIES:Final assessment timetable published
 DESCRIPTION:Official wording: Final assessments timetable published: Octob
@@ -324,11 +324,11 @@ SUMMARY:Final assessment timetable published: Summer A (SSA-02)\, Summer B
   (SSB-01)
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:bd11c9c48d35127e@monash-principal-dates
 CATEGORIES:Final assessment timetable published
 DESCRIPTION:Official wording: Final assessments timetable published: Summe
- r semester A (SSA-02) 2026 and Summer semester B (SSB-01) 2027\nSection: S
+ r semester A (SSA-02) 2026 and Summer Semester B (SSB-01) 2027\nSection: S
  EMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student-admin/p
  rincipal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -339,7 +339,7 @@ BEGIN:VEVENT
 SUMMARY:University reopens
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:606d91b87eec3e75@monash-principal-dates
 CATEGORIES:University reopens
 DESCRIPTION:Official wording: University reopens\nSection: SEMESTER 1 2027
@@ -353,11 +353,11 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ preference entry opens: Semester 1 (S1-01) (10am)
 DTSTART;VALUE=DATE:20270106
 DTEND;VALUE=DATE:20270107
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:32362ebb68e3b439@monash-principal-dates
 CATEGORIES:Allocate+ preference entry opens
 DESCRIPTION:Official wording: Allocate+ preference entry: opens 10am for s
- emester one (S1-01)\nTime: 10am (local time unless stated)\nSection: SEMES
+ emester One (S1-01)\nTime: 10am (local time unless stated)\nSection: SEMES
  TER 1 2027\nhttps://www.monash.edu.my/student-services/student-admin/princ
  ipal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -368,11 +368,11 @@ BEGIN:VEVENT
 SUMMARY:Deferred and supplementary assessments start: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270111
 DTEND;VALUE=DATE:20270112
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:0fd444b447fd1be4@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments start
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
-  start: Semester two (S2-01) 2026\nSection: SEMESTER 1 2027\nhttps://www.m
+  start: Semester Two (S2-01) 2026\nSection: SEMESTER 1 2027\nhttps://www.m
  onash.edu.my/student-services/student-admin/principal-dates-for-monash-uni
  versity-malaysia
 TRANSP:TRANSPARENT
@@ -383,11 +383,11 @@ BEGIN:VEVENT
 SUMMARY:Deferred and supplementary assessments end: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:5c1e5c73aa90fd8f@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments end
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
-  end: Semester two (S2-01) 2026\nSection: SEMESTER 1 2027\nhttps://www.mon
+  end: Semester Two (S2-01) 2026\nSection: SEMESTER 1 2027\nhttps://www.mon
  ash.edu.my/student-services/student-admin/principal-dates-for-monash-unive
  rsity-malaysia
 TRANSP:TRANSPARENT
@@ -398,11 +398,11 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ preference entry closes: Semester 1 (S1-01) (10am)
 DTSTART;VALUE=DATE:20270119
 DTEND;VALUE=DATE:20270120
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:3a7d6a7706767319@monash-principal-dates
 CATEGORIES:Allocate+ preference entry closes
 DESCRIPTION:Official wording: Allocate+ preference entry: closes 10am for 
- semester one (S1-01)\nTime: 10am (local time unless stated)\nSection: SEME
+ Semester One (S1-01)\nTime: 10am (local time unless stated)\nSection: SEME
  STER 1 2027\nhttps://www.monash.edu.my/student-services/student-admin/prin
  cipal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -413,7 +413,7 @@ BEGIN:VEVENT
 SUMMARY:Teaching ends: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:ab895479d840963b@monash-principal-dates
 CATEGORIES:Teaching ends
 DESCRIPTION:Official wording: October intake (OCT-MY-01) 2026 ends. Last d
@@ -429,7 +429,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Thaipusam
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:4a3695c1526bcf98@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Thaipusam\nSection: SEMES
@@ -443,7 +443,7 @@ BEGIN:VEVENT
 SUMMARY:Swot vac starts: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20270125
 DTEND;VALUE=DATE:20270126
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:c912ea081cb1e2b3@monash-principal-dates
 CATEGORIES:Swot vac starts
 DESCRIPTION:Official wording: Swot vac starts: October intake (OCT-MY-01) 
@@ -457,12 +457,12 @@ BEGIN:VEVENT
 SUMMARY:Last day for full fee refund: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:24dbe3429522fd19@monash-principal-dates
 CATEGORIES:Last day for full fee refund
 DESCRIPTION:Official wording: Fees: last day for students commencing in se
- mester one (S1-01) to discontinue from course and receive full refund of t
- uition fees paid for semester one (S1-01)\, less a fee of RM2\,000 per cou
+ mester One (S1-01) to discontinue from course and receive full refund of t
+ uition fees paid for semester One (S1-01)\, less a fee of RM2\,000 per cou
  rse\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/
  student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -473,7 +473,7 @@ BEGIN:VEVENT
 SUMMARY:Swot vac ends: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:4eb8fe9e7dc54de3@monash-principal-dates
 CATEGORIES:Swot vac ends
 DESCRIPTION:Official wording: Swot vac ends: October intake (OCT-MY-01) 20
@@ -487,10 +487,10 @@ BEGIN:VEVENT
 SUMMARY:Teaching ends: Summer A (SSA-02)
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:eabd1ce4b62e2e13@monash-principal-dates
 CATEGORIES:Teaching ends
-DESCRIPTION:Official wording: Teaching ends: Summer semester A (SSA-02) 20
+DESCRIPTION:Official wording: Teaching ends: Summer Semester A (SSA-02) 20
  26. Last day to withdraw from units (units cannot be withdrawn after this 
  date)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-service
  s/student-admin/principal-dates-for-monash-university-malaysia
@@ -502,11 +502,11 @@ BEGIN:VEVENT
 SUMMARY:Deferred and supplementary results released: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:6f6e40a2efd46d84@monash-principal-dates
 CATEGORIES:Deferred and supplementary results released
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
-  results released: Semester two (S2-01) 2026\nSection: SEMESTER 1 2027\nht
+  results released: Semester Two (S2-01) 2026\nSection: SEMESTER 1 2027\nht
  tps://www.monash.edu.my/student-services/student-admin/principal-dates-for
  -monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -517,7 +517,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessments start: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:1b8788f4c3be2d57@monash-principal-dates
 CATEGORIES:Final assessments start
 DESCRIPTION:Official wording: Final assessments start: October intake (OCT
@@ -531,7 +531,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessments start: Summer A (SSA-02)
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:20e76497a4f00ad4@monash-principal-dates
 CATEGORIES:Final assessments start
 DESCRIPTION:Official wording: Final assessments start: Summer semester A (
@@ -545,7 +545,7 @@ BEGIN:VEVENT
 SUMMARY:Teaching ends: Summer B (SSB-01)
 DTSTART;VALUE=DATE:20270205
 DTEND;VALUE=DATE:20270206
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:9a83127120f9cdb1@monash-principal-dates
 CATEGORIES:Teaching ends
 DESCRIPTION:Official wording: Teaching ends: Summer semester B (SSB-01). L
@@ -560,7 +560,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Chinese New Year Day 1
 DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:c5592f5265a789a2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Chinese New Year Day 1\nS
@@ -574,7 +574,7 @@ BEGIN:VEVENT
 SUMMARY:Last day to RSVP to April Malaysia round ceremonies
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:e2a9fc713833c7cc@monash-principal-dates
 CATEGORIES:Last day to RSVP to April Malaysia round ceremonies
 DESCRIPTION:Official wording: Last day to RSVP to April Malaysia round cer
@@ -588,7 +588,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Chinese New Year Day 2
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:c5c74fa4976f7d8c@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Chinese New Year Day 2\nS
@@ -602,10 +602,10 @@ BEGIN:VEVENT
 SUMMARY:Final assessments start: Summer B (SSB-01)
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:1a315e5ddd0faa31@monash-principal-dates
 CATEGORIES:Final assessments start
-DESCRIPTION:Official wording: Final assessments start: Summer semester B (
+DESCRIPTION:Official wording: Final assessments start: Summer Semester B (
  SSB-01) 2027\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-
  services/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -617,7 +617,7 @@ SUMMARY:University closed: Chinese New Year Day 2 (replacement public holi
  day)
 DTSTART;VALUE=DATE:20270208
 DTEND;VALUE=DATE:20270209
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:ceecaa19f2626e4b@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Chinese New Year Day 2 (r
@@ -632,11 +632,11 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ adjustment opens: Semester 1 (S1-01) (10am)
 DTSTART;VALUE=DATE:20270209
 DTEND;VALUE=DATE:20270210
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:34c779fe1f61f304@monash-principal-dates
 CATEGORIES:Allocate+ adjustment opens
-DESCRIPTION:Official wording: Allocate+ adjustment: opens 10am for semeste
- r one (S1-01)\nTime: 10am (local time unless stated)\nSection: SEMESTER 1 
+DESCRIPTION:Official wording: Allocate+ adjustment: opens 10am for Semeste
+ r One (S1-01)\nTime: 10am (local time unless stated)\nSection: SEMESTER 1 
  2027\nhttps://www.monash.edu.my/student-services/student-admin/principal-d
  ates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -648,7 +648,7 @@ SUMMARY:Rescheduled deferred assessment timetable published: Semester 2 (S
  2-01)
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:2a42abe6a9af012b@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessment timetable published
 DESCRIPTION:Official wording: Rescheduled deferred assessments timetable p
@@ -663,7 +663,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessments and teaching end: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:3ba6670ee92ef580@monash-principal-dates
 CATEGORIES:Final assessments and teaching end
 DESCRIPTION:Official wording: Final assessment period and teaching period:
@@ -679,11 +679,11 @@ SUMMARY:Final assessments and teaching end: Summer A (SSA-02)\, Summer B (
  SSB-01)
 DTSTART;VALUE=DATE:20270212
 DTEND;VALUE=DATE:20270213
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:1ce8e878e4271861@monash-principal-dates
 CATEGORIES:Final assessments and teaching end
 DESCRIPTION:Official wording: Final assessments and teaching periods end: 
- Summer semester A (SSA-02) 2026 and Summer semester B (SSB-01) 2027\nSecti
+ Summer Semester A (SSA-02) 2026 and Summer Semester B (SSB-01) 2027\nSecti
  on: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student-ad
  min/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -694,10 +694,10 @@ BEGIN:VEVENT
 SUMMARY:Orientation starts: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270223
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:c01f493d0d11f195@monash-principal-dates
 CATEGORIES:Orientation starts
-DESCRIPTION:Official wording: Orientation starts: Semester one (S1-01)\nSe
+DESCRIPTION:Official wording: Orientation starts: Semester One (S1-01)\nSe
  ction: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student
  -admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -708,11 +708,11 @@ BEGIN:VEVENT
 SUMMARY:Rescheduled deferred assessments start: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270222
 DTEND;VALUE=DATE:20270223
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:da3a1ec3f3f11611@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessments start
 DESCRIPTION:Official wording: Rescheduled deferred assessments start: Seme
- ster two (S2-01) 2026\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my
+ ster Two (S2-01) 2026\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my
  /student-services/student-admin/principal-dates-for-monash-university-mala
  ysia
 TRANSP:TRANSPARENT
@@ -723,7 +723,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Nuzul Al-Quran
 DTSTART;VALUE=DATE:20270224
 DTEND;VALUE=DATE:20270225
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:a77639d42ff37871@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Nuzul Al-Quran\nSection: 
@@ -737,10 +737,10 @@ BEGIN:VEVENT
 SUMMARY:Orientation ends: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:c0401f17d2f9fb0d@monash-principal-dates
 CATEGORIES:Orientation ends
-DESCRIPTION:Official wording: Orientation ends: Semester one (S1-01)\nSect
+DESCRIPTION:Official wording: Orientation ends: Semester One (S1-01)\nSect
  ion: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student-a
  dmin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -751,11 +751,11 @@ BEGIN:VEVENT
 SUMMARY:Rescheduled deferred assessments end: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:1ce619815f42bbbc@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessments end
 DESCRIPTION:Official wording: Rescheduled deferred assessments end: Semest
- er two (S2-01) 2026\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/s
+ er Two (S2-01) 2026\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/s
  tudent-services/student-admin/principal-dates-for-monash-university-malays
  ia
 TRANSP:TRANSPARENT
@@ -766,7 +766,7 @@ BEGIN:VEVENT
 SUMMARY:Results released: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:d7a4421b551d1b10@monash-principal-dates
 CATEGORIES:Results released
 DESCRIPTION:Official wording: Results released: October intake (OCT-MY-01)
@@ -780,11 +780,11 @@ BEGIN:VEVENT
 SUMMARY:Results released: Summer A (SSA-02)\, Summer B (SSB-01)
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:9416e9b10fa650f1@monash-principal-dates
 CATEGORIES:Results released
-DESCRIPTION:Official wording: Results released: Summer semester A (SSA-02)
-  2026 and Summer semester B (SSB-01) 2027\nSection: SEMESTER 1 2027\nhttps
+DESCRIPTION:Official wording: Results released: Summer Semester A (SSA-02)
+  2026 and Summer Semester B (SSB-01) 2027\nSection: SEMESTER 1 2027\nhttps
  ://www.monash.edu.my/student-services/student-admin/principal-dates-for-mo
  nash-university-malaysia
 TRANSP:TRANSPARENT
@@ -795,10 +795,10 @@ BEGIN:VEVENT
 SUMMARY:Teaching starts: Semester 1 (S1-01)\, Full year (FY-01)
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:27147bf1367c7a23@monash-principal-dates
 CATEGORIES:Teaching starts
-DESCRIPTION:Official wording: Teaching starts: Semester one (S1-01) and Fu
+DESCRIPTION:Official wording: Teaching starts: Semester One (S1-01) and Fu
  ll-Year (FY-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/stude
  nt-services/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -809,10 +809,10 @@ BEGIN:VEVENT
 SUMMARY:Fees due: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270305
 DTEND;VALUE=DATE:20270306
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:cab38ce0778310e0@monash-principal-dates
 CATEGORIES:Fees due
-DESCRIPTION:Official wording: Fees due: Semester one (S1-01). A late payme
+DESCRIPTION:Official wording: Fees due: Semester One (S1-01). A late payme
  nt penalty will apply after this date (typically an encumbrance)\nSection:
   SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student-admin
  /principal-dates-for-monash-university-malaysia
@@ -825,11 +825,11 @@ SUMMARY:Deferred and supplementary assessment timetable published: Summer
  A (SSA-02)\, Summer B (SSB-01)
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:4731b794ea8c3d50@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessment timetable published
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
-  timetable published: Summer semester A (SSA-02) 2025 and Summer semester 
+  timetable published: Summer Semester A (SSA-02) 2025 and Summer Semester 
  B (SSB-01) 2026\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/stude
  nt-services/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -840,7 +840,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Hari Raya Aidilfitri Day 1
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:ecd57fdf14cac865@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Hari Raya Aidilfitri Day 
@@ -854,7 +854,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Hari Raya Aidilfitri Day 2
 DTSTART;VALUE=DATE:20270311
 DTEND;VALUE=DATE:20270312
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:2e81def3f1f772f1@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Hari Raya Aidilfitri Day 
@@ -869,10 +869,10 @@ SUMMARY:Last day to add on-campus units: Semester 1 (S1-01)\, Full year (F
  Y-01)
 DTSTART;VALUE=DATE:20270312
 DTEND;VALUE=DATE:20270313
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:22d243be193c40f0@monash-principal-dates
 CATEGORIES:Last day to add on-campus units
-DESCRIPTION:Official wording: Last day to add on-campus units: Semester on
+DESCRIPTION:Official wording: Last day to add on-campus units: Semester On
  e (S1-01) and Full-year (FY-01)\nSection: SEMESTER 1 2027\nhttps://www.mon
  ash.edu.my/student-services/student-admin/principal-dates-for-monash-unive
  rsity-malaysia
@@ -884,11 +884,11 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ adjustment closes: Semester 1 (S1-01) (5pm)
 DTSTART;VALUE=DATE:20270315
 DTEND;VALUE=DATE:20270316
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:2bf76738d16574c1@monash-principal-dates
 CATEGORIES:Allocate+ adjustment closes
 DESCRIPTION:Official wording: Allocate+ adjustment: closes 5pm for semeste
- r one (S1-01)\nTime: 5pm (local time unless stated)\nSection: SEMESTER 1 2
+ r One (S1-01)\nTime: 5pm (local time unless stated)\nSection: SEMESTER 1 2
  027\nhttps://www.monash.edu.my/student-services/student-admin/principal-da
  tes-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -900,7 +900,7 @@ SUMMARY:Deferred and supplementary assessments start: October intake (OCT-
  MY-01)
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:67692b4b087ef331@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments start
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
@@ -916,11 +916,11 @@ SUMMARY:Deferred and supplementary assessments start: Summer A (SSA-02)\,
  Summer B (SSB-01)
 DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:4a9d345198af6350@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments start
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
-  start: Summer semester A (SSA-02) 2026 and Summer semester B (SSB-01) 202
+  start: Summer Semester A (SSA-02) 2026 and Summer Semester B (SSB-01) 202
  7\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/st
  udent-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -931,10 +931,10 @@ BEGIN:VEVENT
 SUMMARY:Census date: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:95916b224aae2f50@monash-principal-dates
 CATEGORIES:Census date
-DESCRIPTION:Official wording: Census date: Semester one (S1-01). Last day 
+DESCRIPTION:Official wording: Census date: Semester One (S1-01). Last day 
  to withdraw from units without incurring fees and Withdrawn showing on you
  r academic record\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/stu
  dent-services/student-admin/principal-dates-for-monash-university-malaysia
@@ -946,11 +946,11 @@ BEGIN:VEVENT
 SUMMARY:Last day for partial fee refund: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270324
 DTEND;VALUE=DATE:20270325
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:d38104b357d246d5@monash-principal-dates
 CATEGORIES:Last day for partial fee refund
-DESCRIPTION:Official wording: Fees: last day for course discontinuation se
- mester one (S1-01) to qualify for a partial refund of fees\nSection: SEMES
+DESCRIPTION:Official wording: Fees: last day for course discontinuation Se
+ mester One (S1-01) to qualify for a partial refund of fees\nSection: SEMES
  TER 1 2027\nhttps://www.monash.edu.my/student-services/student-admin/princ
  ipal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -962,7 +962,7 @@ SUMMARY:Deferred and supplementary assessments end: October intake (OCT-MY
  -01)
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:b434d32a2d8cd0de@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments end
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
@@ -978,11 +978,11 @@ SUMMARY:Deferred and supplementary assessments end: Summer A (SSA-02)\, Su
  mmer B (SSB-01)
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:9e3972b6457e3ec6@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments end
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
-  end: Summer semester A (SSA-02) 2026 and Summer semester B (SSB-01) 2027
+  end: Summer Semester A (SSA-02) 2026 and Summer Semester B (SSB-01) 2027
  \nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/stu
  dent-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -993,10 +993,10 @@ BEGIN:VEVENT
 SUMMARY:Mid-semester break starts: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270329
 DTEND;VALUE=DATE:20270330
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:1128784cc61e5530@monash-principal-dates
 CATEGORIES:Mid-semester break starts
-DESCRIPTION:Official wording: Mid-semester break: begins for semester one 
+DESCRIPTION:Official wording: Mid-semester break: begins for Semester One 
  (S1-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-servi
  ces/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1007,10 +1007,10 @@ BEGIN:VEVENT
 SUMMARY:Mid-semester break ends: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270402
 DTEND;VALUE=DATE:20270403
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:d481054a83a3d5bf@monash-principal-dates
 CATEGORIES:Mid-semester break ends
-DESCRIPTION:Official wording: Mid-semester break: ends for semester one (S
+DESCRIPTION:Official wording: Mid-semester break: ends for semester One (S
  1-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-service
  s/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1021,7 +1021,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation ceremonies start: April round (Malaysia)
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:596b216f29abcee5@monash-principal-dates
 CATEGORIES:Graduation ceremonies start
 DESCRIPTION:Official wording: Graduation ceremonies start: April round (Ma
@@ -1035,7 +1035,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation ceremonies end: April round (Malaysia)
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:c22f0058a931c3b8@monash-principal-dates
 CATEGORIES:Graduation ceremonies end
 DESCRIPTION:Official wording: Graduation ceremonies end: April round (Mala
@@ -1050,7 +1050,7 @@ SUMMARY:Deferred and supplementary results released: Summer A (SSA-02)\, S
  ummer B (SSB-01)
 DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270413
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:b5e721096cd19bf8@monash-principal-dates
 CATEGORIES:Deferred and supplementary results released
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
@@ -1066,11 +1066,11 @@ SUMMARY:Final assessment timetable published: Semester 1 (S1-01)\, Semeste
  r 1 (extended) (S1-32)\, Summer A - Semester 1 (SS-S1-01)
 DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270420
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:375fda5e53bfc775@monash-principal-dates
 CATEGORIES:Final assessment timetable published
 DESCRIPTION:Official wording: Final assessments timetable published: Semes
- ter one (S1-01)\, Semester 1 (extended) (S1-32) and Summer A - semester 1 
+ ter One (S1-01)\, Semester 1 (extended) (S1-32) and Summer A - Semester 1 
  (SS-S1-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-se
  rvices/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1081,7 +1081,7 @@ BEGIN:VEVENT
 SUMMARY:Census date: Full year (extended) (FY-32)
 DTSTART;VALUE=DATE:20270422
 DTEND;VALUE=DATE:20270423
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:181d54b3343844de@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: Full-year (extended) (FY-32). L
@@ -1097,7 +1097,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation ceremonies start: May round (Australia)
 DTSTART;VALUE=DATE:20270426
 DTEND;VALUE=DATE:20270427
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:5afc5b29e67651ea@monash-principal-dates
 CATEGORIES:Graduation ceremonies start
 DESCRIPTION:Official wording: Graduation ceremonies start: May round (Aust
@@ -1111,7 +1111,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Labour Day
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:4916d67f15ea5e35@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Labour Day\nSection: SEME
@@ -1125,7 +1125,7 @@ BEGIN:VEVENT
 SUMMARY:Census date: Full year (FY-01)
 DTSTART;VALUE=DATE:20270505
 DTEND;VALUE=DATE:20270506
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:788c82428d8d6a17@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: Full-year (FY-01). Last day to 
@@ -1142,11 +1142,11 @@ SUMMARY:Rescheduled deferred assessments start: Summer A (SSA-02)\, Summer
   B (SSB-01)
 DTSTART;VALUE=DATE:20270510
 DTEND;VALUE=DATE:20270511
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:cd2e95acd06c0744@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessments start
 DESCRIPTION:Official wording: Rescheduled deferred and supplementary final
-  assessments start: Summer semester A (SSA-02) 2026 and Summer semester B 
+  assessments start: Summer Semester A (SSA-02) 2026 and Summer Semester B 
  (SSB-01) 2027\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student
  -services/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1157,11 +1157,11 @@ BEGIN:VEVENT
 SUMMARY:Last day to withdraw (WN): Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270512
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:c97a703b64e46c7f@monash-principal-dates
 CATEGORIES:Last day to withdraw (WN)
 DESCRIPTION:Official wording: Last day to withdraw from units with Withdra
- wn showing on your academic record: Semester one (S1-01). Units withdrawn 
+ wn showing on your academic record: Semester One (S1-01). Units withdrawn 
  after this date will show as Withdrawn Fail\nSection: SEMESTER 1 2027\nhtt
  ps://www.monash.edu.my/student-services/student-admin/principal-dates-for-
  monash-university-malaysia
@@ -1174,11 +1174,11 @@ SUMMARY:Rescheduled deferred assessments end: Summer A (SSA-02)\, Summer B
   (SSB-01)
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270515
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:ce575126a5578208@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessments end
 DESCRIPTION:Official wording: Rescheduled deferred and supplementary final
-  assessments end: Summer semester A (SSA-02) 2026 and Summer semester B (S
+  assessments end: Summer Semester A (SSA-02) 2026 and Summer Semester B (S
  SB-01) 2027\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-s
  ervices/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1189,7 +1189,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Hari Raya Haji
 DTSTART;VALUE=DATE:20270517
 DTEND;VALUE=DATE:20270518
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:65c688dbffc29deb@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Hari Raya Haji\nSection: 
@@ -1203,7 +1203,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Wesak Day
 DTSTART;VALUE=DATE:20270520
 DTEND;VALUE=DATE:20270521
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:bf143f4ca82a4878@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Wesak Day\nSection: SEMES
@@ -1217,7 +1217,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation ceremonies end: May round (Australia)
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:41c88d0b8be9e79a@monash-principal-dates
 CATEGORIES:Graduation ceremonies end
 DESCRIPTION:Official wording: Graduation ceremonies end: May round (Austra
@@ -1231,10 +1231,10 @@ BEGIN:VEVENT
 SUMMARY:Teaching ends: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270528
 DTEND;VALUE=DATE:20270529
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:9879909265e2018f@monash-principal-dates
 CATEGORIES:Teaching ends
-DESCRIPTION:Official wording: Teaching ends: Semester one (S1-01). Last da
+DESCRIPTION:Official wording: Teaching ends: Semester One (S1-01). Last da
  y to withdraw from units with Withdrawn Fail showing on your academic reco
  rd (units cannot be withdrawn after this date)\nSection: SEMESTER 1 2027\n
  https://www.monash.edu.my/student-services/student-admin/principal-dates-f
@@ -1248,11 +1248,11 @@ SUMMARY:Rescheduled deferred results released: Summer A (SSA-02)\, Summer
  B (SSB-01)
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:eb71a8a887bb43d3@monash-principal-dates
 CATEGORIES:Rescheduled deferred results released
 DESCRIPTION:Official wording: Rescheduled deferred and supplementary asses
- sment results released: Summer semester A (SSA-02) and Summer semester B (
+ sment results released: Summer Semester A (SSA-02) and Summer Semester B (
  SSB-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-servi
  ces/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1263,10 +1263,10 @@ BEGIN:VEVENT
 SUMMARY:Swot vac starts: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270531
 DTEND;VALUE=DATE:20270601
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:a55c0e1157abafd3@monash-principal-dates
 CATEGORIES:Swot vac starts
-DESCRIPTION:Official wording: Swot vac starts: Semester one (S1-01)\nSecti
+DESCRIPTION:Official wording: Swot vac starts: Semester One (S1-01)\nSecti
  on: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student-ad
  min/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1277,10 +1277,10 @@ BEGIN:VEVENT
 SUMMARY:Swot vac ends: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270605
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:97ef8acaf91a2e39@monash-principal-dates
 CATEGORIES:Swot vac ends
-DESCRIPTION:Official wording: Swot vac ends: Semester one (S1-01)\nSection
+DESCRIPTION:Official wording: Swot vac ends: Semester One (S1-01)\nSection
  : SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student-admi
  n/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1291,7 +1291,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Awal Muharram
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:336fd7ff3fa7dd85@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Awal Muharram\nSection: S
@@ -1306,11 +1306,11 @@ SUMMARY:Final assessments start: Semester 1 (S1-01)\, Semester 1 (extended
  ) (S1-32)\, Summer A - Semester 1 (SS-S1-01)
 DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270608
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:a7cd0dc2186900fb@monash-principal-dates
 CATEGORIES:Final assessments start
-DESCRIPTION:Official wording: Final assessments start: Semester one (S1-01
- )\, Semester 1 (extended) (S1-32) and Summer A - semester 1 (SS-S1-01)\nSe
+DESCRIPTION:Official wording: Final assessments start: Semester One (S1-01
+ )\, Semester 1 (extended) (S1-32) and Summer A - Semester 1 (SS-S1-01)\nSe
  ction: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student
  -admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1321,7 +1321,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Awal Muharram (replacement holiday)
 DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270608
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:6f867744eb82c5e8@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Awal Muharram (replacemen
@@ -1335,7 +1335,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: King's Birthday
 DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270608
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:e466699da3baba17@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: King's Birthday\nSection:
@@ -1349,7 +1349,7 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ preference entry opens: Semester 2 (S2-01) (10am)
 DTSTART;VALUE=DATE:20270614
 DTEND;VALUE=DATE:20270615
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:47a239247fbfdb9a@monash-principal-dates
 CATEGORIES:Allocate+ preference entry opens
 DESCRIPTION:Official wording: Allocate+ preference entry: opens 10am for S
@@ -1364,7 +1364,7 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ preference entry closes: Semester 2 (S2-01) (5pm)
 DTSTART;VALUE=DATE:20270618
 DTEND;VALUE=DATE:20270619
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:3e11ff4ae6fe1aaa@monash-principal-dates
 CATEGORIES:Allocate+ preference entry closes
 DESCRIPTION:Official wording: Allocate+ preference entry: closes 5pm for S
@@ -1379,12 +1379,12 @@ BEGIN:VEVENT
 SUMMARY:Last day for full fee refund: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:e31e4935914b1d35@monash-principal-dates
 CATEGORIES:Last day for full fee refund
-DESCRIPTION:Official wording: Fees: Last day for students commencing in se
- mester two (S2-01) to discontinue from your course and receive a full refu
- nd of tuition fees paid for semester two (S2-01)\, less a fee of RM2\,000 
+DESCRIPTION:Official wording: Fees: Last day for students commencing in Se
+ mester Two (S2-01) to discontinue from your course and receive a full refu
+ nd of tuition fees paid for Semester Two (S2-01)\, less a fee of RM2\,000 
  per course\nSection: SEMESTER 2 2027\nhttps://www.monash.edu.my/student-se
  rvices/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1396,10 +1396,10 @@ SUMMARY:Final assessments end: Semester 1 (S1-01)\, Semester 1 (extended)
  (S1-32)\, Summer A - Semester 1 (SS-S1-01)
 DTSTART;VALUE=DATE:20270625
 DTEND;VALUE=DATE:20270626
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:8d921be557de4304@monash-principal-dates
 CATEGORIES:Final assessments end
-DESCRIPTION:Official wording: Final assessments end: Semester one (S1-01)
+DESCRIPTION:Official wording: Final assessments end: Semester One (S1-01)
  \, Semester 1 (extended) (S1-32) and Summer A - semester 1 (SS-S1-01)\nSec
  tion: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student-
  admin/principal-dates-for-monash-university-malaysia
@@ -1411,7 +1411,7 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ adjustment opens: Semester 2 (S2-01) (10am)
 DTSTART;VALUE=DATE:20270706
 DTEND;VALUE=DATE:20270707
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:73c80536ce452f98@monash-principal-dates
 CATEGORIES:Allocate+ adjustment opens
 DESCRIPTION:Official wording: Allocate+ adjustment: opens 10am for Semeste
@@ -1426,10 +1426,10 @@ BEGIN:VEVENT
 SUMMARY:Results released: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:695975d0770d4f10@monash-principal-dates
 CATEGORIES:Results released
-DESCRIPTION:Official wording: Results released: Semester one (S1-01)\nSect
+DESCRIPTION:Official wording: Results released: Semester One (S1-01)\nSect
  ion: SEMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student-a
  dmin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1440,7 +1440,7 @@ BEGIN:VEVENT
 SUMMARY:Fees due: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270716
 DTEND;VALUE=DATE:20270717
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:b181fe46ec3f81a2@monash-principal-dates
 CATEGORIES:Fees due
 DESCRIPTION:Official wording: Fees due: Semester two (S2-01). A late payme
@@ -1455,7 +1455,7 @@ BEGIN:VEVENT
 SUMMARY:Orientation starts: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270719
 DTEND;VALUE=DATE:20270720
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:b76a9f5c9478b868@monash-principal-dates
 CATEGORIES:Orientation starts
 DESCRIPTION:Official wording: Mid-year Orientation Week starts: Semester T
@@ -1470,11 +1470,11 @@ SUMMARY:Deferred and supplementary assessment timetable published: Semeste
  r 1 (S1-01)
 DTSTART;VALUE=DATE:20270721
 DTEND;VALUE=DATE:20270722
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:beba0cd697434cc3@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessment timetable published
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
-  timetable published: Semester one (S1-01)\nSection: SEMESTER 1 2027\nhttp
+  timetable published: Semester One (S1-01)\nSection: SEMESTER 1 2027\nhttp
  s://www.monash.edu.my/student-services/student-admin/principal-dates-for-m
  onash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1485,7 +1485,7 @@ BEGIN:VEVENT
 SUMMARY:Orientation ends: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270723
 DTEND;VALUE=DATE:20270724
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:fcef0f013d4db389@monash-principal-dates
 CATEGORIES:Orientation ends
 DESCRIPTION:Official wording: Mid-year Orientation Week ends: Semester Two
@@ -1499,7 +1499,7 @@ BEGIN:VEVENT
 SUMMARY:Teaching starts: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270726
 DTEND;VALUE=DATE:20270727
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:51cf0dde41ad2e8f@monash-principal-dates
 CATEGORIES:Teaching starts
 DESCRIPTION:Official wording: Teaching starts: Semester Two (S2-01)\nSecti
@@ -1513,11 +1513,11 @@ BEGIN:VEVENT
 SUMMARY:Deferred and supplementary assessments start: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:90091e619768dba8@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments start
 DESCRIPTION:Official wording: Deferred and supplementary assessments start
- : Semester one (S1-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.m
+ : Semester One (S1-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.m
  y/student-services/student-admin/principal-dates-for-monash-university-mal
  aysia
 TRANSP:TRANSPARENT
@@ -1528,11 +1528,11 @@ BEGIN:VEVENT
 SUMMARY:Deferred and supplementary assessments end: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270807
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:5ff601aef964d5dd@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments end
 DESCRIPTION:Official wording: Deferred and supplementary assessments end: 
- Semester one (S1-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/
+ Semester One (S1-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.edu.my/
  student-services/student-admin/principal-dates-for-monash-university-malay
  sia
 TRANSP:TRANSPARENT
@@ -1543,7 +1543,7 @@ BEGIN:VEVENT
 SUMMARY:Last day to add on-campus units: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270806
 DTEND;VALUE=DATE:20270807
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:db6c9355c2923822@monash-principal-dates
 CATEGORIES:Last day to add on-campus units
 DESCRIPTION:Official wording: Last day to add on-campus units: Semester Tw
@@ -1558,7 +1558,7 @@ SUMMARY:Graduation ceremonies start: Last day to RSVP to the October round
   in Australia
 DTSTART;VALUE=DATE:20270808
 DTEND;VALUE=DATE:20270809
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:933ab385b64361f7@monash-principal-dates
 CATEGORIES:Graduation ceremonies start
 DESCRIPTION:Official wording: Graduation ceremonies: Last day to RSVP to t
@@ -1573,7 +1573,7 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ adjustment closes: Semester 2 (S2-01) (5pm)
 DTSTART;VALUE=DATE:20270809
 DTEND;VALUE=DATE:20270810
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:4a75c122ae66af9f@monash-principal-dates
 CATEGORIES:Allocate+ adjustment closes
 DESCRIPTION:Official wording: Allocate+ adjustment: closes 5pm for Semeste
@@ -1588,7 +1588,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Prophet Muhammad's Birthday
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:cb2e822c172a85a7@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: The Prophet Muhammad's Bi
@@ -1602,11 +1602,11 @@ BEGIN:VEVENT
 SUMMARY:Deferred and supplementary results released: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270816
 DTEND;VALUE=DATE:20270817
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:0cec101f5c011145@monash-principal-dates
 CATEGORIES:Deferred and supplementary results released
 DESCRIPTION:Official wording: Results released: Deferred and supplementary
-  for Semester one (S1-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.ed
+  for Semester One (S1-01)\nSection: SEMESTER 1 2027\nhttps://www.monash.ed
  u.my/student-services/student-admin/principal-dates-for-monash-university-
  malaysia
 TRANSP:TRANSPARENT
@@ -1618,7 +1618,7 @@ SUMMARY:University closed: Prophet Muhammad's Birthday (replacement holida
  y)
 DTSTART;VALUE=DATE:20270816
 DTEND;VALUE=DATE:20270817
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:902449474e0df9a2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: The Prophet Muhammad's Bi
@@ -1633,7 +1633,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: National Day
 DTSTART;VALUE=DATE:20270831
 DTEND;VALUE=DATE:20270901
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:3678cf2efde773b9@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: National Day\nSection: SE
@@ -1647,7 +1647,7 @@ BEGIN:VEVENT
 SUMMARY:Census date: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270901
 DTEND;VALUE=DATE:20270902
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:56201dde6535f82f@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: Semester 2 (S2-01). Last day to
@@ -1663,12 +1663,12 @@ BEGIN:VEVENT
 SUMMARY:Last day for partial fee refund: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270901
 DTEND;VALUE=DATE:20270902
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:90b8f01cff2efa61@monash-principal-dates
 CATEGORIES:Last day for partial fee refund
 DESCRIPTION:Official wording: Fees: Last day to discontinue from your cour
- se and qualify for a partial refund of any tuition fees paid for semester 
- two (S2-01)\nSection: SEMESTER 2 2027\nhttps://www.monash.edu.my/student-s
+ se and qualify for a partial refund of any tuition fees paid for Semester 
+ Two (S2-01)\nSection: SEMESTER 2 2027\nhttps://www.monash.edu.my/student-s
  ervices/student-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
 URL:https://www.monash.edu.my/student-services/student-admin/principal-dat
@@ -1679,11 +1679,11 @@ SUMMARY:Rescheduled deferred assessment timetable published: Semester 1 (S
  1-01)
 DTSTART;VALUE=DATE:20270901
 DTEND;VALUE=DATE:20270902
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:1046b171e7ba7ea4@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessment timetable published
 DESCRIPTION:Official wording: Rescheduled deferred assessments timetable p
- ublished: Semester one (S1-01) and associated teaching periods\nSection: S
+ ublished: Semester One (S1-01) and associated teaching periods\nSection: S
  EMESTER 1 2027\nhttps://www.monash.edu.my/student-services/student-admin/p
  rincipal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1695,7 +1695,7 @@ SUMMARY:Graduation ceremonies start: Last day to RSVP for the November rou
  nd in Malaysia
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:c1d500293768ffb0@monash-principal-dates
 CATEGORIES:Graduation ceremonies start
 DESCRIPTION:Official wording: Graduation ceremonies: Last day to RSVP for 
@@ -1711,7 +1711,7 @@ SUMMARY:Final assessment timetable published: Semester 2 (S2-01)\, Full ye
  ar (FY-01)\, Full year (extended) (FY-32)
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:94997d584e456fb1@monash-principal-dates
 CATEGORIES:Final assessment timetable published
 DESCRIPTION:Official wording: Final assessments timetable published: Semes
@@ -1726,11 +1726,11 @@ BEGIN:VEVENT
 SUMMARY:Rescheduled deferred assessments start: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:a7627b21a3933f9c@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessments start
 DESCRIPTION:Official wording: Rescheduled deferred assessments start: Seme
- ster one (S1-01) and associated teaching periods\nSection: SEMESTER 1 2027
+ ster One (S1-01) and associated teaching periods\nSection: SEMESTER 1 2027
  \nhttps://www.monash.edu.my/student-services/student-admin/principal-dates
  -for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1741,7 +1741,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Malaysia Day
 DTSTART;VALUE=DATE:20270916
 DTEND;VALUE=DATE:20270917
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:7b487bfd1ca8e5a6@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Malaysia Day\nSection: SE
@@ -1755,11 +1755,11 @@ BEGIN:VEVENT
 SUMMARY:Rescheduled deferred assessments end: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270918
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:9d64ba4439a142c7@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessments end
 DESCRIPTION:Official wording: Rescheduled deferred assessments end: Semest
- er one (S1-01) and associated teaching periods\nSection: SEMESTER 1 2027\n
+ er One (S1-01) and associated teaching periods\nSection: SEMESTER 1 2027\n
  https://www.monash.edu.my/student-services/student-admin/principal-dates-f
  or-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -1770,7 +1770,7 @@ BEGIN:VEVENT
 SUMMARY:Mid-semester break starts: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270921
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:38b1b179f815fd2c@monash-principal-dates
 CATEGORIES:Mid-semester break starts
 DESCRIPTION:Official wording: Mid-semester break starts: Semester Two (S2-
@@ -1784,7 +1784,7 @@ BEGIN:VEVENT
 SUMMARY:Last day for full fee refund: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:49ed99fdbb60043f@monash-principal-dates
 CATEGORIES:Last day for full fee refund
 DESCRIPTION:Official wording: Fees: last day for students commencing in Oc
@@ -1800,7 +1800,7 @@ BEGIN:VEVENT
 SUMMARY:Mid-semester break ends: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20270924
 DTEND;VALUE=DATE:20270925
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:b647d6dbba735788@monash-principal-dates
 CATEGORIES:Mid-semester break ends
 DESCRIPTION:Official wording: Mid-semester break ends: Semester Two (S2-01
@@ -1814,7 +1814,7 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ adjustment opens: October intake (OCT-MY-01) (10am)
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:487746834d4b71c0@monash-principal-dates
 CATEGORIES:Allocate+ adjustment opens
 DESCRIPTION:Official wording: Allocate+ adjustment: opens 10am for October
@@ -1829,7 +1829,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation ceremonies start: October round (Australia)
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:6f504e8520d9b5cb@monash-principal-dates
 CATEGORIES:Graduation ceremonies start
 DESCRIPTION:Official wording: Graduation ceremonies start: October round (
@@ -1843,7 +1843,7 @@ BEGIN:VEVENT
 SUMMARY:Last day to withdraw (WN): Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:ce2d5e8cf3f7d822@monash-principal-dates
 CATEGORIES:Last day to withdraw (WN)
 DESCRIPTION:Official wording: Last day to withdraw from units with Withdra
@@ -1859,11 +1859,11 @@ BEGIN:VEVENT
 SUMMARY:Rescheduled deferred results released: Semester 1 (S1-01)
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:fcdaf4869686f8b7@monash-principal-dates
 CATEGORIES:Rescheduled deferred results released
 DESCRIPTION:Official wording: Results released: Rescheduled deferred asses
- sments for Semester one (S1-01)\nSection: SEMESTER 1 2027\nhttps://www.mon
+ sments for Semester One (S1-01)\nSection: SEMESTER 1 2027\nhttps://www.mon
  ash.edu.my/student-services/student-admin/principal-dates-for-monash-unive
  rsity-malaysia
 TRANSP:TRANSPARENT
@@ -1874,7 +1874,7 @@ BEGIN:VEVENT
 SUMMARY:Re-enrolment (timely) starts
 DTSTART;VALUE=DATE:20271011
 DTEND;VALUE=DATE:20271012
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:627f70f3f602f6bb@monash-principal-dates
 CATEGORIES:Re-enrolment (timely) starts
 DESCRIPTION:Official wording: Re-enrolment (timely) starts: 2028\nSection:
@@ -1888,7 +1888,7 @@ BEGIN:VEVENT
 SUMMARY:Orientation starts: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271018
 DTEND;VALUE=DATE:20271019
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:0eaacb9890c47b12@monash-principal-dates
 CATEGORIES:Orientation starts
 DESCRIPTION:Official wording: Orientation starts: October intake (OCT-MY-0
@@ -1902,7 +1902,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation ceremonies end: October round (Australia)
 DTSTART;VALUE=DATE:20271022
 DTEND;VALUE=DATE:20271023
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:a005bd461185810b@monash-principal-dates
 CATEGORIES:Graduation ceremonies end
 DESCRIPTION:Official wording: Graduation ceremonies end: October round (Au
@@ -1916,7 +1916,7 @@ BEGIN:VEVENT
 SUMMARY:Orientation ends: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271022
 DTEND;VALUE=DATE:20271023
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:2f9195be6d9a9f95@monash-principal-dates
 CATEGORIES:Orientation ends
 DESCRIPTION:Official wording: Orientation ends: October intake (OCT-MY-01)
@@ -1930,10 +1930,10 @@ BEGIN:VEVENT
 SUMMARY:Teaching ends: Semester 2 (S2-01)\, Full year (FY-01)
 DTSTART;VALUE=DATE:20271022
 DTEND;VALUE=DATE:20271023
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:fdfc209216886024@monash-principal-dates
 CATEGORIES:Teaching ends
-DESCRIPTION:Official wording: Teaching ends: Semester two (S2-01) and full
+DESCRIPTION:Official wording: Teaching ends: Semester Two (S2-01) and Full
  -year (FY-01). Last day to withdraw from units with Withdrawn Fail showing
   on your academic record (units cannot be withdrawn after this date)\nSect
  ion: SEMESTER 2 2027\nhttps://www.monash.edu.my/student-services/student-a
@@ -1946,7 +1946,7 @@ BEGIN:VEVENT
 SUMMARY:Swot vac starts: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20271025
 DTEND;VALUE=DATE:20271026
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:fbd20c7f01f3fb6d@monash-principal-dates
 CATEGORIES:Swot vac starts
 DESCRIPTION:Official wording: Swot vac starts: Semester Two (S2-01)\nSecti
@@ -1960,7 +1960,7 @@ BEGIN:VEVENT
 SUMMARY:Teaching starts: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271025
 DTEND;VALUE=DATE:20271026
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:818dd7478ed31a83@monash-principal-dates
 CATEGORIES:Teaching starts
 DESCRIPTION:Official wording: Teaching starts: October intake (OCT-MY-01)
@@ -1974,7 +1974,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Deepavali
 DTSTART;VALUE=DATE:20271028
 DTEND;VALUE=DATE:20271029
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:e0ebd743808d507e@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Deepavali\nSection: SEMES
@@ -1988,7 +1988,7 @@ BEGIN:VEVENT
 SUMMARY:Fees due: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271029
 DTEND;VALUE=DATE:20271030
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:fc92c15f0dcc8d7f@monash-principal-dates
 CATEGORIES:Fees due
 DESCRIPTION:Official wording: Fees due: October intake (OCT-MY-01). A late
@@ -2003,7 +2003,7 @@ BEGIN:VEVENT
 SUMMARY:Swot vac ends: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20271029
 DTEND;VALUE=DATE:20271030
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:d7aa225c7eea6ce1@monash-principal-dates
 CATEGORIES:Swot vac ends
 DESCRIPTION:Official wording: Swot vac ends: Semester Two (S2-01)\nSection
@@ -2017,7 +2017,7 @@ BEGIN:VEVENT
 SUMMARY:Teaching ends: Full year (extended) (FY-32)
 DTSTART;VALUE=DATE:20271029
 DTEND;VALUE=DATE:20271030
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:8e6d2b01e7022957@monash-principal-dates
 CATEGORIES:Teaching ends
 DESCRIPTION:Official wording: Teaching ends: Full-year (extended) (FY-32).
@@ -2034,10 +2034,10 @@ SUMMARY:Final assessments start: Semester 2 (S2-01)\, Full year (FY-01)\,
  Full year (extended) (FY-32)\, Trimester 3 (T3-58)
 DTSTART;VALUE=DATE:20271101
 DTEND;VALUE=DATE:20271102
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:58e43794fbc3a9d7@monash-principal-dates
 CATEGORIES:Final assessments start
-DESCRIPTION:Official wording: Final assessments start: Semester two (S2-01
+DESCRIPTION:Official wording: Final assessments start: Semester Two (S2-01
  )\, Full-year (FY-01)\, Full-year (extended) (FY-32) and Trimester 3 (T3-5
  8) (except Law units)\nSection: SEMESTER 2 2027\nhttps://www.monash.edu.my
  /student-services/student-admin/principal-dates-for-monash-university-mala
@@ -2050,7 +2050,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessments and teaching end: Trimester 3 (T3-58)
 DTSTART;VALUE=DATE:20271105
 DTEND;VALUE=DATE:20271106
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:36ddb8eee6a87e8f@monash-principal-dates
 CATEGORIES:Final assessments and teaching end
 DESCRIPTION:Official wording: Final assessments and teaching periods end: 
@@ -2065,7 +2065,7 @@ BEGIN:VEVENT
 SUMMARY:Last day to add on-campus units: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271105
 DTEND;VALUE=DATE:20271106
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:0c6aedbb2b83fc70@monash-principal-dates
 CATEGORIES:Last day to add on-campus units
 DESCRIPTION:Official wording: Last day to add on-campus units: October int
@@ -2080,7 +2080,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation ceremonies start: November round (Malaysia)
 DTSTART;VALUE=DATE:20271106
 DTEND;VALUE=DATE:20271107
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:17357b67a98d5855@monash-principal-dates
 CATEGORIES:Graduation ceremonies start
 DESCRIPTION:Official wording: Graduation ceremonies start: November round 
@@ -2094,7 +2094,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation ceremonies end: November round (Malaysia)
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:d9faef40437675bb@monash-principal-dates
 CATEGORIES:Graduation ceremonies end
 DESCRIPTION:Official wording: Graduation ceremonies end: November round (M
@@ -2108,7 +2108,7 @@ BEGIN:VEVENT
 SUMMARY:Allocate+ adjustment closes: October intake (OCT-MY-01) (5pm)
 DTSTART;VALUE=DATE:20271108
 DTEND;VALUE=DATE:20271109
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:37b3620ed035df45@monash-principal-dates
 CATEGORIES:Allocate+ adjustment closes
 DESCRIPTION:Official wording: Allocate+ adjustment: closes 5pm for October
@@ -2124,11 +2124,11 @@ SUMMARY:Final assessments and teaching end: Semester 2 (S2-01)\, Full year
   (FY-01)\, Full year (extended) (FY-32)
 DTSTART;VALUE=DATE:20271119
 DTEND;VALUE=DATE:20271120
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:188c33acd8f285e7@monash-principal-dates
 CATEGORIES:Final assessments and teaching end
 DESCRIPTION:Official wording: Final assessments and teaching periods end: 
- Semester two (S2-01)\, full-year (FY-01) and full-year (extended) (FY-32)
+ Semester Two (S2-01)\, Full-year (FY-01) and Full-year (extended) (FY-32)
  \nSection: SEMESTER 2 2027\nhttps://www.monash.edu.my/student-services/stu
  dent-admin/principal-dates-for-monash-university-malaysia
 TRANSP:TRANSPARENT
@@ -2139,7 +2139,7 @@ BEGIN:VEVENT
 SUMMARY:Census date: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271124
 DTEND;VALUE=DATE:20271125
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:ed72540baee96deb@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: October intake (OCT-MY-01). Las
@@ -2155,7 +2155,7 @@ BEGIN:VEVENT
 SUMMARY:Last day for partial fee refund: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271124
 DTEND;VALUE=DATE:20271125
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:134a4de132ba2921@monash-principal-dates
 CATEGORIES:Last day for partial fee refund
 DESCRIPTION:Official wording: Fees: last day to discontinue from your cour
@@ -2171,7 +2171,7 @@ BEGIN:VEVENT
 SUMMARY:Re-enrolment (timely) ends
 DTSTART;VALUE=DATE:20271126
 DTEND;VALUE=DATE:20271127
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:db18813ff8f759be@monash-principal-dates
 CATEGORIES:Re-enrolment (timely) ends
 DESCRIPTION:Official wording: Re-enrolment (timely) ends: 2028\nSection: S
@@ -2185,7 +2185,7 @@ BEGIN:VEVENT
 SUMMARY:Re-enrolment (late) starts
 DTSTART;VALUE=DATE:20271127
 DTEND;VALUE=DATE:20271128
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:4e5184a867cbcf35@monash-principal-dates
 CATEGORIES:Re-enrolment (late) starts
 DESCRIPTION:Official wording: Re-enrolment (late) starts: 2028. A late fee
@@ -2201,14 +2201,14 @@ SUMMARY:Results released: Semester 2 (S2-01)\, Full year (FY-01)\, Full ye
  )
 DTSTART;VALUE=DATE:20271206
 DTEND;VALUE=DATE:20271207
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:4892936fc78b61cd@monash-principal-dates
 CATEGORIES:Results released
-DESCRIPTION:Official wording: Results released: Semester two (S2-01)\, ful
- l-year (FY-01)\, full-year (extended) (FY-32)\, semester 2 (extended) (S2-
- 32)\, and trimester 3 (T3-58) (except Law units)\nSection: SEMESTER 2 2027
- \nhttps://www.monash.edu.my/student-services/student-admin/principal-dates
- -for-monash-university-malaysia
+DESCRIPTION:Official wording: Results released: Semester Two (S2-01)\,Full
+ -year (FY-01)\, Full-year (extended) (FY-32)\, Semester Two (extended) (S2
+ -32)\, and Trimester 3 (T3-58) (except Law units)\nSection: SEMESTER 2 202
+ 7\nhttps://www.monash.edu.my/student-services/student-admin/principal-date
+ s-for-monash-university-malaysia
 TRANSP:TRANSPARENT
 URL:https://www.monash.edu.my/student-services/student-admin/principal-dat
  es-for-monash-university-malaysia
@@ -2217,7 +2217,7 @@ BEGIN:VEVENT
 SUMMARY:Re-enrolment (late) ends
 DTSTART;VALUE=DATE:20271210
 DTEND;VALUE=DATE:20271211
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:fad092501dcf5b41@monash-principal-dates
 CATEGORIES:Re-enrolment (late) ends
 DESCRIPTION:Official wording: Re-enrolment (late) ends: 2028\nSection: SEM
@@ -2231,7 +2231,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Birthday of the Sultan of Selangor
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271212
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:7f6fae2de68f05bd@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Birthday of the Sultan of
@@ -2246,11 +2246,11 @@ SUMMARY:Deferred and supplementary assessment timetable published: Semeste
  r 2 (S2-01)
 DTSTART;VALUE=DATE:20271217
 DTEND;VALUE=DATE:20271218
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:fdbdd16bdbb35b87@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessment timetable published
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
-  timetable published: Semester two (S2-01)\nSection: SEMESTER 2 2027\nhttp
+  timetable published: Semester Two (S2-01)\nSection: SEMESTER 2 2027\nhttp
  s://www.monash.edu.my/student-services/student-admin/principal-dates-for-m
  onash-university-malaysia
 TRANSP:TRANSPARENT
@@ -2261,7 +2261,7 @@ BEGIN:VEVENT
 SUMMARY:Last day to withdraw (WN): October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271220
 DTEND;VALUE=DATE:20271221
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:dbe349d56a65ed9f@monash-principal-dates
 CATEGORIES:Last day to withdraw (WN)
 DESCRIPTION:Official wording: Last day to withdraw from October intake (OC
@@ -2277,7 +2277,7 @@ BEGIN:VEVENT
 SUMMARY:Mid-semester break starts: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271220
 DTEND;VALUE=DATE:20271221
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:33365f489b0e1cf6@monash-principal-dates
 CATEGORIES:Mid-semester break starts
 DESCRIPTION:Official wording: Mid-semester break starts: October intake (O
@@ -2291,7 +2291,7 @@ BEGIN:VEVENT
 SUMMARY:Mid-semester break ends: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20271224
 DTEND;VALUE=DATE:20271225
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:006ca178fbbb7281@monash-principal-dates
 CATEGORIES:Mid-semester break ends
 DESCRIPTION:Official wording: Mid-semester break ends: October intake (OCT
@@ -2305,7 +2305,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Christmas Day
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:641e3dd08672e802@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Christmas Day\nSection: S
@@ -2319,7 +2319,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: New Year's Day
 DTSTART;VALUE=DATE:20280101
 DTEND;VALUE=DATE:20280102
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:9046edbac19d06b6@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: New Year's Day\nSection: 
@@ -2333,7 +2333,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessment timetable published: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20280104
 DTEND;VALUE=DATE:20280105
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:7e6f7812a18b7881@monash-principal-dates
 CATEGORIES:Final assessment timetable published
 DESCRIPTION:Official wording: Final assessments timetable published: Octob
@@ -2348,11 +2348,11 @@ BEGIN:VEVENT
 SUMMARY:Deferred and supplementary assessments start: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20280110
 DTEND;VALUE=DATE:20280111
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:e7365f520f09a980@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments start
 DESCRIPTION:Official wording: Deferred and supplementary assessments start
- : Semester two (S2-01)\nSection: SEMESTER 2 2027\nhttps://www.monash.edu.m
+ : Semester Two (S2-01)\nSection: SEMESTER 2 2027\nhttps://www.monash.edu.m
  y/student-services/student-admin/principal-dates-for-monash-university-mal
  aysia
 TRANSP:TRANSPARENT
@@ -2363,11 +2363,11 @@ BEGIN:VEVENT
 SUMMARY:Deferred and supplementary assessments end: Semester 2 (S2-01)
 DTSTART;VALUE=DATE:20280114
 DTEND;VALUE=DATE:20280115
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:fe1e42adb7973a1b@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments end
 DESCRIPTION:Official wording: Deferred and supplementary assessments end: 
- Semester two (S2-01)\nSection: SEMESTER 2 2027\nhttps://www.monash.edu.my/
+ Semester Two (S2-01)\nSection: SEMESTER 2 2027\nhttps://www.monash.edu.my/
  student-services/student-admin/principal-dates-for-monash-university-malay
  sia
 TRANSP:TRANSPARENT
@@ -2378,7 +2378,7 @@ BEGIN:VEVENT
 SUMMARY:Teaching ends: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20280121
 DTEND;VALUE=DATE:20280122
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:d9ab120b5cbfff56@monash-principal-dates
 CATEGORIES:Teaching ends
 DESCRIPTION:Official wording: October intake (OCT-MY-01) 2027 ends. Last d
@@ -2394,7 +2394,7 @@ BEGIN:VEVENT
 SUMMARY:Swot vac starts: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20280124
 DTEND;VALUE=DATE:20280125
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:f0baa6236d1c75a2@monash-principal-dates
 CATEGORIES:Swot vac starts
 DESCRIPTION:Official wording: Swot vac starts: October intake (OCT-MY-01) 
@@ -2408,7 +2408,7 @@ BEGIN:VEVENT
 SUMMARY:Swot vac ends: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20280128
 DTEND;VALUE=DATE:20280129
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:771bc5b69bc0a51c@monash-principal-dates
 CATEGORIES:Swot vac ends
 DESCRIPTION:Official wording: Swot vac ends: October intake (OCT-MY-01) 20
@@ -2422,7 +2422,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessments start: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20280131
 DTEND;VALUE=DATE:20280201
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:d88460bde9be528b@monash-principal-dates
 CATEGORIES:Final assessments start
 DESCRIPTION:Official wording: Final assessments start: October intake (OCT
@@ -2436,7 +2436,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessments and teaching end: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20280211
 DTEND;VALUE=DATE:20280212
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:04de2f6ad03f6da4@monash-principal-dates
 CATEGORIES:Final assessments and teaching end
 DESCRIPTION:Official wording: Final assessment period and teaching period:
@@ -2451,7 +2451,7 @@ BEGIN:VEVENT
 SUMMARY:Results released: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20280228
 DTEND;VALUE=DATE:20280229
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:6e22976f511ea448@monash-principal-dates
 CATEGORIES:Results released
 DESCRIPTION:Official wording: Results released: October intake (OCT-MY-01)
@@ -2466,7 +2466,7 @@ SUMMARY:Deferred and supplementary assessments start: October intake (OCT-
  MY-01)
 DTSTART;VALUE=DATE:20280320
 DTEND;VALUE=DATE:20280321
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:dd7d23feadf5c21e@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments start
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
@@ -2482,7 +2482,7 @@ SUMMARY:Deferred and supplementary assessments end: October intake (OCT-MY
  -01)
 DTSTART;VALUE=DATE:20280324
 DTEND;VALUE=DATE:20280325
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:837c73f04feb3997@monash-principal-dates
 CATEGORIES:Deferred and supplementary assessments end
 DESCRIPTION:Official wording: Deferred and supplementary final assessments
@@ -2498,7 +2498,7 @@ SUMMARY:Deferred and supplementary results released: October intake (OCT-M
  Y-01)
 DTSTART;VALUE=DATE:20280410
 DTEND;VALUE=DATE:20280411
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:2e2a512a3dfaa432@monash-principal-dates
 CATEGORIES:Deferred and supplementary results released
 DESCRIPTION:Official wording: Results (deferred and supplementary): releas
@@ -2513,7 +2513,7 @@ BEGIN:VEVENT
 SUMMARY:Rescheduled deferred assessments start: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20280508
 DTEND;VALUE=DATE:20280509
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:d6cd2f8f24da47fc@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessments start
 DESCRIPTION:Official wording: Rescheduled deferred and supplementary final
@@ -2528,7 +2528,7 @@ BEGIN:VEVENT
 SUMMARY:Rescheduled deferred assessments end: October intake (OCT-MY-01)
 DTSTART;VALUE=DATE:20280512
 DTEND;VALUE=DATE:20280513
-DTSTAMP:20261217T235350Z
+DTSTAMP:20261218T235546Z
 UID:5746d3f0f974a3a1@monash-principal-dates
 CATEGORIES:Rescheduled deferred assessments end
 DESCRIPTION:Official wording: Rescheduled deferred and supplementary final
