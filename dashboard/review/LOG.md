@@ -4,6 +4,16 @@ Newest first. Each entry: date, the snapshot commit reviewed, what changed in
 `dashboard/important_dates_rules.json`, and anything that needs the user (suggested themes, a
 Days forward change, a normaliser pull request).
 
+## 2026-12-20: snapshot 56a76a6 (dated 2026-12-19)
+
+Rules: 2 `standalone` patterns and 1 `theme_rules` entry (no new decisions; 43 applied, none unused). Events 1167 (window_end 2027-12-19 added a year of dates). The three MY "Last day to RSVP" rows (2027-02-07 April round; 2027-08-08 October round; 2027-09-05 November round) are deadlines, not ceremony starts: `^Graduation ceremonies start: Last day to RSVP` and `^Last day to RSVP` are standalone and `\\bRSVP\\b` maps to Graduations. Worklist 33 -> 31; `review_check.js` no PROBLEM lines; `test_important_dates.js` passes. Suggest a normaliser fix: "Last day to RSVP" is being labelled "Graduation ceremonies start" (no PR opened).
+
+**Official pages: not reachable.** monash.edu HTTP 403; web.archive.org tunnel closed (curl 000). Nothing was added.
+
+Needs a source (remaining 31 Worklist items; same as 2026-12-18 plus new ones from the longer window):
+- Items 1-26 as in the 2026-12-18 entry (openings/closings not in backfill, .ics feeds or snapshot); 2026-11-01 AUS scholarships Round 2/2026 open is `closing-may-be-after-window`.
+- New: MY 2026-11-28 Re-enrolment (late) starts: the only end (2026-12-11) already closes the 2026-12-08 start, so no proven partner. MY 2027-01-29 Teaching ends Summer A and 2027-02-05 Summer B: starts absent. MY 2027-10-25 Teaching starts October intake and 2027-10-29 FY-32 ends: partners beyond window or labelled differently, not proven.
+
 ## 2026-12-18: snapshot b6b22d2 (dated 2026-12-18)
 
 No rules changes (43 decisions, all applied, none unused; events 1076, flags 57). Only `window_end` (2027-12-18) changed. `review_check.js` shows no PROBLEM lines; `test_important_dates.js` passes. The same 27 Worklist items remain under **Needs a source** exactly as in the 2026-12-13 to 2026-12-17 entries (2 are `closing-may-be-after-window`, Days forward of about 450 needed; MY Re-enrolment (late) starts 2026-11-28 vs ends 2026-12-11 unresolved). The 22 `possible-cross-campus-duplicate` flags are unchanged (user to decide on `merge`). Normaliser: no pull request needed.

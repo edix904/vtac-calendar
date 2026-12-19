@@ -1,5 +1,5 @@
 {
- "version": "2026-11-18",
+ "version": "2026-12-20",
  "_doc": "Rules for the Calendar Dashboard's Important_Dates tab (dashboard/ImportantDates.js). The sync fetches this file from main on every run. standalone: milestones or titles (regex) that are deadlines on their own, so an opening or closing without a partner is not flagged. theme_rules: first pattern (case-insensitive regex) that matches the event's milestone, else its title, sets the theme. decisions: corrections from the daily Claude review (dashboard/review/REVIEW.md); listing keys are 'CAMPUS|YYYY-MM-DD|title' exactly as in dashboard/snapshot/listings.json.",
  "themes": [
   "Teaching periods",
@@ -61,6 +61,10 @@
   },
   {
    "theme": "Graduations",
+   "pattern": "\\bRSVP\\b"
+  },
+  {
+   "theme": "Graduations",
    "pattern": "^Graduat"
   },
   {
@@ -83,7 +87,9 @@
   "^Course transfer preferences close",
   "^Daylight saving",
   "^Enrolment starts",
-  "^Pre-orientation starts"
+  "^Pre-orientation starts",
+  "^Graduation ceremonies start: Last day to RSVP",
+  "^Last day to RSVP"
  ],
  "decisions": {
   "exclude": [
