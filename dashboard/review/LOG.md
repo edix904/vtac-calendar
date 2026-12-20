@@ -4,6 +4,14 @@ Newest first. Each entry: date, the snapshot commit reviewed, what changed in
 `dashboard/important_dates_rules.json`, and anything that needs the user (suggested themes, a
 Days forward change, a normaliser pull request).
 
+## 2026-12-21: snapshot of 2026-12-20 (dated 2026-12-20)
+
+No rules changes (43 decisions, all applied, none unused; events 1169, flags 63). Only `window_end` (2027-12-20) changed; Worklist 31 -> 32. `review_check.js` shows no PROBLEM lines; `test_important_dates.js` not re-run (rules file unchanged). Normaliser: no pull request needed.
+
+**Official pages: not reachable.** monash.edu HTTP 403; web.archive.org tunnel closed (curl 000). Nothing was added.
+
+Needs a source: items 1-31 as in the 2026-12-20 entry. New: MY 2027-12-20 Mid-semester break starts: October intake (OCT-MY-01): the matching "ends" falls after `window_end` (2027-12-20) and the sync does not store it; a Days forward of about 450 would be needed. Not added (prior years' break ends were 4 days after start, but that is not proven for 2027).
+
 ## 2026-12-20: snapshot 56a76a6 (dated 2026-12-19)
 
 Rules: 2 `standalone` patterns and 1 `theme_rules` entry (no new decisions; 43 applied, none unused). Events 1167 (window_end 2027-12-19 added a year of dates). The three MY "Last day to RSVP" rows (2027-02-07 April round; 2027-08-08 October round; 2027-09-05 November round) are deadlines, not ceremony starts: `^Graduation ceremonies start: Last day to RSVP` and `^Last day to RSVP` are standalone and `\\bRSVP\\b` maps to Graduations. Worklist 33 -> 31; `review_check.js` no PROBLEM lines; `test_important_dates.js` passes. Suggest a normaliser fix: "Last day to RSVP" is being labelled "Graduation ceremonies start" (no PR opened).
