@@ -4,6 +4,14 @@ Newest first. Each entry: date, the snapshot commit reviewed, what changed in
 `dashboard/important_dates_rules.json`, and anything that needs the user (suggested themes, a
 Days forward change, a normaliser pull request).
 
+## 2026-12-22: snapshot 622332d (dated 2026-12-21)
+
+No rules changes (43 decisions, all applied, none unused; events 1169, flags 63). Worklist unchanged at 32 items; `review_check.js` shows no PROBLEM lines. Normaliser: no pull request needed.
+
+**Official pages: not reachable.** monash.edu HTTP 403; web.archive.org tunnel closed (curl 000). Nothing was added.
+
+Needs a source: items 1-32 as in the 2026-12-21 and 2026-12-20 entries (partners not in the repo's sources or the snapshot; official pages blocked). Items 22 (AUS 2026-11-01 scholarships Round 2 open) and 32 (MY 2027-12-20 mid-semester break start) have their closings after `window_end`; a Days forward of about 450 would be needed.
+
 ## 2026-12-21: snapshot of 2026-12-20 (dated 2026-12-20)
 
 No rules changes (43 decisions, all applied, none unused; events 1169, flags 63). Only `window_end` (2027-12-20) changed; Worklist 31 -> 32. `review_check.js` shows no PROBLEM lines; `test_important_dates.js` not re-run (rules file unchanged). Normaliser: no pull request needed.
