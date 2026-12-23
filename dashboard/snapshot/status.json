@@ -1,9 +1,9 @@
 {
- "window_end": "2027-12-23",
+ "window_end": "2027-12-24",
  "rules": "GitHub 2026-12-20",
- "events": 1169,
- "listings": 1783,
- "flagged": 63,
+ "events": 1170,
+ "listings": 1786,
+ "flagged": 64,
  "review_decisions_applied": 43,
  "review_decisions_total": 43,
  "unused_decisions": []
