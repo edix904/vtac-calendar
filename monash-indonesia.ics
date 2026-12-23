@@ -12,12 +12,35 @@ BEGIN:VEVENT
 SUMMARY:University closed: New Year's Day
 DTSTART;VALUE=DATE:20260101
 DTEND;VALUE=DATE:20260102
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:00f20f26ac6bb2a6@monash-principal-dates
 CATEGORIES:University closed
-DESCRIPTION:Official wording: University closed: New Year's Day\nSection: 
- Full year – 2026\nhttps://www.monash.edu/indonesia/important-dates/princ
- ipal-dates
+DESCRIPTION:Official wording: University closed: New Year's Day\nhttps://w
+ ww.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Ascension of the Prophet Muhammad
+DTSTART;VALUE=DATE:20260105
+DTEND;VALUE=DATE:20260106
+DTSTAMP:20261223T004720Z
+UID:8bb4951c87f0de33@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Ascension of the Prophet 
+ Muhammad\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Teaching starts: Term 1 (MI-T1-6)
+DTSTART;VALUE=DATE:20260111
+DTEND;VALUE=DATE:20260112
+DTSTAMP:20261223T004720Z
+UID:0a605cebd0212441@monash-principal-dates
+CATEGORIES:Teaching starts
+DESCRIPTION:Official wording: Teaching starts: Monash Indonesia term 1 (MI
+ -T1-6)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
 TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
@@ -25,8 +48,8 @@ BEGIN:VEVENT
 SUMMARY:Teaching starts: Term 1 (MI-T1-6)
 DTSTART;VALUE=DATE:20260112
 DTEND;VALUE=DATE:20260113
-DTSTAMP:20261218T235543Z
-UID:0a605cebd0212441@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:0a605cebd0212441-2@monash-principal-dates
 CATEGORIES:Teaching starts
 DESCRIPTION:Official wording: Teaching starts: Monash Indonesia term 1 (MI
  -T1-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/impo
@@ -38,7 +61,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation applications open: November round (Indonesia)
 DTSTART;VALUE=DATE:20260116
 DTEND;VALUE=DATE:20260117
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:7024bec00f5b51b9@monash-principal-dates
 CATEGORIES:Graduation applications open
 DESCRIPTION:Official wording: Graduation applications open: November round
@@ -51,8 +74,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Ascension of the Prophet Muhammad
 DTSTART;VALUE=DATE:20260116
 DTEND;VALUE=DATE:20260117
-DTSTAMP:20261218T235543Z
-UID:8bb4951c87f0de33@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:8bb4951c87f0de33-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Ascension of the Prophet 
  Muhammad\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/im
@@ -64,7 +87,7 @@ BEGIN:VEVENT
 SUMMARY:Census date: Term 1 (MI-T1-6)
 DTSTART;VALUE=DATE:20260126
 DTEND;VALUE=DATE:20260127
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:729c36a0a503cb69@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: Monash Indonesia term 1 (MI-T1-
@@ -75,11 +98,61 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Census date: Term 1 (MI-T1-6)
+DTSTART;VALUE=DATE:20260127
+DTEND;VALUE=DATE:20260128
+DTSTAMP:20261223T004720Z
+UID:729c36a0a503cb69-2@monash-principal-dates
+CATEGORIES:Census date
+DESCRIPTION:Official wording: Census date: Monash Indonesia term 1 (MI-T1-
+ 6). Last day to withdraw from units without incurring fees and <em>Withdra
+ wn</em> showing on your academic record\nhttps://www.monash.edu/indonesia/
+ important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Teaching starts: Semester 1 (MI-S1)
+DTSTART;VALUE=DATE:20260201
+DTEND;VALUE=DATE:20260202
+DTSTAMP:20261223T004720Z
+UID:8ea88c1d63998832@monash-principal-dates
+CATEGORIES:Teaching starts
+DESCRIPTION:Official wording: Teaching starts: Monash Indonesia Semester 1
+  (MI-S1)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Chinese New Year Mass Leave
+DTSTART;VALUE=DATE:20260205
+DTEND;VALUE=DATE:20260206
+DTSTAMP:20261223T004720Z
+UID:146db285f9532c55@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Chinese New Year Mass Lea
+ ve\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Chinese New Year
+DTSTART;VALUE=DATE:20260206
+DTEND;VALUE=DATE:20260207
+DTSTAMP:20261223T004720Z
+UID:1a3a644dfc63e2d5@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Chinese New Year\nhttps:/
+ /www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:University closed: Chinese New Year Mass Leave
 DTSTART;VALUE=DATE:20260216
 DTEND;VALUE=DATE:20260217
-DTSTAMP:20261218T235543Z
-UID:146db285f9532c55@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:146db285f9532c55-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Chinese New Year Mass Lea
  ve\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/importan
@@ -91,8 +164,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Chinese New Year
 DTSTART;VALUE=DATE:20260217
 DTEND;VALUE=DATE:20260218
-DTSTAMP:20261218T235543Z
-UID:1a3a644dfc63e2d5@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:1a3a644dfc63e2d5-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Chinese New Year\nSection
  : Full year – 2026\nhttps://www.monash.edu/indonesia/important-dates/pri
@@ -102,10 +175,24 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Teaching ends: Term 1 (MI-T1-6)
+DTSTART;VALUE=DATE:20260227
+DTEND;VALUE=DATE:20260228
+DTSTAMP:20261223T004720Z
+UID:1f690c4c83119c56@monash-principal-dates
+CATEGORIES:Teaching ends
+DESCRIPTION:Official wording: Teaching ends: Monash Indonesia term 1 (MI-T
+ 1-6). Last day to withdraw from units with <em>Withdrawn Fail</em> showing
+  on your academic record (units cannot be withdrawn after this date)\nhttp
+ s://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Teaching ends: Term 1 (MI-T1-6)
 DTSTART;VALUE=DATE:20260228
 DTEND;VALUE=DATE:20260301
-DTSTAMP:20261218T235543Z
-UID:1f690c4c83119c56@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:1f690c4c83119c56-2@monash-principal-dates
 CATEGORIES:Teaching ends
 DESCRIPTION:Official wording: Teaching ends: Monash Indonesia term 1 (MI-T
  1-6). Last day to withdraw from units with Withdrawn Fail showing on your 
@@ -117,10 +204,23 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Final assessments start: Term 1 (MI-T1-6)
+DTSTART;VALUE=DATE:20260301
+DTEND;VALUE=DATE:20260302
+DTSTAMP:20261223T004720Z
+UID:da29bed151fd5a4f@monash-principal-dates
+CATEGORIES:Final assessments start
+DESCRIPTION:Official wording: Final assessments start: Monash Indonesia te
+ rm 1 (MI-T1-6)\nhttps://www.monash.edu/indonesia/important-dates/principal
+ -dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Final assessments start: Term 1 (MI-T1-6)
 DTSTART;VALUE=DATE:20260302
 DTEND;VALUE=DATE:20260303
-DTSTAMP:20261218T235543Z
-UID:da29bed151fd5a4f@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:da29bed151fd5a4f-2@monash-principal-dates
 CATEGORIES:Final assessments start
 DESCRIPTION:Official wording: Final assessments start: Monash Indonesia te
  rm 1 (MI-T1-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indone
@@ -130,10 +230,23 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Final assessments end: Term 1 (MI-T1-6)
+DTSTART;VALUE=DATE:20260306
+DTEND;VALUE=DATE:20260307
+DTSTAMP:20261223T004720Z
+UID:8100522e3a0152cd@monash-principal-dates
+CATEGORIES:Final assessments end
+DESCRIPTION:Official wording: Final assessments end: Monash Indonesia term
+  1 (MI-T1-6)\nhttps://www.monash.edu/indonesia/important-dates/principal-d
+ ates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Final assessments end: Term 1 (MI-T1-6)
 DTSTART;VALUE=DATE:20260307
 DTEND;VALUE=DATE:20260308
-DTSTAMP:20261218T235543Z
-UID:8100522e3a0152cd@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:8100522e3a0152cd-2@monash-principal-dates
 CATEGORIES:Final assessments end
 DESCRIPTION:Official wording: Final assessments end: Monash Indonesia term
   1 (MI-T1-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesi
@@ -142,10 +255,82 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:University closed: Hindu New Year Mass Leave
+DTSTART;VALUE=DATE:20260308
+DTEND;VALUE=DATE:20260309
+DTSTAMP:20261223T004720Z
+UID:6d9da8375090f0ba@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Hindu New Year Mass Leave
+ \nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Idul Fitri Mass Leave
+DTSTART;VALUE=DATE:20260309
+DTEND;VALUE=DATE:20260310
+DTSTAMP:20261223T004720Z
+UID:34ab76bff5239dd2@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Idul Fitri Mass Leave\nht
+ tps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Idul Fitri
+DTSTART;VALUE=DATE:20260310
+DTEND;VALUE=DATE:20260311
+DTSTAMP:20261223T004720Z
+UID:45bb7002577295dc@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Idul Fitri\nhttps://www.m
+ onash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Idul Fitri
+DTSTART;VALUE=DATE:20260311
+DTEND;VALUE=DATE:20260312
+DTSTAMP:20261223T004720Z
+UID:45bb7002577295dc-2@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Idul Fitri\nhttps://www.m
+ onash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Idul Fitri Mass Leave
+DTSTART;VALUE=DATE:20260312
+DTEND;VALUE=DATE:20260313
+DTSTAMP:20261223T004720Z
+UID:34ab76bff5239dd2-2@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Idul Fitri Mass Leave\nht
+ tps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Idul Fitri Mass Leave
+DTSTART;VALUE=DATE:20260315
+DTEND;VALUE=DATE:20260316
+DTSTAMP:20261223T004720Z
+UID:34ab76bff5239dd2-3@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Idul Fitri Mass Leave\nht
+ tps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Results released: Term 1 (MI-T1-6)
 DTSTART;VALUE=DATE:20260316
 DTEND;VALUE=DATE:20260317
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:4365c9d5908bc247@monash-principal-dates
 CATEGORIES:Results released
 DESCRIPTION:Official wording: Results released: Monash Indonesia term 1 (M
@@ -155,11 +340,25 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Census date: Semester 1 (MI-S1)
+DTSTART;VALUE=DATE:20260317
+DTEND;VALUE=DATE:20260318
+DTSTAMP:20261223T004720Z
+UID:d81da54a01407e2f@monash-principal-dates
+CATEGORIES:Census date
+DESCRIPTION:Official wording: Census date: Monash Indonesia Semester 1 (MI
+ -S1). Last day to withdraw from units without incurring fees and <em>Withd
+ rawn</em> showing on your academic record\nhttps://www.monash.edu/indonesi
+ a/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:University closed: Hindu New Year Mass Leave
 DTSTART;VALUE=DATE:20260318
 DTEND;VALUE=DATE:20260319
-DTSTAMP:20261218T235543Z
-UID:6d9da8375090f0ba@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:6d9da8375090f0ba-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Hindu New Year Mass Leave
  \nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/important-
@@ -171,7 +370,7 @@ BEGIN:VEVENT
 SUMMARY:University closed: Hindu New Year
 DTSTART;VALUE=DATE:20260319
 DTEND;VALUE=DATE:20260320
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:a472809792ba2408@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Hindu New Year\nSection: 
@@ -184,8 +383,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Idul Fitri Mass Leave
 DTSTART;VALUE=DATE:20260320
 DTEND;VALUE=DATE:20260321
-DTSTAMP:20261218T235543Z
-UID:34ab76bff5239dd2@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:34ab76bff5239dd2-4@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Idul Fitri Mass Leave\nSe
  ction: Full year – 2026\nhttps://www.monash.edu/indonesia/important-date
@@ -197,8 +396,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Idul Fitri
 DTSTART;VALUE=DATE:20260321
 DTEND;VALUE=DATE:20260322
-DTSTAMP:20261218T235543Z
-UID:45bb7002577295dc@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:45bb7002577295dc-3@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Idul Fitri\nSection: Full
   year – 2026\nhttps://www.monash.edu/indonesia/important-dates/principal
@@ -210,8 +409,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Idul Fitri
 DTSTART;VALUE=DATE:20260322
 DTEND;VALUE=DATE:20260323
-DTSTAMP:20261218T235543Z
-UID:45bb7002577295dc-2@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:45bb7002577295dc-4@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Idul Fitri\nSection: Full
   year – 2026\nhttps://www.monash.edu/indonesia/important-dates/principal
@@ -223,8 +422,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Idul Fitri Mass Leave
 DTSTART;VALUE=DATE:20260323
 DTEND;VALUE=DATE:20260324
-DTSTAMP:20261218T235543Z
-UID:34ab76bff5239dd2-2@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:34ab76bff5239dd2-5@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Idul Fitri Mass Leave\nSe
  ction: Full year – 2026\nhttps://www.monash.edu/indonesia/important-date
@@ -236,8 +435,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Idul Fitri Mass Leave
 DTSTART;VALUE=DATE:20260324
 DTEND;VALUE=DATE:20260325
-DTSTAMP:20261218T235543Z
-UID:34ab76bff5239dd2-3@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:34ab76bff5239dd2-6@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Idul Fitri Mass Leave\nSe
  ction: Full year – 2026\nhttps://www.monash.edu/indonesia/important-date
@@ -246,11 +445,47 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:University closed: Easter Mass Leave
+DTSTART;VALUE=DATE:20260325
+DTEND;VALUE=DATE:20260326
+DTSTAMP:20261223T004720Z
+UID:7e18d5311967dd86@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Easter Mass Leave\nhttps:
+ //www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Good Friday
+DTSTART;VALUE=DATE:20260326
+DTEND;VALUE=DATE:20260327
+DTSTAMP:20261223T004720Z
+UID:81e1685c66a63830@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Good Friday\nhttps://www.
+ monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Easter Sunday
+DTSTART;VALUE=DATE:20260328
+DTEND;VALUE=DATE:20260329
+DTSTAMP:20261223T004720Z
+UID:788d27d6ad1d2282@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Easter Sunday\nhttps://ww
+ w.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:University closed: Good Friday
 DTSTART;VALUE=DATE:20260403
 DTEND;VALUE=DATE:20260404
-DTSTAMP:20261218T235543Z
-UID:81e1685c66a63830@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:81e1685c66a63830-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Good Friday\nSection: Ful
  l year – 2026\nhttps://www.monash.edu/indonesia/important-dates/principa
@@ -259,11 +494,23 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Results released: Term 1 (MI-T1-6)
+DTSTART;VALUE=DATE:20260405
+DTEND;VALUE=DATE:20260406
+DTSTAMP:20261223T004720Z
+UID:4365c9d5908bc247-2@monash-principal-dates
+CATEGORIES:Results released
+DESCRIPTION:Official wording: Results released: Monash Indonesia term 1 (M
+ I-T1-6)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:University closed: Easter Sunday
 DTSTART;VALUE=DATE:20260405
 DTEND;VALUE=DATE:20260406
-DTSTAMP:20261218T235543Z
-UID:788d27d6ad1d2282@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:788d27d6ad1d2282-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Easter Sunday\nSection: F
  ull year – 2026\nhttps://www.monash.edu/indonesia/important-dates/princi
@@ -273,10 +520,22 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Teaching starts: Term 2 (MI-T2-6)
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260420
+DTSTAMP:20261223T004720Z
+UID:d0295227d7a71016@monash-principal-dates
+CATEGORIES:Teaching starts
+DESCRIPTION:Official wording: Teaching starts: Monash Indonesia term 2 (MI
+ -T2-6)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Teaching starts: Term 2 (MI-T2-6)
 DTSTART;VALUE=DATE:20260427
 DTEND;VALUE=DATE:20260428
-DTSTAMP:20261218T235543Z
-UID:d0295227d7a71016@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:d0295227d7a71016-2@monash-principal-dates
 CATEGORIES:Teaching starts
 DESCRIPTION:Official wording: Teaching starts: Monash Indonesia term 2 (MI
  -T2-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/impo
@@ -288,12 +547,37 @@ BEGIN:VEVENT
 SUMMARY:University closed: International Labour Day
 DTSTART;VALUE=DATE:20260501
 DTEND;VALUE=DATE:20260502
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:25e896405f3bc82a@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: International Labour Day
- \nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/important-
- dates/principal-dates
+ \nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Census date: Term 2 (MI-T2-6)
+DTSTART;VALUE=DATE:20260505
+DTEND;VALUE=DATE:20260506
+DTSTAMP:20261223T004720Z
+UID:e41cc159f9e80561@monash-principal-dates
+CATEGORIES:Census date
+DESCRIPTION:Official wording: Census date: Monash Indonesia term 2 (MI-T2-
+ 6). Last day to withdraw from units without incurring fees and <em>Withdra
+ wn</em> showing on your academic record\nhttps://www.monash.edu/indonesia/
+ important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Ascension Day of Jesus Christ
+DTSTART;VALUE=DATE:20260506
+DTEND;VALUE=DATE:20260507
+DTSTAMP:20261223T004720Z
+UID:a45edc17f29cc8fa@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Ascension Day of Jesus Ch
+ rist\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
 TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
@@ -301,8 +585,8 @@ BEGIN:VEVENT
 SUMMARY:Census date: Term 2 (MI-T2-6)
 DTSTART;VALUE=DATE:20260511
 DTEND;VALUE=DATE:20260512
-DTSTAMP:20261218T235543Z
-UID:e41cc159f9e80561@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:e41cc159f9e80561-2@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: Monash Indonesia term 2 (MI-T2-
  6). Last day to withdraw from units without incurring fees and Withdrawn s
@@ -315,8 +599,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Ascension Day of Jesus Christ
 DTSTART;VALUE=DATE:20260514
 DTEND;VALUE=DATE:20260515
-DTSTAMP:20261218T235543Z
-UID:a45edc17f29cc8fa@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:a45edc17f29cc8fa-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Ascension Day of Jesus Ch
  rist\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/import
@@ -325,10 +609,24 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Teaching ends: Semester 1 (MI-S1)
+DTSTART;VALUE=DATE:20260515
+DTEND;VALUE=DATE:20260516
+DTSTAMP:20261223T004720Z
+UID:dd3f2e6a50e48f72@monash-principal-dates
+CATEGORIES:Teaching ends
+DESCRIPTION:Official wording: Teaching ends: Monash Indonesia semester 1 (
+ MI-S1). Last day to withdraw from units with <em>Withdrawn Fail</em> showi
+ ng on your academic record (units cannot be withdrawn after this date)\nht
+ tps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:University closed: Ascension Day of Jesus Christ Mass Leave
 DTSTART;VALUE=DATE:20260515
 DTEND;VALUE=DATE:20260516
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:a664c4931492cd82@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Ascension Day of Jesus Ch
@@ -338,11 +636,96 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Swot vac starts: Semester 1 (MI-S1)
+DTSTART;VALUE=DATE:20260517
+DTEND;VALUE=DATE:20260518
+DTSTAMP:20261223T004720Z
+UID:79e43a70f85227ae@monash-principal-dates
+CATEGORIES:Swot vac starts
+DESCRIPTION:Official wording: Swot vac starts: Monash Indonesia Semester 1
+  (MI-S1)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Idul Adha Public Holiday
+DTSTART;VALUE=DATE:20260517
+DTEND;VALUE=DATE:20260518
+DTSTAMP:20261223T004720Z
+UID:5117552a3b55ca99@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Idul Adha Public Holiday
+ \nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Idul Adha Mass Leave
+DTSTART;VALUE=DATE:20260518
+DTEND;VALUE=DATE:20260519
+DTSTAMP:20261223T004720Z
+UID:ea7ea051392f5dd8@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Idul Adha Mass Leave\nhtt
+ ps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Waisak Mass Leave
+DTSTART;VALUE=DATE:20260519
+DTEND;VALUE=DATE:20260520
+DTSTAMP:20261223T004720Z
+UID:e3a1aa56a806ae96@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Waisak Mass Leave\nhttps:
+ //www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Waisak Day
+DTSTART;VALUE=DATE:20260520
+DTEND;VALUE=DATE:20260521
+DTSTAMP:20261223T004720Z
+UID:366797c7d73294e6@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Waisak Day\nhttps://www.m
+ onash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Swot vac ends: Semester 1 (MI-S1)
+DTSTART;VALUE=DATE:20260522
+DTEND;VALUE=DATE:20260523
+DTSTAMP:20261223T004720Z
+UID:e03c6e72bbad284c@monash-principal-dates
+CATEGORIES:Swot vac ends
+DESCRIPTION:Official wording: Swot vac ends: Monash Indonesia Semester 1 (
+ MI-S1)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Final assessments start: Semester 1 (MI-S1)
+DTSTART;VALUE=DATE:20260524
+DTEND;VALUE=DATE:20260525
+DTSTAMP:20261223T004720Z
+UID:d9ce2a1b08139264@monash-principal-dates
+CATEGORIES:Final assessments start
+DESCRIPTION:Official wording: Final assessments start: Monash Indonesia se
+ mester 1 (MI-S1)\nhttps://www.monash.edu/indonesia/important-dates/princip
+ al-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:University closed: Idul Adha Public Holiday
 DTSTART;VALUE=DATE:20260527
 DTEND;VALUE=DATE:20260528
-DTSTAMP:20261218T235543Z
-UID:5117552a3b55ca99@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:5117552a3b55ca99-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Idul Adha Public Holiday
  \nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/important-
@@ -354,8 +737,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Idul Adha Mass Leave
 DTSTART;VALUE=DATE:20260528
 DTEND;VALUE=DATE:20260529
-DTSTAMP:20261218T235543Z
-UID:ea7ea051392f5dd8@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:ea7ea051392f5dd8-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Idul Adha Mass Leave\nSec
  tion: Full year – 2026\nhttps://www.monash.edu/indonesia/important-dates
@@ -367,8 +750,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Waisak Day
 DTSTART;VALUE=DATE:20260531
 DTEND;VALUE=DATE:20260601
-DTSTAMP:20261218T235543Z
-UID:366797c7d73294e6@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:366797c7d73294e6-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Waisak Day\nSection: Full
   year – 2026\nhttps://www.monash.edu/indonesia/important-dates/principal
@@ -380,12 +763,75 @@ BEGIN:VEVENT
 SUMMARY:University closed: Pancasila Day
 DTSTART;VALUE=DATE:20260601
 DTEND;VALUE=DATE:20260602
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:cd352c8b1893a1df@monash-principal-dates
 CATEGORIES:University closed
-DESCRIPTION:Official wording: University closed: Pancasila Day\nSection: F
- ull year – 2026\nhttps://www.monash.edu/indonesia/important-dates/princi
- pal-dates
+DESCRIPTION:Official wording: University closed: Pancasila Day\nhttps://ww
+ w.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Teaching ends: Term 2 (MI-T2-6)
+DTSTART;VALUE=DATE:20260605
+DTEND;VALUE=DATE:20260606
+DTSTAMP:20261223T004720Z
+UID:06ca0fdd2b4b3917@monash-principal-dates
+CATEGORIES:Teaching ends
+DESCRIPTION:Official wording: Teaching ends: Monash Indonesia term 2 (MI-T
+ 2-6). Last day to withdraw from units with <em>Withdrawn Fail</em> showing
+  on your academic record (units cannot be withdrawn after this date)\nhttp
+ s://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Muharram / Islamic New Year
+DTSTART;VALUE=DATE:20260606
+DTEND;VALUE=DATE:20260607
+DTSTAMP:20261223T004720Z
+UID:c2480739f19c70f7@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Muharram / Islamic New Ye
+ ar\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Final assessments start: Term 2 (MI-T2-6)
+DTSTART;VALUE=DATE:20260607
+DTEND;VALUE=DATE:20260608
+DTSTAMP:20261223T004720Z
+UID:29d05f0017c15b2d@monash-principal-dates
+CATEGORIES:Final assessments start
+DESCRIPTION:Official wording: Final assessments start: Monash Indonesia te
+ rm 2 (MI-T2-6)\nhttps://www.monash.edu/indonesia/important-dates/principal
+ -dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Final assessments end: Term 2 (MI-T2-6)\, Semester 1 (MI-S1)
+DTSTART;VALUE=DATE:20260612
+DTEND;VALUE=DATE:20260613
+DTSTAMP:20261223T004720Z
+UID:16b70d49dbc8f9d9@monash-principal-dates
+CATEGORIES:Final assessments end
+DESCRIPTION:Official wording: Final assessments end: Monash Indonesia term
+  2 (MI-T2-6) and Monash Indonesia semester 1 (MI-S1)\nhttps://www.monash.e
+ du/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Teaching starts: Term 3 (MI-T3-6)
+DTSTART;VALUE=DATE:20260612
+DTEND;VALUE=DATE:20260613
+DTSTAMP:20261223T004720Z
+UID:e35c7e4c5dabfdee@monash-principal-dates
+CATEGORIES:Teaching starts
+DESCRIPTION:Official wording: Teaching starts: Monash Indonesia term 3 (MI
+ -T3-6)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
 TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
@@ -393,8 +839,8 @@ BEGIN:VEVENT
 SUMMARY:Teaching ends: Term 2 (MI-T2-6)
 DTSTART;VALUE=DATE:20260613
 DTEND;VALUE=DATE:20260614
-DTSTAMP:20261218T235543Z
-UID:06ca0fdd2b4b3917@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:06ca0fdd2b4b3917-2@monash-principal-dates
 CATEGORIES:Teaching ends
 DESCRIPTION:Official wording: Teaching ends: Monash Indonesia term 2 (MI-T
  2-6). Last day to withdraw from units with Withdrawn Fail showing on your 
@@ -408,8 +854,8 @@ BEGIN:VEVENT
 SUMMARY:Final assessments start: Term 2 (MI-T2-6)
 DTSTART;VALUE=DATE:20260615
 DTEND;VALUE=DATE:20260616
-DTSTAMP:20261218T235543Z
-UID:29d05f0017c15b2d@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:29d05f0017c15b2d-2@monash-principal-dates
 CATEGORIES:Final assessments start
 DESCRIPTION:Official wording: Final assessments start: Monash Indonesia te
  rm 2 (MI-T2-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indone
@@ -421,8 +867,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Muharram / Islamic New Year
 DTSTART;VALUE=DATE:20260616
 DTEND;VALUE=DATE:20260617
-DTSTAMP:20261218T235543Z
-UID:c2480739f19c70f7@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:c2480739f19c70f7-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Muharram / Islamic New Ye
  ar\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/importan
@@ -434,7 +880,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessments end: Term 2 (MI-T2-6)
 DTSTART;VALUE=DATE:20260620
 DTEND;VALUE=DATE:20260621
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:3e5032480860f8cb@monash-principal-dates
 CATEGORIES:Final assessments end
 DESCRIPTION:Official wording: Final assessments end: Monash Indonesia term
@@ -444,10 +890,49 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Teaching starts: Semester 2 (MI-S2)
+DTSTART;VALUE=DATE:20260626
+DTEND;VALUE=DATE:20260627
+DTSTAMP:20261223T004720Z
+UID:1718a7f4b4b0ca9d@monash-principal-dates
+CATEGORIES:Teaching starts
+DESCRIPTION:Official wording: Teaching starts: Monash Indonesia Semester 2
+  (MI-S2)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Census date: Term 3 (MI-T3-6)
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260629
+DTSTAMP:20261223T004720Z
+UID:158fa8b71952559c@monash-principal-dates
+CATEGORIES:Census date
+DESCRIPTION:Official wording: Census date: Monash Indonesia term 3 (MI-T3-
+ 6). Last day to withdraw from units without incurring fees and <em>Withdra
+ wn</em> showing on your academic record\nhttps://www.monash.edu/indonesia/
+ important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Results released: Term 2 (MI-T2-6)\, Semester 1 (MI-S1)
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260629
+DTSTAMP:20261223T004720Z
+UID:a835ff7d19f29a7d@monash-principal-dates
+CATEGORIES:Results released
+DESCRIPTION:Official wording: Results released: Monash Indonesia term 2 (M
+ I-T2-6) and Monash Indonesia semester 1 (MI-S1)\nhttps://www.monash.edu/in
+ donesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Results released: Term 2 (MI-T2-6)
 DTSTART;VALUE=DATE:20260706
 DTEND;VALUE=DATE:20260707
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:df563f725bc8b56b@monash-principal-dates
 CATEGORIES:Results released
 DESCRIPTION:Official wording: Results released: Monash Indonesia term 2 (M
@@ -460,8 +945,8 @@ BEGIN:VEVENT
 SUMMARY:Teaching starts: Term 3 (MI-T3-6)
 DTSTART;VALUE=DATE:20260720
 DTEND;VALUE=DATE:20260721
-DTSTAMP:20261218T235543Z
-UID:e35c7e4c5dabfdee@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:e35c7e4c5dabfdee-2@monash-principal-dates
 CATEGORIES:Teaching starts
 DESCRIPTION:Official wording: Teaching starts: Monash Indonesia term 3 (MI
  -T3-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/impo
@@ -473,8 +958,8 @@ BEGIN:VEVENT
 SUMMARY:Teaching starts: Semester 2 (MI-S2)
 DTSTART;VALUE=DATE:20260727
 DTEND;VALUE=DATE:20260728
-DTSTAMP:20261218T235543Z
-UID:1718a7f4b4b0ca9d@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:1718a7f4b4b0ca9d-2@monash-principal-dates
 CATEGORIES:Teaching starts
 DESCRIPTION:Official wording: Teaching starts: Monash Indonesia Semester 2
   (MI-S2)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/im
@@ -486,7 +971,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation applications close: November round (Indonesia)
 DTSTART;VALUE=DATE:20260731
 DTEND;VALUE=DATE:20260801
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:e8e4d2e5a0bbdf70@monash-principal-dates
 CATEGORIES:Graduation applications close
 DESCRIPTION:Official wording: Graduation applications close: November roun
@@ -499,8 +984,8 @@ BEGIN:VEVENT
 SUMMARY:Census date: Term 3 (MI-T3-6)
 DTSTART;VALUE=DATE:20260803
 DTEND;VALUE=DATE:20260804
-DTSTAMP:20261218T235543Z
-UID:158fa8b71952559c@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:158fa8b71952559c-2@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: Monash Indonesia term 3 (MI-T3-
  6). Last day to withdraw from units without incurring fees and Withdrawn s
@@ -510,15 +995,40 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:University closed: Prophet Muhammad's Birthday
+DTSTART;VALUE=DATE:20260815
+DTEND;VALUE=DATE:20260816
+DTSTAMP:20261223T004720Z
+UID:ff2f49afb3a1d05c@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: The Prophet Muhammad's Bi
+ rthday\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:University closed: Indonesian Independence Day
 DTSTART;VALUE=DATE:20260817
 DTEND;VALUE=DATE:20260818
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:31889786191f718c@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Indonesian Independence D
- ay\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/importan
- t-dates/principal-dates
+ ay\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Census date: Semester 2 (MI-S2)
+DTSTART;VALUE=DATE:20260825
+DTEND;VALUE=DATE:20260826
+DTSTAMP:20261223T004720Z
+UID:d94eb7f74db97aae@monash-principal-dates
+CATEGORIES:Census date
+DESCRIPTION:Official wording: Census date: Monash Indonesia Semester 2 (MI
+ -S2). Last day to withdraw from units without incurring fees and <em>Withd
+ rawn</em> showing on your academic record\nhttps://www.monash.edu/indonesi
+ a/important-dates/principal-dates
 TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
@@ -526,8 +1036,8 @@ BEGIN:VEVENT
 SUMMARY:University closed: Prophet Muhammad's Birthday
 DTSTART;VALUE=DATE:20260825
 DTEND;VALUE=DATE:20260826
-DTSTAMP:20261218T235543Z
-UID:ff2f49afb3a1d05c@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:ff2f49afb3a1d05c-2@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: The Prophet Muhammad's Bi
  rthday\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/impo
@@ -536,11 +1046,38 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Teaching ends: Term 3 (MI-T3-6)
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260829
+DTSTAMP:20261223T004720Z
+UID:5adc9aa061e620b2@monash-principal-dates
+CATEGORIES:Teaching ends
+DESCRIPTION:Official wording: Teaching ends: Monash Indonesia term 3 (MI-T
+ 3-6). Last day to withdraw from units with <em>Withdrawn Fail</em> showing
+  on your academic record (units cannot be withdrawn after this date)\nhttp
+ s://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Final assessments start: Term 3 (MI-T3-6)
+DTSTART;VALUE=DATE:20260830
+DTEND;VALUE=DATE:20260831
+DTSTAMP:20261223T004720Z
+UID:6db5d5564bc70410@monash-principal-dates
+CATEGORIES:Final assessments start
+DESCRIPTION:Official wording: Final assessments start: Monash Indonesia te
+ rm 3 (MI-T3-6)\nhttps://www.monash.edu/indonesia/important-dates/principal
+ -dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Census date: Semester 2 (MI-S2)
 DTSTART;VALUE=DATE:20260831
 DTEND;VALUE=DATE:20260901
-DTSTAMP:20261218T235543Z
-UID:d94eb7f74db97aae@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:d94eb7f74db97aae-2@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: Monash Indonesia Semester 2 (MI
  -S2). Last day to withdraw from units without incurring fees and Withdrawn
@@ -550,11 +1087,24 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Final assessments end: Term 3 (MI-T3-6)
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260905
+DTSTAMP:20261223T004720Z
+UID:7dabf3cc88ebb488@monash-principal-dates
+CATEGORIES:Final assessments end
+DESCRIPTION:Official wording: Final assessments end: Monash Indonesia term
+  3 (MI-T3-6)\nhttps://www.monash.edu/indonesia/important-dates/principal-d
+ ates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Teaching ends: Term 3 (MI-T3-6)
 DTSTART;VALUE=DATE:20260905
 DTEND;VALUE=DATE:20260906
-DTSTAMP:20261218T235543Z
-UID:5adc9aa061e620b2@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:5adc9aa061e620b2-2@monash-principal-dates
 CATEGORIES:Teaching ends
 DESCRIPTION:Official wording: Teaching ends: Monash Indonesia term 3 (MI-T
  3-6). Last day to withdraw from units with Withdrawn Fail showing on your 
@@ -568,8 +1118,8 @@ BEGIN:VEVENT
 SUMMARY:Final assessments start: Term 3 (MI-T3-6)
 DTSTART;VALUE=DATE:20260907
 DTEND;VALUE=DATE:20260908
-DTSTAMP:20261218T235543Z
-UID:6db5d5564bc70410@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:6db5d5564bc70410-2@monash-principal-dates
 CATEGORIES:Final assessments start
 DESCRIPTION:Official wording: Final assessments start: Monash Indonesia te
  rm 3 (MI-T3-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indone
@@ -581,8 +1131,8 @@ BEGIN:VEVENT
 SUMMARY:Final assessments end: Term 3 (MI-T3-6)
 DTSTART;VALUE=DATE:20260912
 DTEND;VALUE=DATE:20260913
-DTSTAMP:20261218T235543Z
-UID:7dabf3cc88ebb488@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:7dabf3cc88ebb488-2@monash-principal-dates
 CATEGORIES:Final assessments end
 DESCRIPTION:Official wording: Final assessments end: Monash Indonesia term
   3 (MI-T3-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesi
@@ -592,10 +1142,22 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Results released: Term 3 (MI-T3-6)
+DTSTART;VALUE=DATE:20260920
+DTEND;VALUE=DATE:20260921
+DTSTAMP:20261223T004720Z
+UID:e112d3950262c5e5@monash-principal-dates
+CATEGORIES:Results released
+DESCRIPTION:Official wording: Results released: Monash Indonesia term 3 (M
+ I-T3-6)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Results released: Term 3 (MI-T3-6)
 DTSTART;VALUE=DATE:20260923
 DTEND;VALUE=DATE:20260924
-DTSTAMP:20261218T235543Z
-UID:e112d3950262c5e5@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:e112d3950262c5e5-2@monash-principal-dates
 CATEGORIES:Results released
 DESCRIPTION:Official wording: Results released: Monash Indonesia term 3 (M
  I-T3-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/imp
@@ -605,10 +1167,22 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Teaching starts: Term 4 (MI-T4-6)
+DTSTART;VALUE=DATE:20260927
+DTEND;VALUE=DATE:20260928
+DTSTAMP:20261223T004720Z
+UID:37f14db7896261db@monash-principal-dates
+CATEGORIES:Teaching starts
+DESCRIPTION:Official wording: Teaching starts: Monash Indonesia term 4 (MI
+ -T4-6)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Teaching starts: Term 4 (MI-T4-6)
 DTSTART;VALUE=DATE:20260928
 DTEND;VALUE=DATE:20260929
-DTSTAMP:20261218T235543Z
-UID:37f14db7896261db@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:37f14db7896261db-2@monash-principal-dates
 CATEGORIES:Teaching starts
 DESCRIPTION:Official wording: Teaching starts: Monash Indonesia term 4 (MI
  -T4-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/impo
@@ -620,7 +1194,7 @@ BEGIN:VEVENT
 SUMMARY:Census date: Term 4 (MI-T4-6)
 DTSTART;VALUE=DATE:20261012
 DTEND;VALUE=DATE:20261013
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:13519bdf8bd7352a@monash-principal-dates
 CATEGORIES:Census date
 DESCRIPTION:Official wording: Census date: Monash Indonesia term 4 (MI-T4-
@@ -631,11 +1205,39 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Census date: Term 4 (MI-T4-6)
+DTSTART;VALUE=DATE:20261013
+DTEND;VALUE=DATE:20261014
+DTSTAMP:20261223T004720Z
+UID:13519bdf8bd7352a-2@monash-principal-dates
+CATEGORIES:Census date
+DESCRIPTION:Official wording: Census date: Monash Indonesia term 4 (MI-T4-
+ 6). Last day to withdraw from units without incurring fees and <em>Withdra
+ wn</em> showing on your academic record\nhttps://www.monash.edu/indonesia/
+ important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Teaching ends: Semester 2 (MI-S2)
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+DTSTAMP:20261223T004720Z
+UID:152af7ca34594b78@monash-principal-dates
+CATEGORIES:Teaching ends
+DESCRIPTION:Official wording: Teaching ends: Monash Indonesia Semester 2 (
+ MI-S2). Last day to withdraw from units with <em>Withdrawn Fail</em> showi
+ ng on your academic record (units cannot be withdrawn after this date)\nht
+ tps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Teaching ends: Semester 2 (MI-S2)
 DTSTART;VALUE=DATE:20261024
 DTEND;VALUE=DATE:20261025
-DTSTAMP:20261218T235543Z
-UID:152af7ca34594b78@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:152af7ca34594b78-2@monash-principal-dates
 CATEGORIES:Teaching ends
 DESCRIPTION:Official wording: Teaching ends: Monash Indonesia Semester 2 (
  MI-S2). Last day to withdraw from units with Withdrawn Fail showing on you
@@ -647,10 +1249,22 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Swot vac starts: Semester 2 (MI-S2)
+DTSTART;VALUE=DATE:20261025
+DTEND;VALUE=DATE:20261026
+DTSTAMP:20261223T004720Z
+UID:75ccd514bf90453e@monash-principal-dates
+CATEGORIES:Swot vac starts
+DESCRIPTION:Official wording: Swot vac starts: Monash Indonesia Semester 2
+  (MI-S2)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Swot vac starts: Semester 2 (MI-S2)
 DTSTART;VALUE=DATE:20261026
 DTEND;VALUE=DATE:20261027
-DTSTAMP:20261218T235543Z
-UID:75ccd514bf90453e@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:75ccd514bf90453e-2@monash-principal-dates
 CATEGORIES:Swot vac starts
 DESCRIPTION:Official wording: Swot vac starts: Monash Indonesia Semester 2
   (MI-S2)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/im
@@ -660,10 +1274,36 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Swot vac ends: Semester 2 (MI-S2)
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+DTSTAMP:20261223T004720Z
+UID:c07d9bd4f361449a@monash-principal-dates
+CATEGORIES:Swot vac ends
+DESCRIPTION:Official wording: Swot vac ends: Monash Indonesia Semester 2 (
+ MI-S2)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Graduation ceremonies start: Last day to RSVP to the November roun
+ d in Indonesia
 DTSTART;VALUE=DATE:20261031
 DTEND;VALUE=DATE:20261101
-DTSTAMP:20261218T235543Z
-UID:c07d9bd4f361449a@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:1ffa6b0f82ed194a@monash-principal-dates
+CATEGORIES:Graduation ceremonies start
+DESCRIPTION:Official wording: Graduation ceremonies: Last day to RSVP to t
+ he November round in Indonesia\nhttps://www.monash.edu/indonesia/important
+ -dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Swot vac ends: Semester 2 (MI-S2)
+DTSTART;VALUE=DATE:20261031
+DTEND;VALUE=DATE:20261101
+DTSTAMP:20261223T004720Z
+UID:c07d9bd4f361449a-2@monash-principal-dates
 CATEGORIES:Swot vac ends
 DESCRIPTION:Official wording: Swot vac ends: Monash Indonesia Semester 2 (
  MI-S2)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesia/impo
@@ -673,10 +1313,23 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Final assessments start: Semester 2 (MI-S2)
+DTSTART;VALUE=DATE:20261101
+DTEND;VALUE=DATE:20261102
+DTSTAMP:20261223T004720Z
+UID:0bc7c39445d93601@monash-principal-dates
+CATEGORIES:Final assessments start
+DESCRIPTION:Official wording: Final assessments start: Monash Indonesia Se
+ mester 2 (MI-S2)\nhttps://www.monash.edu/indonesia/important-dates/princip
+ al-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Final assessments start: Semester 2 (MI-S2)
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
-DTSTAMP:20261218T235543Z
-UID:0bc7c39445d93601@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:0bc7c39445d93601-2@monash-principal-dates
 CATEGORIES:Final assessments start
 DESCRIPTION:Official wording: Final assessments start: Monash Indonesia Se
  mester 2 (MI-S2)\nSection: Full year – 2026\nhttps://www.monash.edu/indo
@@ -686,10 +1339,24 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Teaching ends: Term 4 (MI-T4-6)
+DTSTART;VALUE=DATE:20261113
+DTEND;VALUE=DATE:20261114
+DTSTAMP:20261223T004720Z
+UID:7e827853dbd2d7f4@monash-principal-dates
+CATEGORIES:Teaching ends
+DESCRIPTION:Official wording: Teaching ends: Monash Indonesia term 4 (MI-T
+ 4-6). Last day to withdraw from units with <em>Withdrawn Fail</em> showing
+  on your academic record (units cannot be withdrawn after this date)\nhttp
+ s://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Teaching ends: Term 4 (MI-T4-6)
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
-DTSTAMP:20261218T235543Z
-UID:7e827853dbd2d7f4@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:7e827853dbd2d7f4-2@monash-principal-dates
 CATEGORIES:Teaching ends
 DESCRIPTION:Official wording: Teaching ends: Monash Indonesia term 4 (MI-T
  4-6). Last day to withdraw from units with Withdrawn Fail showing on your 
@@ -701,10 +1368,23 @@ URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
 SUMMARY:Final assessments start: Term 4 (MI-T4-6)
+DTSTART;VALUE=DATE:20261115
+DTEND;VALUE=DATE:20261116
+DTSTAMP:20261223T004720Z
+UID:aa0cc42f7294e9f3@monash-principal-dates
+CATEGORIES:Final assessments start
+DESCRIPTION:Official wording: Final assessments start: Monash Indonesia te
+ rm 4 (MI-T4-6)\nhttps://www.monash.edu/indonesia/important-dates/principal
+ -dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Final assessments start: Term 4 (MI-T4-6)
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
-DTSTAMP:20261218T235543Z
-UID:aa0cc42f7294e9f3@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:aa0cc42f7294e9f3-2@monash-principal-dates
 CATEGORIES:Final assessments start
 DESCRIPTION:Official wording: Final assessments start: Monash Indonesia te
  rm 4 (MI-T4-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indone
@@ -716,7 +1396,7 @@ BEGIN:VEVENT
 SUMMARY:Final assessments end: Semester 2 (MI-S2)
 DTSTART;VALUE=DATE:20261118
 DTEND;VALUE=DATE:20261119
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:b088df9c4f9258f2@monash-principal-dates
 CATEGORIES:Final assessments end
 DESCRIPTION:Official wording: Final assessments end: Monash Indonesia Seme
@@ -726,11 +1406,37 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Final assessments end: Semester 2 (MI-S2)
+DTSTART;VALUE=DATE:20261119
+DTEND;VALUE=DATE:20261120
+DTSTAMP:20261223T004720Z
+UID:b088df9c4f9258f2-2@monash-principal-dates
+CATEGORIES:Final assessments end
+DESCRIPTION:Official wording: Final assessments end: Monash Indonesia Seme
+ ster 2 (MI-S2)\nhttps://www.monash.edu/indonesia/important-dates/principal
+ -dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:Final assessments end: Term 4 (MI-T4-6)
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261121
+DTSTAMP:20261223T004720Z
+UID:ad0b65ac476c9d53@monash-principal-dates
+CATEGORIES:Final assessments end
+DESCRIPTION:Official wording: Final assessments end: Monash Indonesia term
+  4 (MI-T4-6)\nhttps://www.monash.edu/indonesia/important-dates/principal-d
+ ates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Final assessments end: Term 4 (MI-T4-6)
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
-DTSTAMP:20261218T235543Z
-UID:ad0b65ac476c9d53@monash-principal-dates
+DTSTAMP:20261223T004720Z
+UID:ad0b65ac476c9d53-2@monash-principal-dates
 CATEGORIES:Final assessments end
 DESCRIPTION:Official wording: Final assessments end: Monash Indonesia term
   4 (MI-T4-6)\nSection: Full year – 2026\nhttps://www.monash.edu/indonesi
@@ -742,7 +1448,7 @@ BEGIN:VEVENT
 SUMMARY:Graduation ceremonies start: November round (Indonesia)
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:4878a064066f1c37@monash-principal-dates
 CATEGORIES:Graduation ceremonies start
 DESCRIPTION:Official wording: Graduation ceremonies: November round (Indon
@@ -752,10 +1458,22 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Graduation ceremonies start: November round (Indonesia)
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261128
+DTSTAMP:20261223T004720Z
+UID:4878a064066f1c37-2@monash-principal-dates
+CATEGORIES:Graduation ceremonies start
+DESCRIPTION:Official wording: Graduation ceremonies: November round (Indon
+ esia)\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Results released: Semester 2 (MI-S2)
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:7d33300fde662844@monash-principal-dates
 CATEGORIES:Results released
 DESCRIPTION:Official wording: Results released: Monash Indonesia Semester 
@@ -765,10 +1483,23 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:Results released: Term 4 (MI-T4-6)\, Semester 2 (MI-S2)
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+DTSTAMP:20261223T004720Z
+UID:eeb7de1859c07a66@monash-principal-dates
+CATEGORIES:Results released
+DESCRIPTION:Official wording: Results released: Monash Indonesia term 4 (M
+ I-T4-6) and Monash Indonesia Semester 2 (MI-S2)\nhttps://www.monash.edu/in
+ donesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:Results released: Term 4 (MI-T4-6)
 DTSTART;VALUE=DATE:20261207
 DTEND;VALUE=DATE:20261208
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:71ef0f442a0cef6d@monash-principal-dates
 CATEGORIES:Results released
 DESCRIPTION:Official wording: Results released: Monash Indonesia term 4 (M
@@ -777,10 +1508,22 @@ TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
 BEGIN:VEVENT
+SUMMARY:University closed: Christmas Eve Mass Leave
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+DTSTAMP:20261223T004720Z
+UID:df1ec642e7a3b5f9@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Christmas Eve Mass Leave
+ \nhttps://www.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
 SUMMARY:University closed: Christmas Mass Leave
 DTSTART;VALUE=DATE:20261224
 DTEND;VALUE=DATE:20261225
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:e1b1eb79314ab6fb@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Christmas Mass Leave\nhtt
@@ -792,11 +1535,23 @@ BEGIN:VEVENT
 SUMMARY:University closed: Christmas Day
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
-DTSTAMP:20261218T235543Z
+DTSTAMP:20261223T004720Z
 UID:28616fed9b012683@monash-principal-dates
 CATEGORIES:University closed
 DESCRIPTION:Official wording: University closed: Christmas Day\nhttps://ww
  w.monash.edu/indonesia/important-dates/principal-dates
+TRANSP:TRANSPARENT
+URL:https://www.monash.edu/indonesia/important-dates/principal-dates
+END:VEVENT
+BEGIN:VEVENT
+SUMMARY:University closed: Ascension of the Prophet Muhammad
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+DTSTAMP:20261223T004720Z
+UID:8bb4951c87f0de33-3@monash-principal-dates
+CATEGORIES:University closed
+DESCRIPTION:Official wording: University closed: Ascension of the Prophet 
+ Muhammad\nhttps://www.monash.edu/indonesia/important-dates/principal-dates
 TRANSP:TRANSPARENT
 URL:https://www.monash.edu/indonesia/important-dates/principal-dates
 END:VEVENT
