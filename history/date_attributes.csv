@@ -1491,20 +1491,20 @@ Date,AcademicPeriodAU,AcademicPhaseAU,AcademicWeekAU,AcademicWeekIndexAU,Academi
 2027-01-29,Summer A,Teaching,13,13,Summer A Wk 13,2026,false,true,false,false,false,false,false,,October intake,Swot vac,,15,Oct Swot vac,2026,false,true,false,false,false,false,false,
 2027-01-30,Summer A,Teaching,13,13,Summer A Wk 13,2026,false,false,false,false,false,false,false,,October intake,Swot vac,,15,Oct Swot vac,2026,false,false,false,false,false,false,false,
 2027-01-31,Summer A,Teaching,13,13,Summer A Wk 13,2026,false,false,false,false,false,false,false,,October intake,Swot vac,,15,Oct Swot vac,2026,false,false,false,false,false,false,false,
-2027-02-01,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
-2027-02-02,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
-2027-02-03,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
-2027-02-04,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
-2027-02-05,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
-2027-02-06,Summer A,Exams,,14,Summer A Exams 1,2026,false,false,false,false,false,false,false,,,Non-teaching,,,,,true,false,false,false,false,false,false,Uni closed
-2027-02-07,Summer A,Exams,,14,Summer A Exams 1,2026,false,false,false,false,false,false,false,,,Non-teaching,,,,,true,false,false,false,false,false,false,Uni closed
-2027-02-08,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,true,false,false,false,false,false,false,Uni closed
-2027-02-09,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
-2027-02-10,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
-2027-02-11,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
-2027-02-12,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
-2027-02-13,Summer A,Exams,,15,Summer A Exams 2,2026,false,false,false,false,false,false,false,,,Non-teaching,,,,,false,false,false,false,false,false,false,
-2027-02-14,Summer A,Exams,,15,Summer A Exams 2,2026,false,false,false,false,false,false,false,,,Non-teaching,,,,,false,false,false,false,false,false,false,
+2027-02-01,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,October intake,Exams,,16,Oct Exams 1,2026,false,true,false,false,false,false,false,
+2027-02-02,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,October intake,Exams,,16,Oct Exams 1,2026,false,true,false,false,false,false,false,
+2027-02-03,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,October intake,Exams,,16,Oct Exams 1,2026,false,true,false,false,false,false,false,
+2027-02-04,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,October intake,Exams,,16,Oct Exams 1,2026,false,true,false,false,false,false,false,
+2027-02-05,Summer A,Exams,,14,Summer A Exams 1,2026,false,true,false,false,false,false,false,,October intake,Exams,,16,Oct Exams 1,2026,false,true,false,false,false,false,false,
+2027-02-06,Summer A,Exams,,14,Summer A Exams 1,2026,false,false,false,false,false,false,false,,October intake,Exams,,16,Oct Exams 1,2026,true,false,false,false,false,false,false,Uni closed
+2027-02-07,Summer A,Exams,,14,Summer A Exams 1,2026,false,false,false,false,false,false,false,,October intake,Exams,,16,Oct Exams 1,2026,true,false,false,false,false,false,false,Uni closed
+2027-02-08,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,October intake,Exams,,17,Oct Exams 2,2026,true,false,false,false,false,false,false,Uni closed
+2027-02-09,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,October intake,Exams,,17,Oct Exams 2,2026,false,true,false,false,false,false,false,
+2027-02-10,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,October intake,Exams,,17,Oct Exams 2,2026,false,true,false,false,false,false,false,
+2027-02-11,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,October intake,Exams,,17,Oct Exams 2,2026,false,true,false,false,false,false,false,
+2027-02-12,Summer A,Exams,,15,Summer A Exams 2,2026,false,true,false,false,false,false,false,,October intake,Exams,,17,Oct Exams 2,2026,false,true,false,false,false,false,false,
+2027-02-13,Summer A,Exams,,15,Summer A Exams 2,2026,false,false,false,false,false,false,false,,October intake,Exams,,17,Oct Exams 2,2026,false,false,false,false,false,false,false,
+2027-02-14,Summer A,Exams,,15,Summer A Exams 2,2026,false,false,false,false,false,false,false,,October intake,Exams,,17,Oct Exams 2,2026,false,false,false,false,false,false,false,
 2027-02-15,,Non-teaching,,,,,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
 2027-02-16,,Non-teaching,,,,,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
 2027-02-17,,Non-teaching,,,,,false,true,false,false,false,false,false,,,Non-teaching,,,,,false,true,false,false,false,false,false,
@@ -1519,7 +1519,7 @@ Date,AcademicPeriodAU,AcademicPhaseAU,AcademicWeekAU,AcademicWeekIndexAU,Academi
 2027-02-26,Semester 1,Orientation,,1,S1 Orientation,2027,false,true,false,false,false,false,false,,Semester 1,Orientation,,1,S1 Orientation,2027,false,true,false,false,false,false,false,
 2027-02-27,Semester 1,Orientation,,1,S1 Orientation,2027,false,false,false,false,false,false,false,,Semester 1,Orientation,,1,S1 Orientation,2027,false,false,false,false,false,false,false,
 2027-02-28,Semester 1,Orientation,,1,S1 Orientation,2027,false,false,false,false,false,false,false,,Semester 1,Orientation,,1,S1 Orientation,2027,false,false,false,false,false,false,false,
-2027-03-01,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,false,false,false,true,S1 teaching starts,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,false,false,false,true,S1 teaching starts
+2027-03-01,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,false,false,false,true,S1 teaching starts,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,true,false,false,true,S1 teaching starts; Oct results
 2027-03-02,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,false,false,false,false,,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,false,false,false,false,
 2027-03-03,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,false,false,false,false,,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,false,false,false,false,
 2027-03-04,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,false,false,false,false,,Semester 1,Teaching,1,2,S1 Wk 1,2027,false,true,false,false,false,false,false,
