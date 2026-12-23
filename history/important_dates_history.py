@@ -171,7 +171,7 @@ def _similar(a: str, b: str) -> bool:
 def _adopt_seed(mine: dict, seen: set, ev: dict, key: str, feed: dict) -> bool:
     """A live event that matches a seed row (same dates, similar title) takes over that row's history."""
     for r in mine.values():
-        if r["first_seen"] == "seed" and r["start"] == ev["start"] and r["end_incl"] == ev["end_incl"] and _similar(r["title"], ev["title"]):
+        if r["first_seen"] == "seed" and r["key"] not in seen and r["start"] == ev["start"] and r["end_incl"] == ev["end_incl"] and _similar(r["title"], ev["title"]):
             del mine[r["key"]]
             r.update({"key": key, "uid": ev["uid"], "instance": ev["instance"], "source": "feed (seeded)",
                       **{c: ev.get(c, "") for c in ("all_day", "description", "status")}})
@@ -201,6 +201,7 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
     had_live = any(r["first_seen"] != "seed" for r in mine.values())
     seen: set[str] = set()
     changes, review, new_rows = [], [], []
+    in_feed = {event_key(fid, ev) for ev in events}
     for ev in events:
         k = event_key(fid, ev)
         if k in seen:      # duplicate UID+instance in one feed: keep the first
@@ -208,7 +209,8 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
         seen.add(k)
         row = mine.get(k)
         if row is None:
-            if _adopt_seed(mine, seen, ev, k, feed):
+            if _adopt_seed(mine, seen | in_feed, ev, k, feed):
+                seen.add(k)
                 mine[k]["last_seen"], mine[k]["removed_on"] = now, ""
                 continue
             new_rows.append({"key": k, "feed": fid, "campus": feed["campus"], "category": feed["category"],
@@ -222,12 +224,16 @@ def upsert(history: list[dict], feed: dict, events: list[dict], today: date, min
                 row[f] = ev.get(f, "")
         row["all_day"] = ev.get("all_day", row.get("all_day", ""))
         row["last_seen"], row["removed_on"] = now, ""
-    future_known = [r for r in mine.values() if r["start"] >= now and not r["removed_on"] and r["first_seen"] != "seed"]
+    # A Monash page moves on to the next year and drops the old one: those dates were not removed.
+    page = feed.get("type") == "page" and events
+    floor = max(now, min(e["start"] for e in events)[:4] + "-01-01") if page else now
+    future_known = [r for r in mine.values() if r["start"] >= floor and not r["removed_on"] and r["first_seen"] != "seed"]
     gone = [r for r in future_known if r["key"] not in seen]
     n_known = len(future_known)
     # Pair what vanished with what appeared: one event that moved or was reworded, not two.
     for g in list(gone):
-        match = next((n for n in new_rows if _canon(n["title"]) == _canon(g["title"]) and n["start"] != g["start"]), None)
+        match = next((n for n in new_rows if _canon(n["title"]) == _canon(g["title"]) and n["start"] != g["start"]
+                      and (not page or n["start"][:4] == g["start"][:4])), None)
         kind = "moved"
         if match is None:
             same_day = [n for n in new_rows if n["start"] == g["start"]]
@@ -302,10 +308,11 @@ def fetch_page_events(feed: dict, html_path: str | None = None) -> list[dict]:
         f.write("".join(f"{r['date']}\t{r['title']}\n" for r in rows))
     out, seen = [], {}
     for r in rows:
-        n = seen[r["title"]] = seen.get(r["title"], 0) + 1
-        # Principal dates: no date in the ID, so a moved date updates the row. Holidays: the same names
-        # recur every year and older years drop off the page, so each year's day keeps its own row.
-        ident = f"{r['title']}|{r['date']}" if holidays else f"{r['title']}|{n}"
+        year = r["date"][:4]
+        n = seen[r["title"], year] = seen.get((r["title"], year), 0) + 1
+        # The same names recur every year and the page drops older years, so each year keeps its own rows.
+        # Principal dates: only the year is in the ID, so a date moved within it updates the row.
+        ident = f"{r['title']}|{r['date']}" if holidays else f"{r['title']}|{year}|{n}"
         h = hashlib.md5(ident.encode()).hexdigest()[:12]
         out.append({"uid": f"page-{h}", "instance": "", "start": r["date"], "end_incl": r["date"], "all_day": "1",
                     "title": r["title"], "description": "", "status": "confirmed"})

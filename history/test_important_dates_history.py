@@ -195,6 +195,43 @@ class Review(unittest.TestCase):
             h.REVIEW, h.DECISIONS, h.CURRENT = old
 
 
+class PageYears(unittest.TestCase):
+    F = {"id": "au-principal-dates", "campus": "AUS", "category": "Principal date", "type": "page"}
+
+    def events(self, *rows):
+        html = "".join(f'<tr data-date-year="{d[:4]}" data-date-month="{int(d[5:7])}"><th>m</th></tr>'
+                       f"<tr><td>{int(d[8:])}</td><td>{t}</td></tr>" for d, t in rows)
+        filler = '<tr data-date-year="2027" data-date-month="1"><th>m</th></tr>' + "".join(f"<tr><td>1</td><td>Filler {i}</td></tr>" for i in range(50))
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(h, "HERE", tmp):
+            path = os.path.join(tmp, "p.html")
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(f'<table id="datesTable">{html}{filler}</table>')
+            return [e for e in h.fetch_page_events(self.F, path) if not e["title"].startswith("Filler")]
+
+    def test_next_year_keeps_last_year(self):
+        old = self.events(("2026-03-02", "University reopens"), ("2026-12-25", "University closed: Christmas Day"))
+        hist, _, _, _ = h.upsert([], self.F, old, date(2026, 12, 1))
+        new = self.events(("2027-03-02", "University reopens"), ("2027-12-25", "University closed: Christmas Day"))
+        hist, ch, st, _ = h.upsert(hist, self.F, new, date(2026, 12, 20))
+        self.assertEqual(ch, [])
+        self.assertEqual(st["removed"], 0)
+        self.assertEqual(sorted(r["start"] for r in hist), ["2026-03-02", "2026-12-25", "2027-03-02", "2027-12-25"])
+
+    def test_move_within_a_year_updates_the_row(self):
+        hist, _, _, _ = h.upsert([], self.F, self.events(("2027-03-02", "University reopens")), date(2026, 12, 20))
+        hist, _, _, rv = h.upsert(hist, self.F, self.events(("2027-03-04", "University reopens")), date(2026, 12, 21))
+        self.assertEqual([r["start"] for r in hist], ["2027-03-04"])
+        self.assertEqual([r["kind"] for r in rv], ["moved"])
+
+    def test_seed_matching_does_not_take_a_listed_row(self):
+        a, b = "Census date: Semester 2 (S2-01)", "Census date: Term 3 (T3-57)"
+        first = self.events(("2027-07-28", a))
+        hist, _, _, _ = h.upsert([], self.F, first, date(2026, 12, 20))
+        hist[0]["first_seen"] = "seed"
+        hist, _, _, _ = h.upsert(hist, self.F, self.events(("2027-07-28", b), ("2027-07-28", a)), date(2026, 12, 21))
+        self.assertEqual(sorted(r["title"] for r in hist), [a, b])
+
+
 class Own(unittest.TestCase):
     def test_validate(self):
         ok = {"start": "2026-12-01", "end_incl": "", "title": "Network outage", "kind": "outage", "campus": "ALL", "impact": "", "status": "proposed"}
