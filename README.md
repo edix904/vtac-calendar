@@ -280,6 +280,15 @@ is kept in the history, marked removed, and listed as `removed`; a new future da
 Workflow: `.github/workflows/important-dates-history.yml` (15:30 UTC daily, 02:30 Melbourne in summer, and on pull requests as a dry run).
 Tests: `python -m unittest history/test_important_dates_history.py`.
 
+### Events with theme, type and period (`history/important_dates_events.js`)
+
+After each fetch, `history/important_dates_events.csv` gets every event once: theme, type, milestone,
+teaching period, campus flags, and an opening with its closing as one period. It runs the dashboard's own
+code (`dashboard/ImportantDates.js`) and rules on the full history, so it has the columns of the
+Important_Dates tab without the Google Sheet. The lakehouse loads it as `Bronze.important_dates`, which the
+Daily Digest reads. Closures of 2023 to 2025 may miss unnamed shutdown days; use `IsUniversityClosedAU` in
+`date_attributes.csv` for closed days.
+
 ### Date attributes for the shared date table (`history/date_attributes.py`)
 
 After each fetch, `history/date_attributes.csv` gets one row per date (2023 onwards) with academic
