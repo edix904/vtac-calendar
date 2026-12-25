@@ -55,6 +55,8 @@ const writeCsv = rows => [COLUMNS].concat(rows).map(r => r.map(v => {
   return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }).join(',')).join('\n') + '\n';
 
+const checkFeeds = () => JSON.parse(fs.readFileSync(path.join(__dirname, 'feeds.json'), 'utf8')).feeds.filter(f => f.role === 'check').map(f => f.id);
+
 /** One history row as the dashboard's listing, or null when it is not an important date. */
 function listing(ctx, r, rules) {
   let category = r.category, title = r.title, n = null;
@@ -74,22 +76,26 @@ function listing(ctx, r, rules) {
   return ctx.idItem_(Object.values(fields), Object.fromEntries(names.map((h, i) => [h, i])));
 }
 
-/** History rows -> the event rows of COLUMNS. */
-function build(rows, principalRules, eventRules) {
+/**
+ * History rows -> the event rows of COLUMNS. checkFeeds only check another feed (feeds.json role "check"): the page
+ * is right where they differ, and they keep the old day of a date that moved.
+ */
+function build(rows, principalRules, eventRules, checkFeeds = []) {
   const ctx = dashboard();
   const rules = ctx.pdCompileRules_(principalRules);
-  const items = rows.map(r => listing(ctx, r, rules)).filter(Boolean);
+  const items = rows.filter(r => !checkFeeds.includes(r.feed)).map(r => listing(ctx, r, rules)).filter(Boolean);
   return Array.from(ctx.idBuild_(items, ctx.idCompileRules_(eventRules), null).events, e => Array.from(ctx.idSheetRow_(e)));
 }
 
 if (require.main === module) {
   const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
   const events = build(readCsv(read('history/important_dates_current.csv')),
-    JSON.parse(read('principal_dates_rules.json')), JSON.parse(read('dashboard/important_dates_rules.json')));
+    JSON.parse(read('principal_dates_rules.json')), JSON.parse(read('dashboard/important_dates_rules.json')),
+    checkFeeds());
   const ids = new Set(events.map(e => e[0]));
   if (!events.length || ids.size !== events.length) throw new Error(`${events.length} events, ${ids.size} ids: every event needs its own id`);
   fs.writeFileSync(OUT, writeCsv(events));
   console.log(`${events.length} events written to ${path.relative(ROOT, OUT)}`);
 }
 
-module.exports = { build, readCsv, COLUMNS };
+module.exports = { build, checkFeeds, readCsv, COLUMNS };

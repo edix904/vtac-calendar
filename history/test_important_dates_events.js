@@ -2,14 +2,14 @@
 const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
-const { build, readCsv, COLUMNS } = require('./important_dates_events.js');
+const { build, checkFeeds, readCsv, COLUMNS } = require('./important_dates_events.js');
 
 const json = p => JSON.parse(fs.readFileSync(path.join(__dirname, '..', p), 'utf8'));
 const pd = json('principal_dates_rules.json'), id = json('dashboard/important_dates_rules.json');
 const row = (feed, campus, category, start, title, end) => ({ key: feed + start + title, feed, campus, category, start, end_incl: end || start, title, status: 'confirmed' });
 const day = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, '0')).join('-');
 const noDecisions = Object.assign({}, id, { decisions: {} });
-const run = (rows, rules = noDecisions) => build(rows, pd, rules).map(r => Object.fromEntries(COLUMNS.map((c, i) => [c, r[i] instanceof Date ? day(r[i]) : r[i]])));
+const run = (rows, rules = noDecisions) => build(rows, pd, rules, checkFeeds()).map(r => Object.fromEntries(COLUMNS.map((c, i) => [c, r[i] instanceof Date ? day(r[i]) : r[i]])));
 
 // The page's own wording: an opening and its closing are one period, per teaching period.
 let e = run([
@@ -35,7 +35,14 @@ assert.deepStrictEqual(e.map(x => [x.start_date, x.event, x.type, x.milestone]),
   ['2027-01-04', 'University reopens', 'Principal date', 'University reopens'],
 ]);
 
-console.log('OK: periods and holidays');
+// A date that moved: the official ICS still holds the old day, the page has the new one.
+e = run([
+  row('au-principal-dates-ics', 'AUS', 'Principal date', '2026-12-17', 'Results released: Semester two (S2-01)'),
+  row('au-principal-dates', 'AUS', 'Principal date', '2026-12-18', 'Results released: Semester two (S2-01)'),
+]);
+assert.deepStrictEqual(e.map(x => x.start_date), ['2026-12-18']);
+
+console.log('OK: periods, holidays and moved dates');
 if (!process.argv.includes('--compare')) process.exit(0);
 
 // Real history: every past Australian event of the last sheet snapshot is there with the same id, theme and dates.
