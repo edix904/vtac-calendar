@@ -532,6 +532,10 @@ def compare_au(page_rows: list[dict], history: list[dict], today: date) -> list[
 
 def cmd_compare_au(a) -> int:
     """Sanity check: the official ICS against the page rows fetch saved (history/pages/au-principal-dates.txt)."""
+    ics_feed = next((f for f in load_config()["feeds"] if f["id"] == "au-principal-dates-ics"), None)
+    if ics_feed and ics_feed.get("disabled"):
+        print(f"WARNING au-principal-dates-ics is disabled, skipping AU page vs ICS check: {ics_feed['disabled']}", file=sys.stderr)
+        return 0
     today = datetime.now(MEL).date()
     path = os.path.join(HERE, "pages", "au-principal-dates.txt")
     try:

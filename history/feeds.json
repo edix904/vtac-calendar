@@ -16,7 +16,8 @@
       "category": "Principal date",
       "campus": "AUS",
       "url": "https://connect.apps.monash.edu/assets/ical/key-dates/australia-staff.ics",
-      "role": "check"
+      "role": "check",
+      "disabled": "Returns HTTP 503 (F5 WAF rejection) from GitHub runners and curl since 2026-12-29. au-principal-dates (HTML page) and au-holidays remain active. Remove this key if the ICS becomes reachable again."
     },
     {
       "id": "semester-summary",
