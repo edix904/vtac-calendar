@@ -240,5 +240,17 @@ class Own(unittest.TestCase):
         self.assertEqual(len(h.validate_own([bad])), 2)
 
 
+class CompareAuDisabled(unittest.TestCase):
+    def test_cmd_compare_au_skips_when_ics_disabled(self):
+        cfg = {"feeds": [{"id": "au-principal-dates-ics", "disabled": "HTTP 503"}]}
+        with mock.patch.object(h, "load_config", return_value=cfg):
+            self.assertEqual(h.cmd_compare_au(None), 0)
+
+    def test_compare_au_still_raises_without_ics_rows(self):
+        rows = [{"date": "2027-01-26", "title": f"Row {i}"} for i in range(60)]
+        with self.assertRaises(ValueError):
+            h.compare_au(rows, [], date(2027, 1, 1))
+
+
 if __name__ == "__main__":
     unittest.main()
